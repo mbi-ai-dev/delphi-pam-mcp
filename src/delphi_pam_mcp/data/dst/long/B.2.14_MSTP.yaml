@@ -1,0 +1,61 @@
+format: long
+toc: B.2.14
+kind: bank
+name: MSTP
+title: MSTP BANK
+id: '-4'
+parent: SIM
+pages:
+- 206
+- 208
+- 209
+access: Link LMSTP = LQ(LSIM-4); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −H
+  length: N_D
+  link: Link LMSTP = LQ(LSIM-4)
+variants:
+- words:
+  - group: Detector modules
+    count: N_D (data length of the bank)
+    words:
+    - 'off': 1
+      text: 'Name of detector module i (printed +1 … +N_D: Name of detector module 1 … Name of detector module N_D)'
+notes: |
+  Modules stopping the track simulation.
+  Naming conventions for Detector modules :
+  Name  Detector module
+  VD    Vertex detector
+  ID    Inner detector
+  TPC   Time projection chamber
+  RIB   Barrel RICH
+  OD    Outer detector
+  HPC   Barrel electromagnetic calorimeter
+  TOF   Time of flight counter
+  HAB   Barrel hadron calorimeter
+  MUB   Barrel muon chamber
+  FCA   Forward chamber A
+  RIF   Forward RICH
+  SAT   Small angel tagger
+  LUM   Luminosity monitor (VSAT)
+  FCB   Forward chamber B
+  EMF   Forward electromagnetic calorimeter
+  HAF   Forward hadron calorimeter
+  MUF   Forward muon chamber
+  HOF   Forward hodoscope
+
+  The remaining pages of the document after the MSTP bank have no TOC entry of their own and are recorded here:
+
+  The EOS pilot record (printed page 207) is section B.3.01_DAS.yaml.
+
+  Printed page 208 is blank.
+
+  Printed page 209 — References:
+  [1] "ZEBRA User Guide", CERN Program Library, J.Zoll
+  [2] "PHDST Package Description, Version 3.00", N.Smirnov and V.Perevozchikov, DELPHI 92-118 PROG 189 Rev 3, 5 September 1994
+  [3] "DELPHI Pilot Record Description", Y.Sacquin, DELPHI 91-90 PROG 177, 23 September 1991;
+      "DELPHI DST Content, Version 3.36", Y.Sacquin, DELPHI 94-161 PROG 210 Rev 1, 20 December 1996
+  [4] "DELANA – Delphi Analysis Package", User's Guide Version 3.4, DELPHI 89-67 PROG 142, 10 July 1989
+  [5] "PYTHIA 5.6 and JETSET 7.3, Physics and Manual", T.Sjostrand, CERN-TH.6488/92

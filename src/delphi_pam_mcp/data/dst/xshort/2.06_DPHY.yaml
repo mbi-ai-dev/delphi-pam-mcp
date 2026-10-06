@@ -1,0 +1,71 @@
+format: xshort
+toc: "2.06"
+kind: blocklet
+name: DPHY
+title: "PILOT RECORD DPHY blocklet(9.1)"
+id: "9.1"
+parent: PILOT
+pages: [25, 26]
+access: "IADDR = IPHPIC('DPHY', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - words:
+      - {off: 1, text: "Wordcount (6)"}
+      - off: 2
+        text: "Identifier / error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (9)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (1)"}
+      - off: 4
+        text: "Event type (bitted word)"
+        bits:
+          - {bits: "1", text: "= 1 the type is defined"}
+          - {bits: "2", text: "= 1 background event"}
+          - {bits: "3", text: "= 1 cosmic event"}
+          - {bits: "4", text: "= 1 beam-gas interaction"}
+          - {bits: "5", text: "= 1 γγ or 3γ candidate"}
+          - {bits: "6", text: "= 0 free"}
+          - {bits: "7", text: "= 0 free"}
+          - {bits: "8", text: "= 1 μ⁺μ⁻ candidate"}
+          - {bits: "9", text: "= 1 e⁺e⁻ candidate"}
+          - {bits: "10", text: "= 1 τ⁺τ⁻ candidate"}
+          - {bits: "11", text: "= 0 free"}
+          - {bits: "12", text: "= 0 free"}
+          - {bits: "13", text: "= 1 e⁺e⁻ → γγ candidate"}
+          - {bits: "14", text: "= 0 free"}
+          - {bits: "15", text: "= 0 free"}
+          - {bits: "16", text: "= 1 qq̄ candidate"}
+          - {bits: "17", text: "= 1 uū and dd̄ candidate"}
+          - {bits: "18", text: "= 1 ss̄ candidate"}
+          - {bits: "19", text: "= 1 cc̄ candidate"}
+          - {bits: "20", text: "= 1 bb̄ candidate"}
+          - {bits: "21", text: "= 1 tt̄ candidate"}
+          - {bits: "22", text: "= 0 free"}
+          - {bits: "23", text: "= 0 free"}
+          - {bits: "24", text: "= 1 large missing energy event"}
+          - {bits: "25", text: "= 1 large sphericity event"}
+          - {bits: "26", text: "= 1 high energy isolated γ event"}
+          - {bits: "27", text: "= 1 high energy isolated lepton event"}
+          - {bits: "28", text: "= 0 free"}
+          - {bits: "29", text: "= 0 free"}
+          - {bits: "30", text: "= 0 free"}
+          - {bits: "31", text: "= 0 free"}
+          - {bits: "32", text: "= 0 free"}
+      - off: 5
+        text: "Team tagging (bitted word)"
+        bits:
+          - {bits: "1", text: "= 1 event tagged by Team 1"}
+          - {bits: "2", text: "= 1 event tagged by Team 2"}
+          - {bits: "3", text: "= 1 event tagged by Team 3"}
+          - {bits: "4", text: "= 1 event tagged by Team 4"}
+          - {bits: "5", text: "= 1 event tagged by Team 5"}
+          - {bits: "6", text: "= 1 event tagged by Team 6"}
+          - {bits: "7", text: "= 1 event tagged by Team 7"}
+          - {bits: "8", text: "= 1 event tagged by Team 8"}
+          - {bits: "9", text: "= 1 event tagged by Team 9"}
+          - {bits: "10", text: "= 1 event tagged by Team 10"}
+          - {bits: "11", text: "= 1 event tagged by Team 11"}
+          - {bits: "12", text: "= 1 event tagged by Team 12"}
+          - {bits: "13", text: "= 1 event tagged by Team 13"}
+          - {bits: "14", text: "= 1 event tagged by Team 14"}
+      - {off: 6, text: "Wordcount (6)"}

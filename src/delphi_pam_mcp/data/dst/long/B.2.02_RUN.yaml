@@ -1,0 +1,171 @@
+format: long
+toc: B.2.02
+kind: bank
+name: RUN
+title: RUN BANK
+id: '-2'
+parent: TOP
+pages:
+- 184
+- 185
+- 186
+access: Link LRUN = LQ(LTOP-2); word +n is Q(L+n)
+header:
+  structural_links: '3'
+  reference_links: '0'
+  data_format: −I
+  length: '71'
+  link: Link LRUN = LQ(LTOP-2)
+links:
+- 'off': -1
+  text: GEN header bank for generation
+- 'off': -2
+  text: SIM header bank for simulation
+- 'off': -3
+  text: Not used
+variants:
+- words:
+  - 'off': 1
+    text: Generation mode (IGENER)
+  - 'off': 2
+    text: Simulation mode (ISIMUL)
+  - 'off': 3
+    text: Sequence for generation (ISSEDG(1))
+  - 'off': 4
+    text: Counter 1 for generation (ISSEDG(2))
+  - 'off': 5
+    text: Counter 2 for generation (ISSEDG(3))
+  - 'off': 6
+    text: Sequence for simulation (ISSEDG(1))
+  - 'off': 7
+    text: Counter 1 for simulation (ISSEDG(2))
+  - 'off': 8
+    text: Counter 2 for simulation (ISSEDG(3))
+  - 'off': 9
+    text: Date of run (format 'yymmdd')
+  - 'off': 10
+    text: Time of run (format 'hhmmss')
+  - 'off': 11
+    text: Laboratory identifier (as in DTOP)
+  - 'off': 12
+    text: DELSIM version
+  - 'off': 13
+    text: DELSIM cradle date
+  - 'off': 14
+    text: DELSIM cradle time
+  - 'off': 15
+    text: DELSIM library creation date
+  - 'off': 16
+    text: DELSIM library creation time
+  - 'off': 17
+    text: MODSIM cradle date
+  - 'off': 18
+    text: MODSIM cradle time
+  - 'off': 19
+    text: MODSIM library creation date
+  - 'off': 20
+    text: MODSIM library creation time
+  - 'off': 21
+    text: VDSIM cradle date
+  - 'off': 22
+    text: VDSIM cradle date
+  - 'off': 23
+    text: VDSIM cradle time
+  - 'off': 24
+    text: IDSIM cradle date
+  - 'off': 25
+    text: IDSIM cradle date
+  - 'off': 26
+    text: IDSIM cradle time
+  - 'off': 27
+    text: TPCSIM cradle date
+  - 'off': 28
+    text: TPCSIM cradle date
+  - 'off': 29
+    text: TPCSIM cradle time
+  - 'off': 30
+    text: RICHSIM cradle date
+  - 'off': 31
+    text: RICHSIM cradle date
+  - 'off': 32
+    text: RICHSIM cradle time
+  - 'off': 33
+    text: ODSIM cradle date
+  - 'off': 34
+    text: ODSIM cradle date
+  - 'off': 35
+    text: ODSIM cradle time
+  - 'off': 36
+    text: HPCSIM cradle date
+  - 'off': 37
+    text: HPCSIM cradle date
+  - 'off': 38
+    text: HPCSIM cradle time
+  - 'off': 39
+    text: TOFSIM cradle date
+  - 'off': 40
+    text: TOFIIM cradle date
+  - 'off': 41
+    text: TOFSIM cradle time
+  - 'off': 42
+    text: HACSIM cradle date
+  - 'off': 43
+    text: HACSIM cradle date
+  - 'off': 44
+    text: HACSIM cradle time
+  - 'off': 45
+    text: MUBSIM cradle date
+  - 'off': 46
+    text: MUBIIM cradle date
+  - 'off': 47
+    text: MUBSIM cradle time
+  - 'off': 48
+    text: FCASIM cradle date
+  - 'off': 49
+    text: FCASIM cradle date
+  - 'off': 50
+    text: FCASIM cradle time
+  - 'off': 51
+    text: SATSIM cradle date
+  - 'off': 52
+    text: SATIIM cradle date
+  - 'off': 53
+    text: SATSIM cradle time
+  - 'off': 54
+    text: LUMSIM cradle date
+  - 'off': 55
+    text: LUMSIM cradle date
+  - 'off': 56
+    text: LUMSIM cradle time
+  - 'off': 57
+    text: FCBSIM cradle date
+  - 'off': 58
+    text: FCBIIM cradle date
+  - 'off': 59
+    text: FCBSIM cradle time
+  - 'off': 60
+    text: EMFSIM cradle date
+  - 'off': 61
+    text: EMFSIM cradle date
+  - 'off': 62
+    text: EMFSIM cradle time
+  - 'off': 63
+    text: MUFSIM cradle date
+  - 'off': 64
+    text: MUFIIM cradle date
+  - 'off': 65
+    text: MUFSIM cradle time
+  - 'off': 66
+    text: HOFSIM cradle date
+  - 'off': 67
+    text: HOFSIM cradle date
+  - 'off': 68
+    text: HOFSIM cradle time
+  - 'off': 69
+    text: VABSIM cradle date
+  - 'off': 70
+    text: VABIIM cradle date
+  - 'off': 71
+    text: VABSIM cradle time
+notes: |
+  From +21 to +71 the words come in triplets per simulation package (cradle date, cradle date, cradle time); the second word of each triplet is printed as "cradle date" again (presumably a misprint for a second date-like field). Some names are printed with typos: TOFIIM (+40), MUBIIM (+46), SATIIM (+52), FCBIIM (+58), MUFIIM (+64), VABIIM (+70); these are kept as printed.

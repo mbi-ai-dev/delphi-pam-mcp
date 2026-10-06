@@ -1,0 +1,66 @@
+format: xshort
+toc: "2.12"
+kind: blocklet
+name: TAG
+title: "PILOT RECORD TAG blocklet(15.0)"
+id: "15.0"
+parent: PILOT
+pages: [34]
+access: "IADDR = IPHPIC('TAG', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - words:
+      - {off: 1, text: "Wordcount (variable)"}
+      - off: 2
+        text: "Identifier / error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (15)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier ≡ Number of teams (Nteam)"}
+      - group: "For each team"
+        count: "Nteam = sub-identifier (+3); words +4 to +3+Nteam"
+        words:
+          - {off: 1, text: "Team tagging word (one per team)"}
+      - group: "Trailer words after the team tagging words"
+        count: "once; group word +k is blocklet word +3+Nteam+k"
+        words:
+          - off: 1
+            text: "Team tagging running (bitted word) [word +4+Nteam]"
+            bits:
+              - {bits: "1", text: "= 1 Team 1 tagging effectively run"}
+              - {bits: "2", text: "= 1 Team 2 tagging effectively run"}
+              - {bits: "3", text: "= 1 Team 3 tagging effectively run"}
+              - {bits: "4", text: "= 1 Team 4 tagging effectively run"}
+              - {bits: "5", text: "= 1 Team 5 tagging effectively run"}
+              - {bits: "6", text: "= 1 Team 6 tagging effectively run"}
+              - {bits: "7", text: "= 1 Team 7 tagging effectively run"}
+              - {bits: "8", text: "= 1 Team 8 tagging effectively run"}
+              - {bits: "9", text: "= 1 Team 9 tagging effectively run"}
+              - {bits: "10", text: "= 1 Team 10 tagging effectively run"}
+              - {bits: "11", text: "= 1 Team 11 tagging effectively run"}
+              - {bits: "12", text: "= 1 Team 12 tagging effectively run"}
+              - {bits: "13", text: "= 1 Team 13 tagging effectively run"}
+          - off: 2
+            text: "Team accepted for output even if not tagged by DELANA or other teams (bitted word) [word +5+Nteam]"
+            bits:
+              - {bits: "1", text: "= 1 Team 1 accepted for the output"}
+              - {bits: "2", text: "= 1 Team 2 accepted for the output"}
+              - {bits: "3", text: "= 1 Team 3 accepted for the output"}
+              - {bits: "4", text: "= 1 Team 4 accepted for the output"}
+              - {bits: "5", text: "= 1 Team 5 accepted for the output"}
+              - {bits: "6", text: "= 1 Team 6 accepted for the output"}
+              - {bits: "7", text: "= 1 Team 7 accepted for the output"}
+              - {bits: "8", text: "= 1 Team 8 accepted for the output"}
+              - {bits: "9", text: "= 1 Team 9 accepted for the output"}
+              - {bits: "10", text: "= 1 Team 10 accepted for the output"}
+              - {bits: "11", text: "= 1 Team 11 accepted for the output"}
+              - {bits: "12", text: "= 1 Team 12 accepted for the output"}
+              - {bits: "13", text: "= 1 Team 13 accepted for the output"}
+              - {bits: "14", text: "= 1 Team 14 accepted for the output"}
+          - {off: 3, text: "Wordcount (variable) [word +6+Nteam]"}
+notes: |
+  The note prints the offsets after the team words relative to Nteam: +4 to +3+Nteam team tagging
+  words (one per team), +4+Nteam team tagging running, +5+Nteam team accepted for output,
+  +6+Nteam wordcount. They are encoded as two groups (offsets restart at +1 inside a group).
+  The introduction describes it as TAG blocklet (15.N) where N is the number of Delphi physics
+  teams (N≤14); the heading prints TAG blocklet(15.0). The "tagging effectively run" list stops
+  at Team 13, the "accepted for the output" list goes to Team 14, as printed.

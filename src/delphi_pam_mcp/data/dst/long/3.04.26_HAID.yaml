@@ -1,0 +1,131 @@
+format: long
+toc: "3.04.26"
+kind: pa_module
+name: HAID
+title: "PA extra-module HAID(26)"
+id: "26"
+parent: PA
+pages: [108, 109, 110, 111]
+access: "L = LPHPA('HAID', LPA, 0); word +n is Q(L+n)"
+header:
+  length: "variable"
+variants:
+  - words:
+      - {off: 1, text: "Label of the module (=26)"}
+      - off: 2
+        text: "Number of ionization data + 10 × number of RICH(gas) data + 100 × number of RICH(liquid) data + 1000 × number of VD (dE/dx) data + 10000 × number of RINGSCAN data + 100000 × number of RICH status data + 1000000 × number of TPC (dE/dx) data"
+      - group: "Ionization information (offsets printed as +3 … +8)"
+        count: "number of ionization data (word +2, units digit)"
+        words:
+          - {off: 3, text: "dE/dx measured value normalized to 1 for MIP's"}
+          - {off: 4, text: "Width of dE/dx Landau distribution (NOT dE/dx error)"}
+          - {off: 5, text: "Number of wires used for the dE/dx measurement"}
+          - {off: 6, text: "Mean distance between the wires for the track (gap)"}
+          - off: 7
+            text: "Tagging word (bitted)"
+            bits:
+              - {bits: "1-3", text: "Kaon signature with dE/dx", values: {0: "no measurement available", 1: "compatible with a π", 2: "loose K", 3: "standard K", 4: "tight K"}}
+              - {bits: "4-6", text: "Proton signature with dE/dx", values: {0: "no measurement available", 1: "compatible with a π", 2: "loose proton", 3: "standard proton", 4: "tight proton"}}
+              - {bits: "7-10", text: "Used for combined tag", values: {1: "dE/dx only", 2: "RICH gas", 3: "RICH liquid"}}
+              - {bits: "11-13", text: "Pion signature with RICH", values: {0: "no measurement available", 1: "not a π", 3: "a π"}}
+          - {off: 8, text: "Combined kaon tag + 100 × combined proton tag"}
+      - group: "RICH gas information"
+        count: "number of RICH(gas) data (word +2, 10 × digit)"
+        words:
+          - {off: 1, text: "Measured Cherenkov angle"}
+          - {off: 2, text: "σ of the Cherenkov angle per photon"}
+          - {off: 3, text: "Number of photoelectrons in ring + 500 × (expected number of phototelectrons × 10)"}
+          - off: 4
+            text: "Quality flag (bitted word); RING (>1 photons) / VETO (≤ 1 photon)"
+            bits:
+              - {bits: "1", text: "RING: extrapolation to RICH; VETO: idem"}
+              - {bits: "2", text: "RING: acceptance theta; VETO: idem"}
+              - {bits: "3", text: "RING: run selection, no trip; VETO: idem"}
+              - {bits: "4", text: "RING: good ring cuts; VETO: ≤ 3 photons in bands"}
+              - {bits: "5", text: "RING: tight ring cuts; VETO: as 4 and no trip"}
+              - {bits: "6", text: "RING: hits on track(s); VETO: idem"}
+      - group: "RICH liquid information"
+        count: "number of RICH(liquid) data (word +2, 100 × digit)"
+        words:
+          - {off: 1, text: "Measured Cherenkov angle"}
+          - {off: 2, text: "σ of the Cherenkov angle per photon"}
+          - {off: 3, text: "Number of photoelectrons in ring + 500 × (expected number of phototelectrons × 10)"}
+          - off: 4
+            text: "Quality flag (bitted word); RING (BRICH >3 photons) (FRICH >2 photons) / VETO (BRICH ≤3 photons) (FRICH ≤2 photons)"
+            bits:
+              - {bits: "1", text: "RING: extrapolation to RICH; VETO: idem"}
+              - {bits: "2", text: "RING: acceptance theta; VETO: idem"}
+              - {bits: "3", text: "RING: run selection, no trip; VETO: idem"}
+              - {bits: "4", text: "RING: good ring cuts; VETO: as 2 and hits"}
+              - {bits: "5", text: "RING: tight ring cuts; VETO: as 4 and χ² > 9"}
+              - {bits: "6", text: "RING: hits on track(s); VETO: idem"}
+      - group: "VD ionization information"
+        count: "number of VD (dE/dx) data (word +2, 1000 × digit)"
+        versions: ">=1.03"
+        words:
+          - {off: 1, text: "dE/dx value measured with VD only"}
+          - {off: 2, text: "Number of VD hits in the measurement"}
+      - group: "RINGSCAN information"
+        count: "number of RINGSCAN data (word +2, 10000 × digit)"
+        words:
+          - off: 1
+            text: "Tagging word (bitted)"
+            bits:
+                  - {bits: "1-2", text: "e tag", values: {1: "loose e", 2: "standard e", 3: "tight e"}}
+                  - {bits: "3", text: "= 1 local maximum for probability"}
+                  - {bits: "4", text: "= 1 8 (3) and more photoelectrons around this hypothesis for p<2.5 (p>2.5)"}
+                  - {bits: "5-6", text: "μ tag", values: {1: "loose μ", 2: "standard μ", 3: "tight μ"}}
+                  - {bits: "7", text: "= 1 local maximum for probability"}
+                  - {bits: "8", text: "= 1 8 (3) and more photoelectrons around this hypothesis for p<2.5 (p>2.5)"}
+                  - {bits: "9-10", text: "π tag", values: {1: "loose π", 2: "standard π", 3: "tight π"}}
+                  - {bits: "11", text: "= 1 local maximum for probability"}
+                  - {bits: "12", text: "= 1 8 (3) and more photoelectrons around this hypothesis for p<2.5 (p>2.5)"}
+                  - {bits: "13-14", text: "K tag", values: {1: "loose K", 2: "standard K", 3: "tight K"}}
+                  - {bits: "15", text: "= 1 local maximum for probability"}
+                  - {bits: "16", text: "= 1 8 (3) and more photoelectrons around this hypothesis for p<2.5 (p>2.5)"}
+                  - {bits: "17-18", text: "p tag", values: {1: "loose p", 2: "standard p", 3: "tight p"}}
+                  - {bits: "19", text: "= 1 local maximum for probability"}
+                  - {bits: "20", text: "= 1 8 (3) and more photoelectrons around this hypothesis for p<2.5 (p>2.5)"}
+          - off: 2
+            text: "bitted word"
+            bits:
+              - {bits: "1-13", text: "mean θ angle in liquid"}
+              - {bits: "14-24", text: "logarithm of the maximum probablity"}
+          - off: 3
+            text: "bitted word"
+            bits:
+              - {bits: "1-13", text: "mean θ angle in gas"}
+              - {bits: "14-24", text: "logarithm of the maximum probablity"}
+      - group: "RICH status"
+        count: "number of RICH status data (word +2, 100000 × digit)"
+        words:
+          - off: 1
+            text: "RICH status (bitted word)"
+            bits:
+              - {bits: "1", text: "= 1 no liquid in the barrel for this period"}
+              - {bits: "2", text: "= 1 no liquid in the forward for this period"}
+              - {bits: "3", text: "= 1 do not use the gas for this track"}
+              - {bits: "4", text: "= 1 do not use the liquid for this track"}
+              - {bits: "5", text: "= 1 absorption length between 2 and 5 m. (doubt for gas)"}
+              - {bits: "6", text: "= 1 no hit in the tube (doubt for veto)"}
+              - {bits: "7", text: "= 1 no ionization around this track (doubt for veto)"}
+              - {bits: "8", text: "= 1 no hit in this tube and 2 neighbours (doubt for liquid)"}
+              - {bits: "9", text: "= 1 track close to midwall (important for liquid)"}
+              - {bits: "10", text: "= 1 liquid affected by HV trip"}
+              - {bits: "11", text: "= 1 LTD overflow or DAS problem for gas"}
+              - {bits: "12", text: "= 1 LTD overflow or DAS problem for liquid"}
+              - {bits: "13", text: "= 1 the gas info was killed by RICFIX"}
+              - {bits: "14", text: "= 1 the liquid info was killed by RICFIX"}
+      - group: "dE/dx error information"
+        count: "number of TPC (dE/dx) data (word +2, 1000000 × digit)"
+        versions: ">=1.05"
+        words:
+          - {off: 1, text: "Momentum of the track in TPC"}
+          - {off: 2, text: "Error of the track momentum in TPC"}
+notes: |
+  The data blocks follow word +2 in the printed order; the ionization block is printed with absolute
+  offsets +3 … +8, the following blocks with offsets restarting at +1.
+  "Since the version 1.03" is printed before the VD ionization information (page 109) and "Since the
+  version 1.05" before the dE/dx error information (page 111); the note does not state whether the
+  later blocks (RINGSCAN, RICH status) are also affected by the 1.03 marker. The group counts are
+  inferred from the packing of word +2.

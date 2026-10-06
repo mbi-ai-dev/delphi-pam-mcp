@@ -1,0 +1,135 @@
+format: xshort
+toc: 3.04.15
+kind: pa_module
+name: EMNC
+title: PA extra-module EMNC(22)
+id: '22'
+parent: PA
+pages:
+- 79
+- 80
+access: L = LPHPA('EMNC', LPA, 0); word +n is Q(L+n)
+header:
+  length: variable
+variants:
+- words:
+  - 'off': 1
+    text: Label of the module ( =22 )
+  - 'off': 2
+    text: Number of associated shower + 100 × Detector identifier ( 9 = HPC, 26 = EMF )
+  - group: For each shower
+    words:
+    - 'off': 1
+      text: Energy of the shower
+    - 'off': 2
+      text: X coordinate of the shower
+    - 'off': 3
+      text: Y coordinate of the shower
+    - 'off': 4
+      text: Z coordinate of the shower
+    - 'off': 5
+      text: Number of layer hit in this shower
+      cond: HPC information
+    - 'off': 6
+      text: Layer pattern (bitted word)
+      cond: HPC information
+      bits:
+      - bits: '1'
+        text: = 1 if hit in layer 1
+      - bits: '2'
+        text: = 1 if hit in layer 2
+      - bits: '3'
+        text: = 1 if hit in layer 3
+      - bits: '4'
+        text: = 1 if hit in layer 4
+      - bits: '5'
+        text: = 1 if hit in layer 5
+      - bits: '6'
+        text: = 1 if hit in layer 6
+      - bits: '7'
+        text: = 1 if hit in layer 7
+      - bits: '8'
+        text: = 1 if hit in layer 8
+      - bits: '9'
+        text: = 1 if hit in layer 9
+      - bits: '10'
+        text: = 1 if hit in layer 10
+    - group: For each layer (HPC information)
+      words:
+      - 'off': 1
+        text: Energy deposited in the layer
+    - 'off': 5
+      text: Number of associated showers
+      cond: EMF information
+    - group: For each shower (EMF information)
+      words:
+      - 'off': 6
+        text: Address of the central counter of the shower
+      - 'off': 7
+        text: Number of hitted blocks
+      - 'off': 6
+        text: Block pattern (bitted word)
+        cond: second '+6' as printed on p.80 (follows +7)
+        bits:
+        - bits: '1'
+          text: = 1 if hit in block 1
+        - bits: '2'
+          text: = 1 if hit in block 2
+        - bits: '3'
+          text: = 1 if hit in block 3
+        - bits: '4'
+          text: = 1 if hit in block 4
+        - bits: '5'
+          text: = 1 if hit in block 5
+        - bits: '6'
+          text: = 1 if hit in block 6
+        - bits: '7'
+          text: = 1 if hit in block 7
+        - bits: '8'
+          text: = 1 if hit in block 8
+        - bits: '9'
+          text: = 1 if hit in block 9
+        - bits: '10'
+          text: = 0 free
+        - bits: '11'
+          text: = 1 if hit in block 1 and 2 of external frame
+        - bits: '12'
+          text: = 1 if hit in block 3 and 4 of external frame
+        - bits: '13'
+          text: = 1 if hit in block 5 and 6 of external frame
+        - bits: '14'
+          text: = 1 if hit in block 7 and 8 of external frame
+        - bits: '15'
+          text: = 1 if hit in block 9 and 10 of external frame
+        - bits: '16'
+          text: = 1 if hit in block 11 and 12 of external frame
+        - bits: '17'
+          text: = 1 if hit in block 13 and 14 of external frame
+        - bits: '18'
+          text: = 1 if hit in block 15 and 16 of external frame
+      - group: For each block
+        words:
+        - 'off': 1
+          text: Energy deposited in the block(s) or ERROR FLAG
+          values:
+            -9999: non existing glass (-9999.)
+            -999: dead sting glass (-999.)
+            -998: glass killed by EMFANA (-998.)
+      - group: EMF shower energy correction factor
+        words:
+        - 'off': 1
+          text: EMF shower energy correction factor
+      - group: For each track
+        words:
+        - 'off': 1
+          text: Noisy EMF channels flag
+          values:
+            0: the channel is good
+            1: the channel is noisy
+notes: 'Word +2: number of associated showers + 100 × detector identifier; the shower content depends on the detector: ''HPC information'' (9) or ''EMF information'' (26).
+
+  For each block: ERROR FLAG = 1000. + Energy if noisy glass.
+
+  The EMF part is transcribed as printed: ''+5 Number of associated showers'', then ''For each shower: +6 Address of the central counter, +7 Number of hitted blocks'', then on p.80 ''+6 Block pattern'', ''For each block +1 …'', ''+1 EMF shower energy correction factor'', ''For each track +1 Noisy EMF channels flag''. The printed offsets of the EMF part are not consecutive; the exact nesting is not stated in the note.
+
+  '

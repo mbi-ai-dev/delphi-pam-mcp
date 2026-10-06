@@ -1,0 +1,218 @@
+format: xshort
+toc: '3.01'
+kind: bank
+name: DTOP
+title: DTOP BANK
+parent: none
+pages:
+- 41
+- 42
+- 43
+access: Link LDTOP; word +n is Q(L+n)
+header:
+  structural_links: '43'
+  reference_links: '0'
+  data_format: 4I 1B −F
+  length: '35'
+  link: Link LDTOP
+links:
+- 'off': 0
+  text: Next DTOP bank (DFIX bank)
+- 'off': -1
+  text: PV banks from reconstruction
+- 'off': -4
+  text: Initial e+e− system
+- 'off': -5
+  text: Final e+e− system (after gamma radiation)
+- 'off': -6
+  text: l l̄ or q q̄ system before gluon radiation
+- 'off': -10
+  text: Unassociated TE information
+- 'off': -14
+  text: HPC trigger bank
+- 'off': -18
+  text: HAC cathode read-out information
+- 'off': -21
+  text: Micro Vertex Detector hits
+- 'off': -22
+  text: Reconstructed V0's
+- 'off': -24
+  text: Reconstructed photons
+- 'off': -25
+  text: B tagging information
+- 'off': -27
+  text: Reconstructed V0's tracks
+- 'off': -30
+  text: Energy flow information
+- 'off': -31
+  text: Reconstructed D*'s
+- 'off': -42
+  text: VFT Pixel data
+- 'off': -43
+  text: VFT Ministrip data
+status_bits:
+- bits: '1'
+  text: = 1 if a D* canditate is tagged in the event from the channel D* → D0π, D0 → Kπ
+- bits: '2'
+  text: = 1 if the event contains a (Kπ)π baclground combination to D*
+- bits: '3'
+  text: = 1 if a D0 canditate is tagged in the event from the channel D0 → Kπ
+- bits: '4'
+  text: = 1 if the event contains a (Kπ) background combination to D0
+- bits: '5'
+  text: = 1 if a loose Ds canditate is tagged in the event from the channel Ds → K+K−π
+- bits: '6'
+  text: = 1 if a tight Ds canditate is tagged in the event from the channel Ds → K+K−π
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Date of processing (format 'yymmdd')
+  - 'off': 2
+    text: Time of processing (format 'hhmm')
+  - 'off': 3
+    text: Version number of PXDST × 100
+  - 'off': 4
+    text: 'Laboratory identifier (hollerith): WIEN BELG NBI HELS CCPN CDF LAL LPNH SACL STRA LYON GREN MARS BAST KARL WUPP
+      LIVE OXFO RAL ATHE ANTU DEMO BOLO GENO MILA PADU ROMA TRIE TORI NIKH BERG OSLO CRAC WARS SANT VALE LUND STOC UPPS AMES
+      SERP DUBN LISB PRAG BRAT SNAK FARM CERN LJUB BRAZ. The conversion of the hollerith laboratory identifier to a character
+      variable can be done using the CERNLIB routine CFROMI'
+  - 'off': 5
+    text: List of activated Extra Modules (bitted word)
+    bits:
+    - bits: '2'
+      text: EMCA Electromagnetic calorimetry
+    - bits: '3'
+      text: HCAL Hadron calorimetry
+    - bits: '7'
+      text: MTPC TPC information (dE/dx)
+    - bits: '8'
+      text: TRAC Track parameters
+    - bits: '9'
+      text: TOF Time of flight information
+    - bits: '12'
+      text: TEID Tracks from ID
+    - bits: '13'
+      text: TETP Tracks from TPC
+    - bits: '14'
+      text: TEOD Tracks from OD
+    - bits: '15'
+      text: TEFA Tracks from FCA
+    - bits: '16'
+      text: TEFB Tracks from FCB
+    - bits: '17'
+      text: TDID Drift times in ID
+    - bits: '19'
+      text: STIC STIC information
+    - bits: '22'
+      text: EMNC Electromagnetic new calorimetry
+    - bits: '23'
+      text: HCNC Hadron calorimeter new calorimetry
+    - bits: '24'
+      text: MUID Muon identification
+    - bits: '25'
+      text: ELID Electron identification
+    - bits: '26'
+      text: HAID Hadron identification
+    - bits: '27'
+      text: MUFI Muon track refitting
+    - bits: '28'
+      text: ELTR Electron track refitting
+    - bits: '29'
+      text: ODHI Outer detector hits
+    - bits: '30'
+      text: PHOT Photon identification
+    - bits: '32'
+      text: NMUS New surounding muon chambers
+  - 'off': 6
+    text: Incoming electromagnetic energy for HPC
+    cond: For Monte Carlo data
+  - 'off': 7
+    text: Outgoing electromagnetic energy for HPC
+    cond: For Monte Carlo data
+  - 'off': 8
+    text: Incoming muon energy for HPC
+    cond: For Monte Carlo data
+  - 'off': 9
+    text: Outgoing muon energy for HPC
+    cond: For Monte Carlo data
+  - 'off': 10
+    text: Incoming hadronic energy for HPC
+    cond: For Monte Carlo data
+  - 'off': 11
+    text: Outgoing hadronic energy for HPC
+    cond: For Monte Carlo data
+  - 'off': 12
+    text: Incoming electromagnetic energy for EMF
+    cond: For Monte Carlo data
+  - 'off': 13
+    text: Outgoing electromagnetic energy for EMF
+    cond: For Monte Carlo data
+  - 'off': 14
+    text: Incoming muon energy for EMF
+    cond: For Monte Carlo data
+  - 'off': 15
+    text: Outgoing muon energy for EMF
+    cond: For Monte Carlo data
+  - 'off': 16
+    text: Incoming hadronic energy for EMF
+    cond: For Monte Carlo data
+  - 'off': 17
+    text: Outgoing hadronic energy for EMF
+    cond: For Monte Carlo data
+  - 'off': 18
+    text: Incoming electromagnetic energy for COI
+    cond: For Monte Carlo data
+  - 'off': 19
+    text: Outgoing electromagnetic energy for COI
+    cond: For Monte Carlo data
+  - 'off': 20
+    text: Incoming muon energy for COI
+    cond: For Monte Carlo data
+  - 'off': 21
+    text: Outgoing muon energy for COI
+    cond: For Monte Carlo data
+  - 'off': 22
+    text: Incoming hadronic energy for COI
+    cond: For Monte Carlo data
+  - 'off': 23
+    text: Outgoing hadronic energy for COI
+    cond: For Monte Carlo data
+  - 'off': 24
+    text: Incoming electromagnetic energy for HAB
+    cond: For Monte Carlo data
+  - 'off': 25
+    text: Outgoing electromagnetic energy for HAB
+    cond: For Monte Carlo data
+  - 'off': 26
+    text: Incoming muon energy for HAB
+    cond: For Monte Carlo data
+  - 'off': 27
+    text: Outgoing muon energy for HAB
+    cond: For Monte Carlo data
+  - 'off': 28
+    text: Incoming hadronic energy for HAB
+    cond: For Monte Carlo data
+  - 'off': 29
+    text: Outgoing hadronic energy for HAB
+    cond: For Monte Carlo data
+  - 'off': 30
+    text: Incoming electromagnetic energy for HAF
+    cond: For Monte Carlo data
+  - 'off': 31
+    text: Outgoing electromagnetic energy for HAF
+    cond: For Monte Carlo data
+  - 'off': 32
+    text: Incoming muon energy for HAF
+    cond: For Monte Carlo data
+  - 'off': 33
+    text: Outgoing muon energy for HAF
+    cond: For Monte Carlo data
+  - 'off': 34
+    text: Incoming hadronic energy for HAF
+    cond: For Monte Carlo data
+  - 'off': 35
+    text: Outgoing hadronic energy for HAF
+    cond: For Monte Carlo data
+notes: |
+  Words +6 … +35 are given for Monte Carlo data. For the Real data the words from 6 to 35 are set to zero.

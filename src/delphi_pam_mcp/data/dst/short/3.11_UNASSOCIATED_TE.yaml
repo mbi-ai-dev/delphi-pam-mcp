@@ -1,0 +1,42 @@
+format: short
+toc: "3.11"
+kind: bank
+name: UNASSOCIATED_TE
+title: "UNASSOCIATED TE BANK(23)"
+id: "-23"
+parent: DTOP
+pages: [77]
+access: "Link LUTER = LQ(LDTOP-23); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "1I -F"
+  length: "N"
+  link: "Link LUTER = LQ(LDTOP-23)"
+variants:
+  - versions: all
+    words:
+      - {off: 1, text: "Number of TE's in OD + Number of TE's in FCA×100 + Number of TE's in FCB×10000"}
+      - group: "For each unassociated TE"
+        words:
+          - off: 1
+            text: "Data descriptor and measurement code"
+            bits:
+              - {bits: "1", text: "Coordinate system", values: {0: "coordinates are given as x, y, z", 1: "coordinates are given as R, RΦ, z"}}
+              - {bits: "2", text: "Standard / non-standard coordinates", values: {0: "standard coordinates (as above)", 1: "non-standard coordinates (u,v,z)"}}
+              - {bits: "3", text: "= 1 if coordinate 1 is measured"}
+              - {bits: "4", text: "= 1 if coordinate 2 is measured"}
+              - {bits: "5", text: "= 1 if coordinate 3 is measured"}
+              - {bits: "6", text: "= 1 if t1 (x or RΦ) is measured"}
+              - {bits: "7", text: "= 1 if t2 (y or z) is measured"}
+              - {bits: "8", text: "= 1 if θ is measured"}
+              - {bits: "9", text: "= 1 if φ is measured"}
+              - {bits: "10", text: "= 1 if 1/P is measured"}
+              - {bits: "11", text: "= 1 if 1/Pt is measured"}
+          - {off: 2, text: "Coordinate 1: x or R (of TE reference point)"}
+          - {off: 3, text: "Coordinate 2: y or RΦ (of TE reference point)"}
+          - {off: 4, text: "Coordinate 3: z (of TE reference point)"}
+          - {off: 5, text: "θ angle"}
+          - {off: 6, text: "φ angle"}
+          - {off: 7, text: "1/P or 1/Pt momentum at TE reference point"}
+          - {off: 8, text: "Length of the Track Element"}

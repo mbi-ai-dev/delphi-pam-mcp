@@ -1,0 +1,272 @@
+format: xshort
+toc: "2.13"
+kind: blocklet
+name: DTAG
+title: "PILOT RECORD DTAG blocklet(15.15)"
+id: "15.15"
+parent: PILOT
+pages: [35, 36, 37, 38, 39, 40]
+access: "IADDR = IPHPIC('DTAG', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - versions: "<=1.05"
+    words:
+      - {off: 1, text: "Wordcount (16)"}
+      - off: 2
+        text: "Identifier / error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (15)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (15)"}
+      - {off: 4, text: "DAFNE version number × 1000000 + 6 digit creation date yymmdd"}
+      - off: 5
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "Missing energy"}
+          - {bits: "7-12", text: "Topological tag"}
+          - {bits: "13-18", text: "≥3 jet tagging"}
+          - {bits: "19-24", text: "χ̃±ᵢ (chargino) JJl∓ channel tag"}
+          - {bits: "25-30", text: "χ̃±ᵢ (chargino) JJJJ channel tag"}
+          - {bits: "31-32", text: "not used"}
+      - off: 6
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "χ̃±ᵢ (chargino) l⁺l⁻ channel tag"}
+          - {bits: "7-12", text: "χ̃⁰ᵢ (neutralino) tag"}
+          - {bits: "13-18", text: "q̃t (scalar top) tag"}
+          - {bits: "19-24", text: "q̃b (scalar bottom) tag"}
+          - {bits: "25-30", text: "τ̃ (scalar tau) tag"}
+          - {bits: "31-32", text: "not used"}
+      - off: 7
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "Single lepton tag"}
+          - {bits: "7-12", text: "SUSY degenerated tag"}
+          - {bits: "13-18", text: "H⁰νν̄ tag"}
+          - {bits: "19-24", text: "H⁰l⁺l⁻ tag"}
+          - {bits: "25-30", text: "H⁰e⁺e⁻ tag"}
+          - {bits: "31-32", text: "not used"}
+      - off: 8
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "H⁺H⁻ tag"}
+          - {bits: "7-12", text: "hA tag"}
+          - {bits: "13-18", text: "Kink tag"}
+          - {bits: "19-24", text: "γγ event tag"}
+          - {bits: "25-30", text: "Bhabha tag"}
+          - {bits: "31-32", text: "not used"}
+      - off: 9
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "Radiative Z⁰ tag"}
+          - {bits: "7-12", text: "l⁺l⁻γγ tag"}
+          - {bits: "13-18", text: "Jet-jet γγ tag"}
+          - {bits: "19-24", text: "ff̄ (fermion-antifermion) tag"}
+          - {bits: "25-30", text: "Acoplanar photons tag"}
+          - {bits: "31-32", text: "not used"}
+      - off: 10
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "ν counting tag"}
+          - {bits: "7-12", text: "Compton tag"}
+          - {bits: "13-18", text: "Cosmic tag"}
+          - {bits: "19-24", text: "γ lost in a crack tag"}
+          - {bits: "25-30", text: "Single W tag"}
+          - {bits: "31-32", text: "not used"}
+      - off: 11
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "Neutral current 4f tag"}
+          - {bits: "7-12", text: "W⁺W⁻ tag"}
+          - {bits: "13-32", text: "not used"}
+      - off: 12
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "Empty event tag (no DAFNE tags)"}
+          - {bits: "7-32", text: "not used"}
+      - off: 13
+        text: "not used"
+        bits:
+          - {bits: "1-32", text: "not used"}
+      - off: 14
+        text: "not used"
+        bits:
+          - {bits: "1-32", text: "not used"}
+      - off: 15
+        text: "not used"
+        bits:
+          - {bits: "1-32", text: "not used"}
+      - {off: 16, text: "Wordcount (16)"}
+  - versions: "1.06"
+    words:
+      - {off: 1, text: "Wordcount (16)"}
+      - off: 2
+        text: "Identifier / error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (15)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (15)"}
+      - {off: 4, text: "DAFNE version number × 1000000 + 6 digit creation date yymmdd"}
+      - off: 5
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "Missing energy"}
+          - {bits: "7-12", text: "Topological tag"}
+          - {bits: "13-18", text: "≥3 jet tagging"}
+          - {bits: "19-24", text: "χ̃±ᵢ (chargino) JJl∓ channel tag"}
+          - {bits: "25-30", text: "χ̃±ᵢ (chargino) JJJJ channel tag"}
+          - {bits: "31-32", text: "not used"}
+      - off: 6
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "χ̃±ᵢ (chargino) l⁺l⁻ channel tag"}
+          - {bits: "7-12", text: "χ̃⁰ᵢ (neutralino) tag"}
+          - {bits: "13-18", text: "q̃t (scalar top) tag"}
+          - {bits: "19-24", text: "q̃b (scalar bottom) tag"}
+          - {bits: "25-30", text: "τ̃ (scalar tau) tag"}
+          - {bits: "31-32", text: "not used"}
+      - off: 7
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "not used"}
+          - {bits: "7-12", text: "SUSY degenerated tag"}
+          - {bits: "13-18", text: "H⁰νν̄ tag"}
+          - {bits: "19-24", text: "H⁰l⁺l⁻ tag"}
+          - {bits: "25-30", text: "H⁰e⁺e⁻ tag"}
+          - {bits: "31-32", text: "not used"}
+      - off: 8
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "H⁺H⁻ tag"}
+          - {bits: "7-12", text: "hA tag"}
+          - {bits: "13-18", text: "Kink tag"}
+          - {bits: "19-24", text: "Displaced vertices tag"}
+          - {bits: "25-30", text: "4 taus tag"}
+          - {bits: "31-32", text: "not used"}
+      - off: 9
+        text: "not used"
+        bits:
+          - {bits: "1-32", text: "not used"}
+      - off: 10
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "γγ event tag"}
+          - {bits: "7-12", text: "Bhabha tag"}
+          - {bits: "13-18", text: "Radiative Z⁰ tag"}
+          - {bits: "19-24", text: "ff̄ γγ tag"}
+          - {bits: "25-32", text: "not used"}
+      - off: 11
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "Acoplanar photons tag"}
+          - {bits: "7-12", text: "ν counting tag"}
+          - {bits: "13-18", text: "Compton tag"}
+          - {bits: "19-24", text: "Cosmic tag"}
+          - {bits: "25-32", text: "not used"}
+      - off: 12
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "γ lost in a crack tag"}
+          - {bits: "7-12", text: "Single W tag"}
+          - {bits: "13-18", text: "Neutral current 4f tag"}
+          - {bits: "19-24", text: "W⁺W⁻ tag"}
+          - {bits: "25-30", text: "Hadronic tag"}
+          - {bits: "31-32", text: "not used"}
+      - off: 13
+        text: "Tag word (bitted)"
+        bits:
+          - {bits: "1-6", text: "Empty event tag (no DAFNE tags)"}
+          - {bits: "7-12", text: "Cross section tag"}
+          - {bits: "13-32", text: "not used"}
+      - off: 14
+        text: "not used"
+        bits:
+          - {bits: "1-32", text: "not used"}
+      - off: 15
+        text: "Output stream bits"
+        bits:
+          - {bits: "1", text: "Event send to output stream 1 (analysis stream)"}
+          - {bits: "2", text: "Event send to output stream 2 (rare events stream for scanning)"}
+          - {bits: "3", text: "Event send to output stream 3 (STIC events stream)"}
+          - {bits: "4", text: "Event send to output stream 4 (hadronic events stream)"}
+          - {bits: "5-32", text: "not used"}
+      - {off: 16, text: "Wordcount (16)"}
+  - versions: ">=1.07"
+    words:
+      - {off: 1, text: "Wordcount (13)"}
+      - off: 2
+        text: "Identifier / error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (15)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (15)"}
+      - {off: 4, text: "DAFNE version number × 1000000 + 6 digit creation date yymmdd"}
+      - off: 5
+        text: "Internal tags"
+        bits:
+          - {bits: "1-6", text: "Topological tag"}
+          - {bits: "7-12", text: "Topological tag"}
+          - {bits: "13-18", text: "Veto (Bhabha, Compton, γγ fusion)"}
+          - {bits: "19-24", text: "Veto (Bhabha, Compton, γγ fusion)"}
+          - {bits: "25-30", text: "Low maximum Pt"}
+          - {bits: "31-32", text: "not used"}
+      - off: 6
+        text: "Standard and stream tags"
+        bits:
+          - {bits: "1-6", text: "Hadronic tag"}
+          - {bits: "7-12", text: "STIC tag"}
+          - {bits: "13-18", text: "W⁺W⁻ tag"}
+          - {bits: "19-24", text: "4-lepton tag"}
+          - {bits: "25-32", text: "not used"}
+      - off: 7
+        text: "Higgs tags"
+        bits:
+          - {bits: "1-6", text: "4 jets tag"}
+          - {bits: "7-12", text: "hA tag"}
+          - {bits: "13-18", text: "H⁰l⁺l⁻ tag"}
+          - {bits: "19-24", text: "H⁰νν̄ tag"}
+          - {bits: "25-32", text: "not used"}
+      - off: 8
+        text: "SUSY tags"
+        bits:
+          - {bits: "1-6", text: "Tsusy tag"}
+          - {bits: "7-12", text: "Tsusy tag"}
+          - {bits: "13-18", text: "3-jet tag"}
+          - {bits: "19-24", text: "SUSY degenerated tag"}
+          - {bits: "25-30", text: "τ̃ (scalar tau) tag"}
+          - {bits: "31-32", text: "not used"}
+      - off: 9
+        text: "Other tags"
+        bits:
+          - {bits: "1-6", text: "Photon tag"}
+          - {bits: "7-12", text: "Monojet tag"}
+          - {bits: "13-18", text: "Displaced vertices tag"}
+          - {bits: "19-32", text: "not used"}
+      - off: 10
+        text: "Other tags"
+        bits:
+          - {bits: "1-6", text: "Cosmic tag"}
+          - {bits: "7-12", text: "γ lost in a crack tag"}
+          - {bits: "13-18", text: "Missing energy tag"}
+          - {bits: "19-24", text: "Empty event tag (no DAFNE tags)"}
+          - {bits: "25-32", text: "not used"}
+      - off: 11
+        text: "not used"
+        bits:
+          - {bits: "1-32", text: "not used"}
+      - off: 12
+        text: "Stream bits"
+        bits:
+          - {bits: "1", text: "Event send to output stream 1 (analysis stream)"}
+          - {bits: "2", text: "Event send to output stream 2 (rare events stream for scanning)"}
+          - {bits: "3", text: "Event send to output stream 3 (STIC events stream)"}
+          - {bits: "4", text: "Event send to output stream 4 (hadronic events stream)"}
+          - {bits: "5-32", text: "not used"}
+      - {off: 13, text: "Wordcount (13)"}
+notes: |
+  The note gives three layouts: "Up to 1997 data" (pages 35-36, 16 words), "Up to the version 1.06
+  (1998 data)" (pages 37-38, 16 words) and "Since the version 1.07 (1999 data)" (pages 39-40,
+  13 words). The version label "<=1.05" of the first layout is not printed (only "Up to 1997
+  data"); "1.06" stands for the 1998-data layout printed as "Up to the version 1.06".
+  Footnote 1 (to DAFNE in word +4): The blocklet DTAG is created by the DAFNE (Delphi Analysis For
+  New Events) tagging package when run on the XShortDST structure.
+  In the 1.06 layout words +11 and +12 are printed without the "bits" prefix.

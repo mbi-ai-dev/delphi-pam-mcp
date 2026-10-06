@@ -1,0 +1,100 @@
+format: short
+toc: 3.04.08
+kind: pa_module
+name: ELID
+title: PA extra-module ELID(25)
+id: '25'
+parent: PA
+pages:
+- 52
+- 53
+access: L = LPHPA('ELID', LPA, 0); word +n is Q(L+n)
+header:
+  length: '40'
+variants:
+- words:
+  - 'off': 1
+    text: Label of the module ( =25 )
+  - 'off': 2
+    text: Number of words + 1000.*Det.id. (9-HPC,26-EMF)
+  - 'off': 3
+    text: 1000*Vers.No. + 100.*ITAG + 10.*IVETO
+  - 'off': 4
+    text: Electron probabilty from the HPC
+  - 'off': 5
+    text: Gamma conversion radius from PXVETO
+  - 'off': 6
+    text: Probability from the shower fit
+  - 'off': 7
+    text: Fitted shower energy (not properly calibrated)
+  - 'off': 8
+    text: HPC-crack flag (0=No,1=φ,2=θ,3=φ,θ)
+    values:
+      0: 'No'
+      1: φ
+      2: θ
+      3: φ,θ
+  - 'off': 9
+    text: E_shower/P_track (fixed flat at 1 for electrons)
+  - 'off': 10
+    text: Z (extrapolation) - Z (HPC)
+  - 'off': 11
+    text: Phi(extrapolation) - Phi(HPC) (direction)
+  - 'off': 12
+    text: Z position at HPC boarder from TRK-EXTRAP
+  - 'off': 13
+    text: Probablity for radiated photon behind the TPC
+  - 'off': 14
+    text: Probability that next shower found is from this track
+  - 'off': 15
+    text: Probability that OD-TE found is from this track
+  - 'off': 16
+    text: TANAGRA photon identifier (radiation behind TPC)
+  - 'off': 17
+    text: Tanagra identifier of the next shower
+  - 'off': 18
+    text: Probability from E/P
+  - 'off': 19
+    text: Probability from Z(TPC) - Z(HPC)
+  - 'off': 20
+    text: RICH tag
+  - 'off': 21
+    text: Probablity for radiated photon in front of the TPC
+  - 'off': 22
+    text: TANAGRA photon identifier (radiation in front of TPC)
+  - 'off': 23
+    text: Phi(extrapolation) - Phi(HPC) (position)
+  - 'off': 24
+    text: Normalized curvature change between ID/TPC
+  - 'off': 25
+    text: Normalized curvature change between TPC/OD
+  - 'off': 26
+    text: χ² of curvature change fit between ID/TPC
+  - 'off': 27
+    text: χ² of curvature change between fit TPC/OD
+  - 'off': 28
+    text: Fixed HPC_energy + nonlinearity corrections
+  - 'off': 29
+    text: Best estimate for electron energy at vertex
+  - 'off': 30
+    text: Electron Px fixed
+  - 'off': 31
+    text: Electron Py fixed
+  - 'off': 32
+    text: Electron Pz fixed
+  - 'off': 33
+    text: Probability from φ-direction mismatch
+  - 'off': 34
+    text: Combined dE/dX and HPC probability
+  - 'off': 35
+    text: Probability from dE/dX for electron
+  - 'off': 36
+    text: Probability from dE/dX for pion
+  - 'off': 37
+    text: Rotation angle from shower analysis
+  - 'off': 38
+    text: Significance of 2-peak shower substructure
+  - 'off': 39
+    text: Momentum from track refit + addition of radiation
+  - 'off': 40
+    text: Phi position at HPC boarder from TRK-EXTRAP

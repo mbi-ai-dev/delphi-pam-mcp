@@ -1,0 +1,25 @@
+format: short
+toc: "2.07"
+kind: blocklet
+name: DETP
+title: "PILOT RECORD DETP blocklet(13.5000)"
+id: "13.5000"
+parent: PILOT
+pages: [23]
+access: "IADDR = IPHPIC('DETP', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - versions: ">=1.04"
+    words:
+      - {off: 1, text: "Wordcount (7)"}
+      - off: 2
+        text: "Identifier and error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (0)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (5000)"}
+      - {off: 4, text: "Pressure in the TPC"}
+      - {off: 5, text: "Normalization used for the integerated dE/dx"}
+      - {off: 6, text: "Ratio (int.amplitude / max.amplitude)"}
+      - {off: 7, text: "Wordcount (7)"}
+notes: |
+  Since the version 1.04. The identifier is printed as (0) although the blocklet type is 13.5000.

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+/build/
+/dist/
+/.venv/
+/.venv-*/
+.pytest_cache/
+.ruff_cache/
+# the index is a cache (see cache.py); never commit one
+*.sqlite
+*.sqlite.*

@@ -1,0 +1,37 @@
+format: xshort
+toc: '3.19'
+kind: bank
+name: VSAT
+title: VSAT BANK
+id: '-32'
+parent: DTOP
+pages:
+- 137
+access: Link LVSAT = LQ(LDTOP-32); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: 1I−F
+  length: N
+  link: Link LVSAT = LQ(LDTOP-32)
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Number of non empty VSAT modules + 100×number of words per module
+  - group: For each non empty module
+    count: word +1, modulo 100
+    words:
+    - 'off': 1
+      text: Energy deposited in the fads of the module
+    - 'off': 2
+      text: X1 coordinate reconstructed from the first strip plane
+    - 'off': 3
+      text: X2 coordinate reconstructed from the second strip plane
+    - 'off': 4
+      text: Y coordinate reconstructed from the second strip plane
+    - 'off': 5
+      text: Z coordinate distance along the beam from the interaction point
+notes: |
+  Selected VSAT track elements TE (footnote 1).
+  1. The TE selection criteria applied are: Energy ≥ 0.2×Ebeam; 5. ≤ X1 ≤ 20.; 5. ≤ X2 ≤ 20.; Y ≤ 5.

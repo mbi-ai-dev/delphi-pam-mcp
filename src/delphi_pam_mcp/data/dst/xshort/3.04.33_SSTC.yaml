@@ -1,0 +1,72 @@
+format: xshort
+toc: 3.04.33
+kind: pa_module
+name: SSTC
+title: PA extra-module SSTC(33)
+id: '33'
+parent: PA
+pages:
+- 98
+access: L = LPHPA('SSTC', LPA, 0); word +n is Q(L+n)
+header:
+  length: variable
+variants:
+- words:
+  - 'off': 1
+    text: Label of the module ( =33 )
+  - group: Shower information
+    words:
+    - 'off': 1
+      text: Length of the shower information
+    - 'off': 2
+      text: Energy of the shower (GeV)
+    - 'off': 3
+      text: R (cm)
+    - 'off': 4
+      text: R × φ (cm × radian)
+    - 'off': 5
+      text: Number of towers (hits) in the shower
+    - 'off': 6
+      text: Charged tag from the veto counters (bitted word)
+      bits:
+      - bits: 1-3
+        text: Large veto
+        values:
+          0: no information available
+          1: tight photon
+          2: soft photon
+          3: electron
+      - bits: 4-6
+        text: Combined (small+large) veto
+        values:
+          0: no information available
+          1: tight photon
+          2: soft photon
+          3: very soft photon
+          4: electron
+      - bits: 7-12
+        text: Veto multiplicity side A
+      - bits: 13-18
+        text: Veto multiplicity side C
+      - bits: 19-24
+        text: not used
+    - 'off': 7
+      text: Silicon strip vertex position
+    - 'off': 8
+      text: Silicon strip reconstruction flag
+      values:
+        -2: no silicon information available
+        -1: shower inside the silicon region, but no reconstruction is possible
+        0: shower outside the silicon region
+        1: shower located within ± 0.1 m from IP
+        2: shower located within ± 0.3 m from IP
+        3: shower located within ± 0.5 m from IP
+        4: shower located within ± 1.0 m from IP
+        5: shower located within ± 1.5 m from IP
+        6: shower located beyond ± 1.5 m from IP
+notes: 'CONTENT: Shortened STIC information.
+
+
+  The shower words restart at +1 after the label (printed without a group heading); the TOC of the note numbers this entry 3.04.33 (out of sequence, between 3.04.24 and 3.04.25).
+
+  '

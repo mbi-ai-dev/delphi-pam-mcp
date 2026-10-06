@@ -1,0 +1,80 @@
+format: long
+toc: "3.04.22"
+kind: pa_module
+name: EMNC
+title: "PA extra-module EMNC(22)"
+id: "22"
+parent: PA
+pages: [99, 100]
+access: "L = LPHPA('EMNC', LPA, 0); word +n is Q(L+n)"
+header:
+  length: "variable"
+variants:
+  - words:
+      - {off: 1, text: "Label of the module (=22)"}
+      - {off: 2, text: "Number of associated shower + 100 × Detector identifier (9 = HPC, 26 = EMF)"}
+      - group: "For each shower"
+        count: "Number of associated shower (word +2 modulo 100)"
+        words:
+          - {off: 1, text: "Energy of the shower"}
+          - {off: 2, text: "X (coordinates of the shower)"}
+          - {off: 3, text: "Y (coordinates of the shower)"}
+          - {off: 4, text: "Z (coordinates of the shower)"}
+          - {off: 5, text: "Number of layer hit in this shower", cond: "HPC information"}
+          - off: 6
+            cond: "HPC information"
+            text: "Layer pattern (bitted word)"
+            bits:
+              - {bits: "1", text: "= 1 if hit in layer 1"}
+              - {bits: "2", text: "= 1 if hit in layer 2"}
+              - {bits: "3", text: "= 1 if hit in layer 3"}
+              - {bits: "4", text: "= 1 if hit in layer 4"}
+              - {bits: "5", text: "= 1 if hit in layer 5"}
+              - {bits: "6", text: "= 1 if hit in layer 6"}
+              - {bits: "7", text: "= 1 if hit in layer 7"}
+              - {bits: "8", text: "= 1 if hit in layer 8"}
+              - {bits: "9", text: "= 1 if hit in layer 9"}
+              - {bits: "10", text: "= 1 if hit in layer 10"}
+          - group: "For each layer (HPC information)"
+            count: "Number of layer hit in this shower (word +5, HPC)"
+            words:
+              - {off: 1, text: "Energy deposited in the layer"}
+          - {off: 5, text: "Number of associated showers", cond: "EMF information"}
+          - group: "For each shower (EMF information)"
+            count: "Number of associated showers (word +5, EMF)"
+            words:
+              - {off: 6, text: "Address of the central counter of the shower"}
+              - {off: 7, text: "Number of hitted blocks"}
+              - off: 6
+                cond: "second word printed as +6 (follows +7)"
+                text: "Block pattern (bitted word)"
+                bits:
+                  - {bits: "1", text: "= 1 if hit in block 1"}
+                  - {bits: "2", text: "= 1 if hit in block 2"}
+                  - {bits: "3", text: "= 1 if hit in block 3"}
+                  - {bits: "4", text: "= 1 if hit in block 4"}
+                  - {bits: "5", text: "= 1 if hit in block 5"}
+                  - {bits: "6", text: "= 1 if hit in block 6"}
+                  - {bits: "7", text: "= 1 if hit in block 7"}
+                  - {bits: "8", text: "= 1 if hit in block 8"}
+                  - {bits: "9", text: "= 1 if hit in block 9"}
+                  - {bits: "10", text: "= 0 free"}
+                  - {bits: "11", text: "= 1 if hit in block 1 and 2 of external frame"}
+                  - {bits: "12", text: "= 1 if hit in block 3 and 4 of external frame"}
+                  - {bits: "13", text: "= 1 if hit in block 5 and 6 of external frame"}
+                  - {bits: "14", text: "= 1 if hit in block 7 and 8 of external frame"}
+                  - {bits: "15", text: "= 1 if hit in block 9 and 10 of external frame"}
+                  - {bits: "16", text: "= 1 if hit in block 11 and 12 of external frame"}
+                  - {bits: "17", text: "= 1 if hit in block 13 and 14 of external frame"}
+                  - {bits: "18", text: "= 1 if hit in block 15 and 16 of external frame"}
+              - group: "For each block"
+                count: "not printed (number of hitted blocks, word +7)"
+                words:
+                  - off: 1
+                    text: "Energy deposited in the block(s), or ERROR FLAG (= 1000. + Energy if noisy glass)"
+                    values: {-9999: "non existing glass", -999: "dead sting glass", -998: "glass killed by EMFANA"}
+notes: |
+  Words +5 onwards of each shower depend on the detector: "HPC information" (detector 9) or
+  "EMF information" (detector 26). Offsets in the EMF part are transcribed as printed (+5, +6, +7,
+  then the block pattern again as +6 on page 100); they do not restart at +1.
+  ERROR FLAG values are printed as reals (-9999., -999., -998.).

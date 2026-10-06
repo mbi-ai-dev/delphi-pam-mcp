@@ -1,0 +1,21 @@
+format: long
+toc: 3.04.29
+kind: pa_module
+name: ODHI
+title: PA extra-module ODHI(29)
+id: '29'
+parent: PA
+pages:
+- 115
+access: L = LPHPA('ODHI', LPA, 0); word +n is Q(L+n)
+header:
+  length: 3 words
+variants:
+- words:
+  - 'off': 1
+    text: Label of the module ( =29 )
+  - 'off': 2
+    text: Number of OD hits with azimuthal angle φ < 5° from the TK angle extrapolated at the OD surface
+  - 'off': 3
+    text: Spread of these hits around the center of gravity
+notes: 'CONTENT: Outer Detector hits information'

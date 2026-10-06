@@ -1,0 +1,89 @@
+format: long
+toc: 3.11.03
+kind: sub_bank
+name: HOF_UNASSOCIATED_TE
+title: HOF unassociated TE BANK
+id: '-11'
+parent: UNASSOCIATED_TE
+pages:
+- 140
+- 141
+access: Link LPT = LQ(LPTEM-11); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: 4I −F
+  length: '14'
+  link: LPT = LQ(LPTEM-11)
+links:
+- 'off': 0
+  text: Next HOF unassociated TE bank
+variants:
+- words:
+  - 'off': 1
+    text: Module identifier ( = 29 )
+  - 'off': 2
+    text: Submodule identifier
+  - 'off': 3
+    text: Stage at which the TE was created (1 or 2)
+  - 'off': 4
+    text: TE data descriptor and measurement code
+    bits:
+    - bits: '1'
+      text: coordinate system
+      values:
+        0: coordinates are given as x, y, z
+        1: coordinates are given as R, RΦ, z
+    - bits: '2'
+      text: coordinate type
+      values:
+        0: standard coordinates (as above)
+        1: non-standard coordinates (u,v,z)
+    - bits: '3'
+      text: 1 if coordinate 1 is measured
+    - bits: '4'
+      text: 1 if coordinate 2 is measured
+    - bits: '5'
+      text: 1 if coordinate 3 is measured
+    - bits: '6'
+      text: 1 if t₁ (x or RΦ) is measured
+    - bits: '7'
+      text: 1 if t₂ (y or z ) is measured
+    - bits: '8'
+      text: 1 if θ is measured
+    - bits: '9'
+      text: 1 if φ is measured
+    - bits: '10'
+      text: 1 if 1/P is measured
+    - bits: '11'
+      text: 1 if 1/Pt is measured
+    - bits: '12'
+      text: 1 if E is measured
+    - bits: '13'
+      text: 1 if β is measured
+    - bits: '14'
+      text: 1 if dE/dx is measured
+    - bits: '15'
+      text: 1 if time is measured
+  - 'off': 5
+    text: 'Coordinate 1 : X or R (of TE reference point)'
+  - 'off': 6
+    text: 'Coordinate 2 : Y or RΦ (of TE reference point)'
+  - 'off': 7
+    text: 'Coordinate 3 : Z (of TE reference point)'
+  - 'off': 8
+    text: θ angle
+  - 'off': 9
+    text: φ angle
+  - 'off': 10
+    text: Time of flight measurement
+  - 'off': 11
+    text: Error on X
+  - 'off': 12
+    text: not used
+  - 'off': 13
+    text: Error on Y
+  - 'off': 14
+    text: Error on time (1.0)
+notes: 'DATA CONTENT: The bank contains extra information from the TER''s in the HOF Detector unassociated to the
+  TK of the track.'

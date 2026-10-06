@@ -1,0 +1,54 @@
+format: short
+toc: "2.06"
+kind: blocklet
+name: TRGR
+title: "PILOT RECORD TRGR blocklet(12.1)"
+id: "12.1"
+parent: PILOT
+pages: [22]
+access: "IADDR = IPHPIC('TRGR', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - words:
+      - {off: 1, text: "Wordcount (7)"}
+      - off: 2
+        text: "Identifier and error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (12)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (1)"}
+      - off: 4
+        text: "T4 tag"
+        bits:
+          - {bits: "1", text: "T4 HPC"}
+          - {bits: "5", text: "T4 EMF"}
+          - {bits: "9", text: "T4 TPC"}
+          - {bits: "13", text: "T4 STIC"}
+          - {bits: "17", text: "Team tag"}
+          - {bits: "21", text: "T3 tag"}
+          - {bits: "25", text: "T4 Pass"}
+          - {bits: "29", text: "T4 Delana"}
+      - off: 4
+        cond: "or"
+        text: "T4 tag (bits 1-32 as a whole)"
+        values: {0: "if no Tag set by T4", -1: "if T4 not there"}
+      - off: 5
+        text: "T3 single gamma bits"
+        bits:
+          - {bits: "2", text: "Bhabha"}
+          - {bits: "15-16", text: "Single Gamma"}
+      - off: 5
+        cond: "or"
+        text: "T3 single gamma bits (bits 1-32 as a whole)"
+        values: {-1: "if no T3 Trigger bank"}
+      - off: 6
+        text: "T3 TPC tag"
+        bits:
+          - {bits: "1-8", text: "HAD tag"}
+          - {bits: "9-16", text: "LEP tag"}
+          - {bits: "17-24", text: "LLB tag"}
+          - {bits: "25-32", text: "TPC tag"}
+      - off: 6
+        cond: "or"
+        text: "T3 TPC tag (bits 1-32 as a whole)"
+        values: {-1: "if no T3 Trigger bank"}
+      - {off: 7, text: "Wordcount (7)"}

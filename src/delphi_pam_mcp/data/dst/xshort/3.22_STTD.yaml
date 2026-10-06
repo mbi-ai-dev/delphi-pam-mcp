@@ -1,0 +1,56 @@
+format: xshort
+toc: '3.22'
+kind: bank
+name: STTD
+title: STTD BANK
+id: '-43'
+parent: DTOP
+pages:
+- 140
+- 141
+access: Link LSTTD = LQ(LDTOP-43); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −I
+  length: N
+  link: Link LSTTD = LQ(LDTOP-43)
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Number of clusters (hits) in the event
+  - group: For each cluster
+    count: word +1
+    words:
+    - 'off': 1
+      text: Module number
+    - 'off': 2
+      text: Cluster local coordinate × 10000
+    - 'off': 3
+      text: Error of cluster local coordinate × 10000
+    - 'off': 4
+      text: TANAGRA identifier of the TK or TE
+    - 'off': 5
+      text: Number of strips in the cluster + 100 × truth label
+    - 'off': 6
+      text: TANAGRA identifier of the TDR
+    - 'off': 7
+      text: Number of the first strip in the cluster
+    - group: For each strip in the cluster
+      count: word +5 of the cluster, modulo 100
+      words:
+      - 'off': 1
+        text: Noise and signal in the strip
+        bits:
+        - bits: 1-10
+          text: noise in the strip
+        - bits: 11-20
+          text: signal in the strip
+notes: |
+  VFT Ministrip cluster data.
+  Page 141 (the last page of the note) is the REFERENCES list, not part of the bank:
+  [1] "ZEBRA User Guide", CERN Program Library, J.Zoll
+  [2] "PHDST Package Description, Version 3.00", N.Smirnov and V.Perevozchikov, DELPHI 92-118 PROG 189 Rev 3, 5 September 1994
+  [3] "DELPHI Pilot Record Description", Y.Sacquin, DELPHI 91-90 PROG 177, 23 September 1991; "DELPHI DST Content, Version 3.36", Y.Sacquin, DELPHI 94-161 PROG 210 Rev 1, 20 December 1996
+  [4] "DELANA – Delphi Analysis Package", User's Guide Version 3.4, DELPHI 89-67 PROG 142, 10 July 1989

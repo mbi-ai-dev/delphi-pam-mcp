@@ -1,0 +1,283 @@
+format: xshort
+toc: "2.04"
+kind: blocklet
+name: DANA
+title: "PILOT RECORD DANA blocklet(8.0)"
+id: "8.0"
+parent: PILOT
+pages: [18, 19, 20, 21, 22]
+access: "IADDR = IPHPIC('DANA', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - words:
+      - {off: 1, text: "Wordcount (58)"}
+      - off: 2
+        text: "Identifier / error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (8)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (0)"}
+      - {off: 4, text: "Detectors in the central partition (bitted word)"}
+      - off: 5
+        text: "Reconstruction status bits − each bit indicates which detector/processor has been processed in DELANA"
+        bits:
+          - {bits: "4", text: "VD"}
+          - {bits: "5", text: "ID"}
+          - {bits: "6", text: "TPC"}
+          - {bits: "7", text: "RIB"}
+          - {bits: "9", text: "OD"}
+          - {bits: "10", text: "HPC"}
+          - {bits: "12", text: "TOF"}
+          - {bits: "14", text: "HAB"}
+          - {bits: "15", text: "MUB"}
+          - {bits: "18", text: "MUS"}
+          - {bits: "19", text: "STIC"}
+          - {bits: "21", text: "FCA"}
+          - {bits: "22", text: "RIF"}
+          - {bits: "23", text: "HAF"}
+          - {bits: "24", text: "SAT"}
+          - {bits: "25", text: "LUM"}
+          - {bits: "26", text: "FCB"}
+          - {bits: "27", text: "EMF"}
+          - {bits: "30", text: "HOF"}
+          - {bits: "31", text: "MUF"}
+      - off: 6
+        text: "Run statistics"
+        bits:
+          - {bits: "1-16", text: "number of Z⁰ hadronic so far in the run"}
+          - {bits: "17-32", text: "number of Bhabha so far in the run"}
+      - {off: 7, text: "Atmospheric presure in Delphi (in mbar)"}
+      - {off: 8, text: "X coordinate of primary vertex (in μm)"}
+      - {off: 9, text: "Y coordinate of primary vertex (in μm)"}
+      - {off: 10, text: "Z coordinate of primary vertex (in μm)"}
+      - off: 11
+        text: "Event topology at primary vertex (bitted word)"
+        bits:
+          - {bits: "1-8", text: "neutrals"}
+          - {bits: "9-16", text: "gammas"}
+          - {bits: "17-24", text: "negative particles"}
+          - {bits: "25-32", text: "positive particles"}
+      - {off: 12, text: "Size of the Raw data (number of words"}
+      - {off: 13, text: "Energy in the Center of Mass from LEP (in MeV)"}
+      - {off: 14, text: "Date of processing ('yymmdd')"}
+      - {off: 15, text: "Time of processing ('hhmmss')"}
+      - off: 16
+        text: "Magnetic filed measured (bitted word)"
+        bits:
+          - {bits: "1-24", text: "magnet power supply current (Amps) or field (Gauss)"}
+          - {bits: "25", text: "current or field flag", values: {0: "if the current measured", 1: "if the field measured"}}
+      - off: 17
+        text: "Outer detector time flag"
+        values:
+          -1: "unknown"
+          0: "event in time with BCO"
+          1: "cosmic (not in time with BCO)"
+      - off: 18
+        text: "DELANA tagging bits"
+        bits:
+          - {bits: "1", text: "= 1 if Hadronic Z⁰"}
+          - {bits: "2", text: "= 1 if Leptonic Z⁰"}
+          - {bits: "3", text: "= 1 if Ambiguous Z⁰"}
+          - {bits: "4", text: "= 1 if Cosmic or beam gas"}
+          - {bits: "5", text: "= 1 if SAT/STIC bhabha"}
+          - {bits: "6", text: "= 1 if Calibration (STP)"}
+          - {bits: "7", text: "= 1 if Calorimetric energy"}
+          - {bits: "11", text: "= 1 if Single e⁺ or e⁻ (low energy)"}
+          - {bits: "12", text: "= 1 if Compton tag for HPC"}
+          - {bits: "13", text: "= 1 if STP event 2 tracks Barrel"}
+          - {bits: "14", text: "= 1 if STP event 2 elm. showers Barrel"}
+          - {bits: "15", text: "= 1 if STP event 2 tracks Forward"}
+          - {bits: "16", text: "= 1 if STP event 2 elm. showers Forward"}
+          - {bits: "17", text: "= 1 if Forward e⁺e⁻ without tracks"}
+          - {bits: "18", text: "= 1 if Additional Tau event"}
+          - {bits: "19", text: "= 1 if Super hadronic for team 4"}
+          - {bits: "20", text: "= 1 if Team 3 tag from DELANA"}
+          - {bits: "21", text: "= 1 if gg-ll with SAT/VSAT tag"}
+          - {bits: "22", text: "= 1 if gg-ll without forward tag"}
+          - {bits: "23", text: "= 1 if gg-ll MUB/MUS in ≥ 1 track"}
+          - {bits: "24", text: "= 1 if gg-ll HAC in ≥ 1 track"}
+          - {bits: "25", text: "= 1 if Event fails gg filter"}
+          - {bits: "26", text: "= 1 if gg tag for LEP2 canceled due to noise"}
+          - {bits: "27", text: "= 1 if the event passes DELANA pre-filter"}
+          - {bits: "28-32", text: "= 0 free"}
+      - {off: 19, text: "DELANA cradle date"}
+      - {off: 20, text: "Timing data from OD or T⁰ offset for cosmics"}
+      - {off: 21, text: "LEP status"}
+      - {off: 22, text: "LEP colimator status"}
+      - off: 23
+        text: "Status of Data Base and related information (bitted word)"
+        bits:
+          - {bits: "1", text: "= 1 data base available"}
+          - {bits: "2", text: "= 1 trigger partition available"}
+          - {bits: "3", text: "= 1 discrepency in FILL number"}
+          - {bits: "4", text: "= 1 discrepency in LEP status"}
+          - {bits: "5", text: "= 1 discrepency in colimator status"}
+          - {bits: "6", text: "= 1 Ebeam from data base"}
+          - {bits: "7", text: "= 1 Ebeam from first estimate in Trigger Partition"}
+          - {bits: "8", text: "= 1 Ebeam from final estimate in Trigger Partition"}
+          - {bits: "9", text: "= 1 Ebeam from data cards"}
+          - {bits: "10", text: "= 1 Magnet current from data base"}
+          - {bits: "11", text: "= 1 Magnet current from Trigger Partition"}
+          - {bits: "12", text: "= 1 Magnet current from data cards"}
+          - {bits: "13-32", text: "= 0 free"}
+      - {off: 24, text: "MUB information"}
+      - {off: 25, text: "MUB information"}
+      - off: 26
+        text: "VD status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 27
+        text: "ID status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 28
+        text: "TPC status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 29
+        text: "RIB status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - {off: 30, text: "free"}
+      - off: 31
+        text: "OD status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 32
+        text: "HPC status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - {off: 33, text: "HPC information"}
+      - off: 34
+        text: "TOF status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 35
+        text: "HAB status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - {off: 36, text: "HAB information"}
+      - off: 37
+        text: "MUB status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - {off: 38, text: "MUB information"}
+      - {off: 39, text: "MUB information"}
+      - {off: 40, text: "MUB information"}
+      - off: 41
+        text: "VSAT status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 42
+        text: "HAC status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 43
+        text: "FCA status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 44
+        text: "RIF status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 45
+        text: "HAF status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 46
+        text: "SAT status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 47
+        text: "VSAT status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 48
+        text: "FCB status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 49
+        text: "EMF status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - {off: 50, text: "FCB information"}
+      - {off: 51, text: "SAT information"}
+      - off: 52
+        text: "HOF status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 53
+        text: "MUF status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 54
+        text: "VFT Pixels status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 55
+        text: "VFT Ministrips status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 56
+        text: "MUS status word (bitted)"
+        bits:
+          - {bits: "1-4", text: "status flag 1"}
+          - {bits: "5-8", text: "status flag 2"}
+          - {bits: "9-32", text: "detector user bits"}
+      - off: 57
+        text: "TPC missing fips (bitted)"
+        bits:
+          - {bits: "1-6", text: "TPC-CPx1 x=0-5 (blue fip)"}
+          - {bits: "7-12", text: "TPC-CPx5 x=0-5 (blue fip)"}
+          - {bits: "13-18", text: "TPC-CPx3 x=0-5 (red fip)"}
+          - {bits: "19-24", text: "TPC-WCPx x=0-5 (wire fip)"}
+          - {bits: "25", text: "TPC0 missing in start of run"}
+          - {bits: "26", text: "TPC1 missing in start of run"}
+      - {off: 58, text: "Wordcount (58)"}
+notes: |
+  +8 … +10 are printed as one bracket "X ) Y ) > coordinates of primary vertex (in μm) Z )".
+  The VSAT status word appears twice as printed (+41 and +47); +42 is the HAC status word.
+  Word +12 is printed "Size of the Raw data (number of words" (closing parenthesis missing).

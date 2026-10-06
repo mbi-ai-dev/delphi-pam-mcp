@@ -1,0 +1,39 @@
+format: long
+toc: "3.04.11"
+kind: pa_module
+name: TDHA
+title: "PA extra-module TDHA(11)"
+id: "11"
+parent: PA
+pages: [80]
+access: "L = LPHPA('TDHA', LPA, 0); word +n is Q(L+n)"
+header:
+  length: "variable"
+variants:
+  - versions: all
+    words:
+      - {off: 1, text: "Label of the module ( =11 )"}
+      - {off: 2, text: "Number of HCAL layers Nl"}
+      - group: "For each layer"
+        count: "Nl (word +2)"
+        words:
+          - {off: 1, text: "Length of the layer data"}
+          - {off: 2, text: "Layer number"}
+          - {off: 3, text: "Location : 0. = barrel, 1. = end-cap", values: {"0.": barrel, "1.": end-cap}}
+          - {off: 4, text: "X/R (for the extrapolated track)"}
+          - {off: 5, text: "Y/Rφ (for the extrapolated track)"}
+          - {off: 6, text: "Z (for the extrapolated track)"}
+          - {off: 7, text: "θ (for the extrapolated track)"}
+          - {off: 8, text: "φ (for the extrapolated track)"}
+          - {off: 9, text: "Number of associated TD's in the layer Ntd"}
+          - group: "For each associated TD"
+            count: "Ntd (layer word +9)"
+            words:
+              - {off: 1, text: "X/R"}
+              - {off: 2, text: "Y/Rφ"}
+              - {off: 3, text: "Z"}
+              - {off: 4, text: "Energy"}
+notes: |
+  The module contains individual TD information for the HCAL data associated to an isolated track.
+  It is intended for a better muon identification.
+  The coordinates given in the module are at constant R for the Barrel or at constant Z for the End-caps.

@@ -1,0 +1,29 @@
+format: long
+toc: B.2.05
+kind: bank
+name: BEAM
+title: BEAM BANK
+id: '-2'
+parent: GEN
+pages:
+- 194
+access: Link LBEAM = LQ(LGEN-2); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −F
+  length: '3'
+  link: Link LBEAM = LQ(LGEN-2)
+variants:
+- words:
+  - 'off': 1
+    text: Mean value of the beam energy
+  - 'off': 2
+    text: Spread (width) of the beam energy
+  - 'off': 3
+    text: Flag for energy distribution
+    values:
+      1: goussian
+      2: constant
+notes: |
+  Beam parameters.

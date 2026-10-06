@@ -1,0 +1,59 @@
+format: xshort
+toc: 3.04.05
+kind: pa_module
+name: TRAC
+title: PA extra-module TRAC(8)
+id: '8'
+parent: PA
+pages:
+- 61
+access: L = LPHPA('TRAC', LPA, 0); word +n is Q(L+n)
+header:
+  length: '21'
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Label of the module ( =8 )
+  - 'off': 2
+    text: ε impact parameter
+  - 'off': 3
+    text: z impact parameter
+  - 'off': 4
+    text: θ angle
+  - 'off': 5
+    text: φ angle
+  - 'off': 6
+    text: 1./R (R - radius of the curvature)
+  - 'off': 7
+    text: 'Weight matrix for these parameters: ε − ε'
+  - 'off': 8
+    text: 'Weight matrix for these parameters: z − ε'
+  - 'off': 9
+    text: 'Weight matrix for these parameters: z − z'
+  - 'off': 10
+    text: 'Weight matrix for these parameters: ε − θ'
+  - 'off': 11
+    text: 'Weight matrix for these parameters: z − θ'
+  - 'off': 12
+    text: 'Weight matrix for these parameters: θ − θ'
+  - 'off': 13
+    text: 'Weight matrix for these parameters: ε − φ'
+  - 'off': 14
+    text: 'Weight matrix for these parameters: z − φ'
+  - 'off': 15
+    text: 'Weight matrix for these parameters: θ − φ'
+  - 'off': 16
+    text: 'Weight matrix for these parameters: φ − φ'
+  - 'off': 17
+    text: 'Weight matrix for these parameters: ε − 1/R'
+  - 'off': 18
+    text: 'Weight matrix for these parameters: z − 1/R'
+  - 'off': 19
+    text: 'Weight matrix for these parameters: θ − 1/R'
+  - 'off': 20
+    text: 'Weight matrix for these parameters: φ − 1/R'
+  - 'off': 21
+    text: 'Weight matrix for these parameters: 1/R − 1/R'
+notes: |
+  The PA extra-module TRAC(8) does not exist for the neutral tracks.

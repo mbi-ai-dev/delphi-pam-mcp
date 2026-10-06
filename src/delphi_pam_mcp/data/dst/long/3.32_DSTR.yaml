@@ -1,0 +1,52 @@
+format: long
+toc: "3.32"
+kind: bank
+name: DSTR
+title: "DSTR BANK"
+id: "-31"
+parent: DTOP
+pages: [171, 172]
+access: "Link LDSTR = LQ(LDTOP-31); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "5N_D*"
+  data_format: "1I−F"
+  length: "N"
+  link: "LDSTR = LQ(LDTOP-31)"
+links:
+  - {expr: "LQ(LDSTR-5*I+4)", text: "−L1: PA bank of the i-th D* decay product: slow π"}
+  - {expr: "LQ(LDSTR-5*I+3)", text: "−L2: PA bank of the i-th D* decay product: K from D0"}
+  - {expr: "LQ(LDSTR-5*I+2)", text: "−L3: PA bank of the i-th D* decay product: π from D0"}
+  - {expr: "LQ(LDSTR-5*I+1)", text: "−L4: PA bank of the i-th D* decay product: π from D0 (if any)"}
+  - {expr: "LQ(LDSTR-5*I)", text: "−L5: PA bank of the i-th D* decay product: π from D0 (if any)"}
+variants:
+  - words:
+      - {off: 1, text: "Number of reconstructed D* + 100×number of words per D* (Reconstructed D* candidates)"}
+      - group: "For each D* candidate"
+        count: "number of reconstructed D* (word +1 modulo 100)"
+        words:
+          - {off: 1, text: "D* candidate type", values: {1: "D* normal", 11: "D0 mass side band", 21: "(D*−D0) mass side band"}}
+          - {off: 2, text: "D* momentum"}
+          - {off: 3, text: "Probability of the D0 vertex fit"}
+          - {off: 4, text: "X coordinate of the D0 vertex"}
+          - {off: 5, text: "Y coordinate of the D0 vertex"}
+          - {off: 6, text: "Z coordinate of the D0 vertex"}
+          - {off: 7, text: "XY flight distance of the D0 vertex"}
+          - {off: 8, text: "cos(θ) of K in the D0 rest frame"}
+          - {off: 9, text: "D0 mass (negative for antiparticle)"}
+          - {off: 10, text: "(D*−D0) mass"}
+          - {off: 11, text: "Px refitted momentum of the slow π"}
+          - {off: 12, text: "Py refitted momentum of the slow π"}
+          - {off: 13, text: "Pz refitted momentum of the slow π"}
+          - {off: 14, text: "Px refitted momentum of the K from D0"}
+          - {off: 15, text: "Py refitted momentum of the K from D0"}
+          - {off: 16, text: "Pz refitted momentum of the K from D0"}
+          - {off: 17, text: "Px refitted momentum of the π from D0"}
+          - {off: 18, text: "Py refitted momentum of the π from D0"}
+          - {off: 19, text: "Pz refitted momentum of the π from D0"}
+          - {off: 20, text: "Px refitted momentum of the π from D0 (if any)"}
+          - {off: 21, text: "Py refitted momentum of the π from D0 (if any)"}
+          - {off: 22, text: "Pz refitted momentum of the π from D0 (if any)"}
+          - {off: 23, text: "Px refitted momentum of the π from D0 (if any)"}
+          - {off: 24, text: "Py refitted momentum of the π from D0 (if any)"}
+          - {off: 25, text: "Pz refitted momentum of the π from D0 (if any)"}

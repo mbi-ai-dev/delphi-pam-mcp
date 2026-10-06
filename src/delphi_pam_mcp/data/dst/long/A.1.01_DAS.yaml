@@ -1,0 +1,47 @@
+format: long
+toc: A.1.01
+kind: blocklet
+name: DAS
+title: SOR PILOT RECORD DAS blocklet(0.0)
+id: '0.0'
+parent: PILOT(SOR/BOF)
+pages:
+- 179
+- 180
+access: IADDR = IPHPIC('DAS', 0); word +n is IPILOT(IADDR+n)
+variants:
+- words:
+  - 'off': 1
+    text: Wordcount (12)
+  - 'off': 2
+    text: Identifier / error code (bitted word)
+    bits:
+    - bits: 1-4
+      text: Identifier (0)
+    - bits: 5-32
+      text: Error code (usualy FF10)
+  - 'off': 3
+    text: Sub-identifier (0)
+  - 'off': 4
+    text: Record type
+    values:
+      11: SOR (Start Of Run)
+      61: BOF (Beginning Of File)
+  - 'off': 5
+    text: Experiment number
+  - 'off': 6
+    text: Run number
+  - 'off': 7
+    text: File sequence number
+  - 'off': 8
+    text: T2 (trigger level 2) event number =-11
+  - 'off': 9
+    text: Event number = 1
+  - 'off': 10
+    text: Event date (format 'yymmdd')
+  - 'off': 11
+    text: Event time (format 'hhmmss')
+  - 'off': 12
+    text: Wordcount (12)
+notes: |
+  Appendix A "SOR and BOF STATUS", A.1 "SOR and BOF Pilot Record". The page heading reads "SOR PILOT RECORD / DAS blocklet(0.0)"; the same layout is used for the BOF record (record type 61). Printed page 180 is blank.

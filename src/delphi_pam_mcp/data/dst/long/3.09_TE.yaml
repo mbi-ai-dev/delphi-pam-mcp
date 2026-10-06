@@ -1,0 +1,60 @@
+format: long
+toc: '3.09'
+kind: bank
+name: TE
+title: TE BANK(7)
+id: '-7'
+parent: DTOP
+pages:
+- 132
+access: Link LDETE = LQ(LDTOP-7); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '4'
+  data_format: −I
+  length: '19'
+  link: LDETE = LQ(LDTOP-7)
+variants:
+- words:
+  - 'off': 1
+    text: TE's reconstructed by VD
+  - 'off': 2
+    text: TE's reconstructed by ID
+  - 'off': 3
+    text: TE's reconstructed by TPC
+  - 'off': 4
+    text: TE's reconstructed by RIB
+  - 'off': 5
+    text: TE's reconstructed by OD
+  - 'off': 6
+    text: TE's reconstructed by HPC
+  - 'off': 7
+    text: TE's reconstructed by TOF
+  - 'off': 8
+    text: TE's reconstructed by HAC
+  - 'off': 9
+    text: TE's reconstructed by MUB
+  - 'off': 10
+    text: TE's reconstructed by FCA
+  - 'off': 11
+    text: TE's reconstructed by RIF
+  - 'off': 12
+    text: TE's reconstructed by HAF
+  - 'off': 13
+    text: TE's reconstructed by SAT
+  - 'off': 14
+    text: TE's reconstructed by LUM
+  - 'off': 15
+    text: TE's reconstructed by FCB
+  - 'off': 16
+    text: TE's reconstructed by EMF
+  - 'off': 17
+    text: TE's reconstructed by HOF
+  - 'off': 18
+    text: TE's reconstructed by MUF
+  - 'off': 19
+    text: TE's reconstructed by CCA
+  - 'off': 20
+    text: TE's reconstructed by STRAW
+notes: 'LINKS not used. DATA CONTENT: Number of TE''s (track elements) reconstructed by each detector or module
+  in the event. The header prints 19 data words although 20 words (+1 … +20) are listed.'

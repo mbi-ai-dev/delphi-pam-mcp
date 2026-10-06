@@ -1,0 +1,86 @@
+format: long
+toc: 3.04.30
+kind: pa_module
+name: PHOT
+title: PA extra-module PHOT(30)
+id: '30'
+parent: PA
+pages:
+- 116
+- 117
+access: L = LPHPA('PHOT', LPA, 0); word +n is Q(L+n)
+header:
+  length: 6 or 26(33) words
+variants:
+- words:
+  - 'off': 1
+    text: Label of the module ( =30 )
+  - 'off': 2
+    text: Length of γ part + 100 × length of π⁰ part
+  - 'off': 3
+    text: Energy weighted depth (γ information)
+  - 'off': 4
+    text: 1000 × number of clusters + 100 × first layer number + 10 × number of layers + maximum number of consecutive
+      layers (γ information)
+  - 'off': 5
+    text: Transverse shower fluctuation measure (γ information)
+  - 'off': 6
+    text: Longitudinal shower fit (reserved for) (γ information)
+  - 'off': 7
+    text: Mass of HPCANA tensor fit (π⁰ information)
+  - 'off': 8
+    text: Rotation angle of HPCANA tensor fit (π⁰ information)
+  - 'off': 9
+    text: 1-st eigenvalue of HPCANA tensor (π⁰ information)
+  - 'off': 10
+    text: 2-nd eigenvalue of HPCANA tensor (π⁰ information)
+  - 'off': 11
+    text: Number of connected maxima in HPCANA (π⁰ information)
+  - 'off': 12
+    text: Number of accepted maxima in HPCANA (π⁰ information)
+  - 'off': 13
+    text: Realtive energy of the first Gaussian (π⁰ information)
+  - 'off': 14
+    text: Position of the first Gaussian (π⁰ information)
+  - 'off': 15
+    text: Width of the first Gaussian (π⁰ information)
+  - 'off': 16
+    text: Position of the second Gaussian (π⁰ information)
+  - 'off': 17
+    text: Width of the second Gaussian (π⁰ information)
+  - 'off': 18
+    text: Fitted mass (π⁰ information)
+  - 'off': 19
+    text: 1-st eigenvalue (π⁰ information)
+  - 'off': 20
+    text: 2-nd eigenvalue (π⁰ information)
+  - 'off': 21
+    text: Rotation angle (π⁰ information)
+  - 'off': 22
+    text: θ of the shower center (π⁰ information)
+  - 'off': 23
+    text: φ of the shower center (π⁰ information)
+  - 'off': 24
+    text: θ of the shower (π⁰ information)
+  - 'off': 25
+    text: φ of the shower (π⁰ information)
+  - 'off': 26
+    text: Number of OD links + 100 × number of stray showers (π⁰ information)
+  - 'off': 27
+    text: Number of weighted HPC hits in the main peak after the π⁰ mass constraint fit (π⁰/γ separation)
+  - 'off': 28
+    text: Number of weighted HPC hits in the second peak after the π⁰ mass constraint fit (π⁰/γ separation)
+  - 'off': 29
+    text: χ² of the π⁰ mass constraint fit (π⁰/γ separation)
+  - 'off': 30
+    text: Number of fitted bins (degrees of freedom) of the π⁰ mass constraint fit (π⁰/γ separation)
+  - 'off': 31
+    text: χ² of the γ constraint fit (π⁰/γ separation)
+  - 'off': 32
+    text: Gaussian width of the γ shower shape in φ (π⁰/γ separation)
+  - 'off': 33
+    text: Gaussian width of the γ shower shape in θ (π⁰/γ separation)
+notes: 'CONTENT: γ and π⁰ identification in HPC
+
+  Sub-headings as printed: ''γ information'' (+3 … +6), ''π⁰ information'' (+7 … +26), ''π⁰/γ separation'' (+27
+  … +33). ''Realtive'' (+13) is a typo in the note, kept as printed.'

@@ -1,0 +1,429 @@
+format: long
+toc: '2.13'
+kind: blocklet
+name: DETI
+title: PILOT RECORD DETI blocklet(13.4000)
+id: '13.4000'
+parent: PILOT
+pages:
+- 36
+- 37
+- 38
+access: IADDR = IPHPIC('DETI', 0); word +n is IPILOT(IADDR+n)
+variants:
+- words:
+  - 'off': 1
+    text: Wordcount (70)
+  - 'off': 2
+    text: Identifier / Error code
+    bits:
+    - bits: 1-4
+      text: Identifier (13)
+    - bits: 5-32
+      text: Error code (usualy FF10)
+  - 'off': 3
+    text: Sub-identifier (4000)
+  - 'off': 4
+    text: T0 / T0_bpu
+    bits:
+    - bits: 1-16
+      text: T0 × 100
+    - bits: 17-32
+      text: T0_bpu × 100
+  - 'off': 5
+    text: Jet_pressure / bpu_time
+    bits:
+    - bits: 1-16
+      text: Jet_pressure × 10000
+    - bits: 17-32
+      text: bpu_time × 100
+  - 'off': 6
+    text: Temp1 / Atm_pressure
+    bits:
+    - bits: 1-16
+      text: Temp1 × 10000
+    - bits: 17-32
+      text: Atm_pressure × 10000
+  - 'off': 7
+    text: Temp(2) / Temp(1)
+    bits:
+    - bits: 1-16
+      text: Temp( 2) × 100
+    - bits: 17-32
+      text: Temp( 1) × 100
+  - 'off': 8
+    text: Temp(4) / Temp(3)
+    bits:
+    - bits: 1-16
+      text: Temp( 4) × 100
+    - bits: 17-32
+      text: Temp( 3) × 100
+  - 'off': 9
+    text: Temp(6) / Temp(5)
+    bits:
+    - bits: 1-16
+      text: Temp( 6) × 100
+    - bits: 17-32
+      text: Temp( 5) × 100
+  - 'off': 10
+    text: Temp(8) / Temp(7)
+    bits:
+    - bits: 1-16
+      text: Temp( 8) × 100
+    - bits: 17-32
+      text: Temp( 7) × 100
+  - 'off': 11
+    text: Temp(10) / Temp(9)
+    bits:
+    - bits: 1-16
+      text: Temp(10) × 100
+    - bits: 17-32
+      text: Temp( 9) × 100
+  - 'off': 12
+    text: Jet anode volts 2 / 1
+    bits:
+    - bits: 1-16
+      text: Jet anode volts 2
+    - bits: 17-32
+      text: Jet anode volts 1
+  - 'off': 13
+    text: Jet anode volts 4 / 3
+    bits:
+    - bits: 1-16
+      text: Jet anode volts 4
+    - bits: 17-32
+      text: Jet anode volts 3
+  - 'off': 14
+    text: Jet anode volts 6 / 5
+    bits:
+    - bits: 1-16
+      text: Jet anode volts 6
+    - bits: 17-32
+      text: Jet anode volts 5
+  - 'off': 15
+    text: Jet anode volts 8 / 7
+    bits:
+    - bits: 1-16
+      text: Jet anode volts 8
+    - bits: 17-32
+      text: Jet anode volts 7
+  - 'off': 16
+    text: Jet anode volts 10 / 9
+    bits:
+    - bits: 1-16
+      text: Jet anode volts 10
+    - bits: 17-32
+      text: Jet anode volts 9
+  - 'off': 17
+    text: Jet anode volts 12 / 11
+    bits:
+    - bits: 1-16
+      text: Jet anode volts 12
+    - bits: 17-32
+      text: Jet anode volts 11
+  - 'off': 18
+    text: Jet anode volts 14 / 13
+    bits:
+    - bits: 1-16
+      text: Jet anode volts 14
+    - bits: 17-32
+      text: Jet anode volts 13
+  - 'off': 19
+    text: Jet anode volts 16 / 15
+    bits:
+    - bits: 1-16
+      text: Jet anode volts 16
+    - bits: 17-32
+      text: Jet anode volts 15
+  - 'off': 20
+    text: Jet anode volts 18 / 17
+    bits:
+    - bits: 1-16
+      text: Jet anode volts 18
+    - bits: 17-32
+      text: Jet anode volts 17
+  - 'off': 21
+    text: Jet anode volts 20 / 19
+    bits:
+    - bits: 1-16
+      text: Jet anode volts 20
+    - bits: 17-32
+      text: Jet anode volts 19
+  - 'off': 22
+    text: Jet anode volts 22 / 21
+    bits:
+    - bits: 1-16
+      text: Jet anode volts 22
+    - bits: 17-32
+      text: Jet anode volts 21
+  - 'off': 23
+    text: Jet anode volts 24 / 23
+    bits:
+    - bits: 1-16
+      text: Jet anode volts 24
+    - bits: 17-32
+      text: Jet anode volts 23
+  - 'off': 24
+    text: Jet field shaping volts 2 / 1
+    bits:
+    - bits: 1-16
+      text: Jet field shaping volts 2
+    - bits: 17-32
+      text: Jet field shaping volts 1
+  - 'off': 25
+    text: Jet field shaping volts 4 / 3
+    bits:
+    - bits: 1-16
+      text: Jet field shaping volts 4
+    - bits: 17-32
+      text: Jet field shaping volts 3
+  - 'off': 26
+    text: Jet field shaping volts 6 / 5
+    bits:
+    - bits: 1-16
+      text: Jet field shaping volts 6
+    - bits: 17-32
+      text: Jet field shaping volts 5
+  - 'off': 27
+    text: Jet field shaping volts 8 / 7
+    bits:
+    - bits: 1-16
+      text: Jet field shaping volts 8
+    - bits: 17-32
+      text: Jet field shaping volts 7
+  - 'off': 28
+    text: Jet field shaping volts 10 / 9
+    bits:
+    - bits: 1-16
+      text: Jet field shaping volts 10
+    - bits: 17-32
+      text: Jet field shaping volts 9
+  - 'off': 29
+    text: Jet field shaping volts 12 / 11
+    bits:
+    - bits: 1-16
+      text: Jet field shaping volts 12
+    - bits: 17-32
+      text: Jet field shaping volts 11
+  - 'off': 30
+    text: Jet field shaping volts 14 / 13
+    bits:
+    - bits: 1-16
+      text: Jet field shaping volts 14
+    - bits: 17-32
+      text: Jet field shaping volts 13
+  - 'off': 31
+    text: Jet field shaping volts 16 / 15
+    bits:
+    - bits: 1-16
+      text: Jet field shaping volts 16
+    - bits: 17-32
+      text: Jet field shaping volts 15
+  - 'off': 32
+    text: Jet field shaping volts 18 / 17
+    bits:
+    - bits: 1-16
+      text: Jet field shaping volts 18
+    - bits: 17-32
+      text: Jet field shaping volts 17
+  - 'off': 33
+    text: Jet field shaping volts 20 / 19
+    bits:
+    - bits: 1-16
+      text: Jet field shaping volts 20
+    - bits: 17-32
+      text: Jet field shaping volts 19
+  - 'off': 34
+    text: Jet field shaping volts 22 / 21
+    bits:
+    - bits: 1-16
+      text: Jet field shaping volts 22
+    - bits: 17-32
+      text: Jet field shaping volts 21
+  - 'off': 35
+    text: Jet field shaping volts 24 / 23
+    bits:
+    - bits: 1-16
+      text: Jet field shaping volts 24
+    - bits: 17-32
+      text: Jet field shaping volts 23
+  - 'off': 36
+    text: Jet trigger bits
+    bits:
+    - bits: 1-24
+      text: Jet trigger bits
+    - bits: 25-32
+      text: not used
+  - 'off': 37
+    text: TL anode trigger bits
+    bits:
+    - bits: 1-24
+      text: TL anode trigger bits
+    - bits: 25-32
+      text: not used
+  - 'off': 38
+    text: TL cathode trigger bits 1-24
+    bits:
+    - bits: 1-24
+      text: TL cathode trigger bits 1-24
+    - bits: 25-32
+      text: not used
+  - 'off': 39
+    text: TL cathode trigger bits 25-48
+    bits:
+    - bits: 1-24
+      text: TL cathode trigger bits 25-48
+    - bits: 25-32
+      text: not used
+  - 'off': 40
+    text: TL hit bits for layer 1
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 1
+  - 'off': 41
+    text: TL hit bits for layer 1
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 1
+  - 'off': 42
+    text: TL hit bits for layer 1
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 1
+  - 'off': 43
+    text: TL hit bits for layer 1
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 1
+  - 'off': 44
+    text: TL hit bits for layer 1
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 1
+  - 'off': 45
+    text: TL hit bits for layer 1
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 1
+  - 'off': 46
+    text: TL hit bits for layer 2
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 2
+  - 'off': 47
+    text: TL hit bits for layer 2
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 2
+  - 'off': 48
+    text: TL hit bits for layer 2
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 2
+  - 'off': 49
+    text: TL hit bits for layer 2
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 2
+  - 'off': 50
+    text: TL hit bits for layer 2
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 2
+  - 'off': 51
+    text: TL hit bits for layer 2
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 2
+  - 'off': 52
+    text: TL hit bits for layer 3
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 3
+  - 'off': 53
+    text: TL hit bits for layer 3
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 3
+  - 'off': 54
+    text: TL hit bits for layer 3
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 3
+  - 'off': 55
+    text: TL hit bits for layer 3
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 3
+  - 'off': 56
+    text: TL hit bits for layer 3
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 3
+  - 'off': 57
+    text: TL hit bits for layer 3
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 3
+  - 'off': 58
+    text: TL hit bits for layer 4
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 4
+  - 'off': 59
+    text: TL hit bits for layer 4
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 4
+  - 'off': 60
+    text: TL hit bits for layer 4
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 4
+  - 'off': 61
+    text: TL hit bits for layer 4
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 4
+  - 'off': 62
+    text: TL hit bits for layer 4
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 4
+  - 'off': 63
+    text: TL hit bits for layer 4
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 4
+  - 'off': 64
+    text: TL hit bits for layer 5
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 5
+  - 'off': 65
+    text: TL hit bits for layer 5
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 5
+  - 'off': 66
+    text: TL hit bits for layer 5
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 5
+  - 'off': 67
+    text: TL hit bits for layer 5
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 5
+  - 'off': 68
+    text: TL hit bits for layer 5
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 5
+  - 'off': 69
+    text: TL hit bits for layer 5
+    bits:
+    - bits: 1-32
+      text: TL hit bits for layer 5
+  - 'off': 70
+    text: Wordcount (70)

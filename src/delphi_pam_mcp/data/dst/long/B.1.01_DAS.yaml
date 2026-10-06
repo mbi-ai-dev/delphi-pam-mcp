@@ -1,0 +1,61 @@
+format: long
+toc: B.1.01
+kind: blocklet
+name: DAS
+title: SOS PILOT RECORD DAS blocklet(0.0)
+id: '0.0'
+parent: PILOT(SOS)
+pages:
+- 181
+- 182
+access: IADDR = IPHPIC('DAS', 0); word +n is IPILOT(IADDR+n)
+variants:
+- words:
+  - 'off': 1
+    text: Wordcount (14)
+  - 'off': 2
+    text: Identifier / error code (bitted word)
+    bits:
+    - bits: 1-4
+      text: Identifier (0)
+    - bits: 5-32
+      text: Error code (usualy FF10)
+  - 'off': 3
+    text: Sub-identifier (0)
+  - 'off': 4
+    text: 'Record type : 16 SOS (Start Of Simulation)'
+    values:
+      16: SOS (Start Of Simulation)
+  - 'off': 5
+    text: Experiment number
+  - 'off': 6
+    text: Run number
+  - 'off': 7
+    text: File sequence number
+  - 'off': 8
+    text: Not used (=-11)
+  - 'off': 9
+    text: Event number
+  - 'off': 10
+    text: Event date (format 'yymmdd')
+  - 'off': 11
+    text: Event time (format 'hhmmss')
+  - 'off': 12
+    text: Processing status
+  - 'off': 13
+    text: Calibration status
+  - 'off': 14
+    text: Wordcount (14)
+notes: |
+  Appendix B "SOS STATUS" (printed page 181):
+
+  At the start of each run of Monte Carlo data a special Start of simulation (SOS) data record is written. It is preceded by one Pilot record blocklet DAS of a record type 16.
+  The SOS data record contains the generation and simulation parameters for all events of the run which follows in a ZEBRA structure shown on the figure below.
+
+  Figure 1: Structure of the start of simulation data record
+  - TOP: link -1 → RAW; -2 → RUN; -3 → not used.
+  - RUN: -1 → GEN; -2 → SIM; -3 → not used.
+  - GEN: -1 → GMOD; -2 → BEAM; -3 → FRAG; -4 → SHOR; -5 → GUSR (dashed: optional).
+  - SIM: -1 → TRK; -2 → DETC (with DETG attached to DETC in a horizontal chain); -3 → MSIM; -4 → MSTP; -5 → not used.
+
+  B.1 "SOS Pilot Record" starts on printed page 182.

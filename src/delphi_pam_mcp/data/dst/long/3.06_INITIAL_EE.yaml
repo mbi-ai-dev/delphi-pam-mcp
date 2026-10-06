@@ -1,0 +1,38 @@
+format: long
+toc: '3.06'
+kind: bank
+name: INITIAL_EE
+title: INITIAL e⁺e⁻ BANK(4)
+id: '-4'
+parent: DTOP
+pages:
+- 129
+access: Link LPIEE = LQ(LDTOP-4); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −F
+  length: '9'
+  link: LPIEE = LQ(LDTOP-4)
+variants:
+- words:
+  - 'off': 1
+    text: Px (of the system)
+  - 'off': 2
+    text: Py (of the system)
+  - 'off': 3
+    text: Pz (of the system)
+  - 'off': 4
+    text: E
+  - 'off': 5
+    text: P
+  - 'off': 6
+    text: cos(ϑ)
+  - 'off': 7
+    text: φ
+  - 'off': 8
+    text: Code of particle 1 (DELPHI convention)
+  - 'off': 9
+    text: Code of particle 2 (DELPHI convention)
+notes: 'DATA CONTENT: Simulated initial state of the e⁺e⁻ system from the beam definition. φ in word +7 is printed
+  as φ (varphi), θ in +6 as ϑ.'

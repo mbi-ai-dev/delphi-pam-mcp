@@ -1,0 +1,58 @@
+format: long
+toc: '3.10'
+kind: bank
+name: VD_PONTS
+title: VD points BANK(9)
+id: '-9'
+parent: DTOP
+pages:
+- 133
+- 134
+access: Link LPD = LQ(LDTOP-9); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: N_h
+  data_format: 1I−F
+  length: N
+  link: LPD = LQ(LDTOP-9)
+links:
+- 'off': 0
+  text: Next PD bank
+- expr: −N_h
+  text: PA bank (if any, else 0) associated to the hit N_h
+variants:
+- words:
+  - 'off': 1
+    text: Number of words per hit + 1000×VD version number
+  - group: Then for each hit N_h (footnote 1)
+    count: number of hits = number of links IQ(LPD-3), or (IQ(LPD-1)-1)/NWPH
+    words:
+    - 'off': 1
+      text: Module number with the sign of Z + 1000×channel number of the first strip
+    - 'off': 2
+      text: R coordinate (from TE if associated) − the sign "+" indicates Rφ − the sign "−" indicates RZ
+    - 'off': 3
+      text: Rφ or Z (since 94) coordinate − the sign of Z from TE if associated, or estimated if not associated
+    - 'off': 4
+      text: Z coordinate from extrapolation if associated hit, otherwise from the module
+    - 'off': 5
+      text: Error on Rφ or Z (from TE if associated)
+    - 'off': 6
+      text: Local X or Z (since 94) coordinate − In case of multiplexed area local Z of the hits if associated,
+        otherwise local Z corresponding to the smallest |Z| in DELPHI frame
+  - group: Strip information (packed pulse height and noise)
+    words:
+    - 'off': 1
+      text: Strip with maximum pulseheight
+    - 'off': 2
+      text: Its highest neighbor
+    - 'off': 3
+      text: The 1-st adjacent strip
+    - 'off': 4
+      text: The 2-nd adjacent strip
+notes: 'Footnote 1: The number of hits in the VD can be obtained only from the ZEBRA structure and it''s directly
+  equal to the number of links IQ(LPD-3) of the bank. Using the number of data words IQ(LPD-1) the number of hits
+  is given by (IQ(LPD-1)-1)/NWPH where NWPH is the number of hits per hit. Then the address of each hit NH is LPD+1+(NH-1)*NWPH.
+
+  The ''Strip information'' block (+1 … +4) is printed on the continuation page (134) with its own numbering; the
+  note does not state explicitly whether it is part of each hit record (after +6) or separate.'

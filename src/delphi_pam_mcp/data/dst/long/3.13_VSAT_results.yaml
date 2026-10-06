@@ -1,0 +1,45 @@
+format: long
+toc: "3.13"
+kind: bank
+name: VSAT_RESULTS
+title: "VSAT results BANK"
+id: "-12"
+parent: DTOP
+pages: [143, 144]
+access: "Link LTEVS = LQ(LDTOP-12); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "−F"
+  length: "28"
+  link: "LTEVS = LQ(LDTOP-12)"
+variants:
+  - words:
+      - {off: 1, text: "Track element TE for VSAT module 1: Energy deposited in the fads of the module"}
+      - {off: 2, text: "Track element TE for VSAT module 1: X1 coordinate reconstructed from the first strip plane"}
+      - {off: 3, text: "Track element TE for VSAT module 1: Y coordinate reconstructed fro the second strip plane"}
+      - {off: 4, text: "Track element TE for VSAT module 1: Z coordinate distance along the beam from the interaction point"}
+      - {off: 5, text: "Track element TE for VSAT module 1: X2 coordinate reconstructed from the second strip plane"}
+      - {off: 6, text: "Track element TE for VSAT module 1: θ angle (range 0°−180°)"}
+      - {off: 7, text: "Track element TE for VSAT module 1: φ angle (range 0°−360°)"}
+      - {off: 8, text: "Track element TE for VSAT module 2: Energy deposited in the fads of the module"}
+      - {off: 9, text: "Track element TE for VSAT module 2: X1 coordinate reconstructed from the first strip plane"}
+      - {off: 10, text: "Track element TE for VSAT module 2: Y coordinate reconstructed fro the second strip plane"}
+      - {off: 11, text: "Track element TE for VSAT module 2: Z coordinate distance along the beam from the interaction point"}
+      - {off: 12, text: "Track element TE for VSAT module 2: X2 coordinate reconstructed from the second strip plane"}
+      - {off: 13, text: "Track element TE for VSAT module 2: θ angle (range 0°−180°)"}
+      - {off: 14, text: "Track element TE for VSAT module 2: φ angle (range 0°−360°)"}
+      - {off: 15, text: "Track element TE for VSAT module 3: Energy deposited in the fads of the module"}
+      - {off: 16, text: "Track element TE for VSAT module 3: X1 coordinate reconstructed from the first strip plane"}
+      - {off: 17, text: "Track element TE for VSAT module 3: Y coordinate reconstructed fro the second strip plane"}
+      - {off: 18, text: "Track element TE for VSAT module 3: Z coordinate distance along the beam from the interaction point"}
+      - {off: 19, text: "Track element TE for VSAT module 3: X2 coordinate reconstructed from the second strip plane"}
+      - {off: 20, text: "Track element TE for VSAT module 3: θ angle (range 0°−180°)"}
+      - {off: 21, text: "Track element TE for VSAT module 3: φ angle (range 0°−360°)"}
+      - {off: 22, text: "Track element TE for VSAT module 4: Energy deposited in the fads of the module"}
+      - {off: 23, text: "Track element TE for VSAT module 4: X1 coordinate reconstructed from the first strip plane"}
+      - {off: 24, text: "Track element TE for VSAT module 4: Y coordinate reconstructed fro the second strip plane"}
+      - {off: 25, text: "Track element TE for VSAT module 4: Z coordinate distance along the beam from the interaction point"}
+      - {off: 26, text: "Track element TE for VSAT module 4: X2 coordinate reconstructed from the second strip plane"}
+      - {off: 27, text: "Track element TE for VSAT module 4: θ angle (range 0°−180°)"}
+      - {off: 28, text: "Track element TE for VSAT module 4: φ angle (range 0°−360°)"}

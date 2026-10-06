@@ -1,0 +1,59 @@
+format: xshort
+toc: '3.20'
+kind: bank
+name: EMCL
+title: EMCL BANK
+id: '-33'
+parent: DTOP
+pages:
+- 138
+access: Link LEMCL = LQ(LDTOP-33); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: NPA
+  data_format: 1I−F
+  length: N
+  link: Link LEMCL = LQ(LDTOP-33)
+links:
+- expr: -L(i,n)
+  text: '−L^i_n: n-th PA bank of i-th cluster (PA banks associated to the elm. clusters; footnote 1)'
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Number of reconstructed elm. clusters + 100 × number of words per cluster
+  - group: For each electromagnetic cluster
+    count: word +1, modulo 100
+    words:
+    - 'off': 1
+      text: Best elm. energy estimate of the cluster
+    - 'off': 2
+      text: θ angle of the cluster
+    - 'off': 3
+      text: φ angle of the cluster
+    - 'off': 4
+      text: Error on the cluster energy
+    - 'off': 5
+      text: Hadronic energy associated to the cluster
+    - 'off': 6
+      text: Identification flag and number of associated PA's
+      bits:
+      - bits: 1-6
+        text: Identification flag
+        values:
+          0: not identified
+          1: electron
+          2: photon
+          11: loose electron
+          22: loose photon
+      - bits: 7-18
+        text: not used
+      - bits: 19-24
+        text: Number of PA's associated to the cluster
+    - 'off': 7
+      text: 'Type of the associated PA''s (bitted word; footnote 2): bit n = 1 if the n-th PA has an electromagnetic
+        deposit, = 0 if the n-th PA has not an electromagnetic deposit'
+notes: |
+  Reconstructed electromagnetic clusters.
+  1. The reference links contain consecutively the addresses of the PA banks associated to each electromagnetic cluster. The order of the clusters is the same as in the data part of the bank. The number of associated PA banks is different for each cluster.
+  2. The order of the PA's associated to the cluster corresponds to the order of the PA reference links for this cluster.

@@ -1,0 +1,36 @@
+format: xshort
+toc: '3.10'
+kind: bank
+name: HPC_TRIGGER
+title: HPC trigger BANK
+id: '-14'
+parent: DTOP
+pages:
+- 120
+access: Link LHPT1 = LQ(LDTOP-14); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −I
+  length: 2Nm+2
+  link: Link LHPT1 = LQ(LDTOP-14)
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Global word count
+  - 'off': 2
+    text: Number of modules with data Nm
+  - group: For each module with data
+    count: Nm (word +2)
+    words:
+    - 'off': 1
+      text: 'Module number (footnote 2: the module numbers range from 1 to 144 for the HPC scintillators, from 145
+        to 168 for the 90° counters, and from -11 to 0 for the spare channels; each 90° counter module covers 15°
+        in φ starting at 262.5°)'
+    - 'off': 2
+      text: 'A.D.C content of that module (footnote 3: the ADC content is pedestal-substracted)'
+notes: |
+  1. (DATA CONTENT) The bank is not written out for events in which none of the scintillators is above the threshold.
+  2. The module numbers range from 1 to 144 for the HPC scintillators, from 145 to 168 for the 90° counters, and from -11 to 0 for the spare channels. Each 90° counter module covers 15° in φ starting at 262.5°.
+  3. The ADC content is pedestal-substracted.

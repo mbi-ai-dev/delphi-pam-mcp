@@ -1,0 +1,33 @@
+format: long
+toc: B.2.07
+kind: bank
+name: SHOR
+title: SHOR BANK
+id: '-4'
+parent: GEN
+pages:
+- 197
+access: Link LSHOR = LQ(LGEN-4); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −I
+  length: L
+  link: Link LSHOR = LQ(LGEN-4)
+variants:
+- words:
+  - 'off': 1
+    text: Flag defining if the short living particles have given ST (simulated track) banks
+    values:
+      0: ST banks not created
+      1: ST banks created
+  - 'off': 2
+    text: Number of short living particles (footnote 1)
+  - group: For each particle
+    count: word +2 (number of short living particles)
+    words:
+    - 'off': 1
+      text: Particle code (Delphi convention)
+notes: |
+  Short living particle parameters.
+  Footnote 1: The selection of the short living particles in DELSIM after November 1990 is usualy done by internal LUND flags and the number of the short living particles in this bank is expected to be zero for the simulation after that date.

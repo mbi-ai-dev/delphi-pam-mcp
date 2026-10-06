@@ -1,0 +1,71 @@
+format: long
+toc: '2.09'
+kind: blocklet
+name: VSAT
+title: PILOT RECORD VSAT blocklet(11.2)
+id: '11.2'
+parent: PILOT
+pages:
+- 31
+access: IADDR = IPHPIC('VSAT', 0); word +n is IPILOT(IADDR+n)
+variants:
+- words:
+  - 'off': 1
+    text: Wordcount (24)
+  - 'off': 2
+    text: Identifier / Error code
+    bits:
+    - bits: 1-4
+      text: Identifier (11)
+    - bits: 5-32
+      text: Error code (usualy FF10)
+  - 'off': 3
+    text: Sub-identifier (2)
+  - 'off': 4
+    text: Number of Bhabha triggers in arm 1
+  - 'off': 5
+    text: Number of Bhabha triggers in arm 2
+  - 'off': 6
+    text: Total number of Bhabha triggers in both arms
+  - 'off': 7
+    text: Idem as 4 for events above the treshold
+  - 'off': 8
+    text: Idem as 5 for events above the treshold
+  - 'off': 9
+    text: Idem as 6 for events above the treshold
+  - 'off': 10
+    text: Number of false Bhabha triggers in arm 1
+  - 'off': 11
+    text: Number of false Bhabha triggers in arm 2
+  - 'off': 12
+    text: Total number of false Bhabha triggers in both arms
+  - 'off': 13
+    text: Number of false Bhabha triggers in arm 1 above the treshold
+  - 'off': 14
+    text: Number of false Bhabha triggers in arm 2 above the treshold
+  - 'off': 15
+    text: Total number of false Bhabha triggers in both arms above the treshold
+  - 'off': 16
+    text: Number of corrupted Bhabha events in arm 1
+  - 'off': 17
+    text: Number of corrupted Bhabha events in arm 2
+  - 'off': 18
+    text: Number of corrupted false Bhabha events in arm 1
+  - 'off': 19
+    text: Number of corrupted false Bhabha events in arm 2
+  - 'off': 20
+    text: Number of corrupted DELPHI events (one DELPHI event can contain one or more VSAT events)
+  - 'off': 21
+    text: Number of not identified false Bhabha events
+  - 'off': 22
+    text: Total number of corrupted Bhabha events
+  - 'off': 23
+    text: Not used
+  - 'off': 24
+    text: Wordcount (24)
+notes: |
+  The following words (+7 ... +9) refer to events above the treshold :
+  − energy deposition in 2 opposite modules ≥ 0.8×Ebeam
+  − the two electrons are in the VSAT fiducial volume
+  The false Bhabha events (+10 ... +15, +18, +19, +21) refer to background ones : 2 not Bhabha electrons in
+  coincidence in 2 opposite modules.

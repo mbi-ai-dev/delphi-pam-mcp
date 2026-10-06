@@ -1,0 +1,30 @@
+format: long
+toc: B.2.03
+kind: bank
+name: GEN
+title: GEN BANK
+id: '-1'
+parent: RUN
+pages:
+- 187
+access: Link LGEN = LQ(LRUN-1); word +n is Q(L+n)
+header:
+  structural_links: '5'
+  reference_links: '0'
+  length: '0'
+  link: Link LGEN = LQ(LRUN-1)
+links:
+- 'off': -1
+  text: GMOD model parameters
+- 'off': -2
+  text: BEAM beam parameters
+- 'off': -3
+  text: FRAC fragmentation model parameters
+- 'off': -4
+  text: SHOR short living particles
+- 'off': -5
+  text: GUSR user generator parameters or Not used
+variants:
+- words: []
+notes: |
+  Header bank for event generation. DATA CONTENT: None. The bank at link -3 is printed as "FRAC"; it is the FRAG bank (B.2.06, Link LFRAG = LQ(LGEN-3)).

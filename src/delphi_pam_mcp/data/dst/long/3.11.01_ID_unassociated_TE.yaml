@@ -1,0 +1,112 @@
+format: long
+toc: 3.11.01
+kind: sub_bank
+name: ID_UNASSOCIATED_TE
+title: ID unassociated TE BANK
+id: '-1'
+parent: UNASSOCIATED_TE
+pages:
+- 136
+- 137
+access: Link LPT = LQ(LPTEM-1); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: 4I −F
+  length: 13+m
+  link: LPT = LQ(LPTEM-1)
+links:
+- 'off': 0
+  text: Next ID unassociated TE bank
+variants:
+- words:
+  - 'off': 1
+    text: Module identifier ( = 4 )
+  - 'off': 2
+    text: Submodule identifier
+  - 'off': 3
+    text: Stage at which the TE was created (1 or 2) (footnote 1)
+  - 'off': 4
+    text: TE data descriptor and measurement code
+    bits:
+    - bits: '1'
+      text: coordinate system
+      values:
+        0: coordinates are given as x, y, z
+        1: coordinates are given as R, RΦ, z
+    - bits: '2'
+      text: coordinate type
+      values:
+        0: standard coordinates (as above)
+        1: non-standard coordinates (u,v,z)
+    - bits: '3'
+      text: 1 if coordinate 1 is measured
+    - bits: '4'
+      text: 1 if coordinate 2 is measured
+    - bits: '5'
+      text: 1 if coordinate 3 is measured
+    - bits: '6'
+      text: 1 if t₁ (x or RΦ) is measured
+    - bits: '7'
+      text: 1 if t₂ (y or z ) is measured
+    - bits: '8'
+      text: 1 if θ is measured
+    - bits: '9'
+      text: 1 if φ is measured
+    - bits: '10'
+      text: 1 if 1/P is measured
+    - bits: '11'
+      text: 1 if 1/Pt is measured
+    - bits: '12'
+      text: 1 if E is measured
+    - bits: '13'
+      text: 1 if β is measured
+    - bits: '14'
+      text: 1 if dE/dx is measured
+    - bits: '15'
+      text: 1 if time is measured
+  - 'off': 5
+    text: 'Coordinate 1 : X or R (of TE reference point)'
+  - 'off': 6
+    text: 'Coordinate 2 : Y or RΦ (of TE reference point)'
+  - 'off': 7
+    text: 'Coordinate 3 : Z (of TE reference point)'
+  - 'off': 8
+    text: θ angle
+  - 'off': 9
+    text: φ angle
+  - 'off': 10
+    text: 1/P or 1/Pt momentum at TE reference point
+  - group: Error matrix (words +10+1 … +10+m)
+    count: m = n(n+1)/2 (n = number of measured quantities in the measurement code)
+    words:
+    - 'off': 1
+      text: Error matrix element i (word +10+i), i = 1 … m
+  - group: After the error matrix (word +k here is +10+m+k)
+    words:
+    - 'off': 1
+      text: Number of degrees of freedom (+11+m)
+    - 'off': 2
+      text: χ² (+12+m)
+    - 'off': 3
+      text: Length of the Track Element (+13+m)
+notes: 'DATA CONTENT: The bank contains extra information from the TER''s in the Inner Detector unassociated to
+  the TK of the track.
+
+  The error matrix contains only the elements corresponding to the (n) measured quantities declared in the measurement
+  code, i.e. m = n(n+1)/2 elements. When t₁, t₂, θ, φ and p are measured the order is (reading line by line) :
+
+  D(t₁, t₁)
+
+  C(t₁, t₂) D(t₂, t₂)
+
+  C(t₁, θ) C(t₂, θ) D(θ, θ)
+
+  C(t₁, φ) C(t₂, φ) C(θ, φ) D(φ, φ)
+
+  C(t₁, p) C(t₂, p) C(θ, p) C(φ, p) D(p, p)
+
+  Footnote 1: For the Inner Detector only the TER''s from the jet chamber are considered, and only if they are validated
+  by the trigger part.
+
+  This bank is given as the example format for the other detectors'' unassociated TE banks (see 3.11).'

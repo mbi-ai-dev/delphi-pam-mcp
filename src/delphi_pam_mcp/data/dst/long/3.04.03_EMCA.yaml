@@ -1,0 +1,48 @@
+format: long
+toc: "3.04.03"
+kind: pa_module
+name: EMCA
+title: "PA extra-module EMCA(2)"
+id: "2"
+parent: PA
+pages: [60]
+access: "L = LPHPA('EMCA', LPA, 0); word +n is Q(L+n)"
+header:
+  length: "variable"
+variants:
+  - versions: all
+    words:
+      - {off: 1, text: "Label of the module ( =2 )"}
+      - {off: 2, text: "Number of associated showers"}
+      - group: "For each associated shower"
+        count: "word +2"
+        words:
+          - {off: 1, text: "Length of the shower information"}
+          - {off: 2, text: "Detector identifier : 9 = HPC, 26 = EMF", values: {9: HPC, 26: EMF}}
+          - {off: 3, text: "Energy of the shower. This energy is not corrected for non-linearities in the HPC. For the neutrals the energy given in the MAIN module is corrected for non-linearities and crack losses."}
+          - {off: 4, text: "X (coordinates of the shower)"}
+          - {off: 5, text: "Y (coordinates of the shower)"}
+          - {off: 6, text: "Z (coordinates of the shower)"}
+          - {off: 7, text: "Mass identification (from DELANA)"}
+          - {off: 8, text: "θ angle"}
+          - {off: 9, text: "φ angle"}
+          - {off: 10, text: "Number of clusters in the shower", cond: "For HPC detector only"}
+          - {off: 11, text: "Length of the cluster information", cond: "For HPC detector only"}
+          - group: "For each cluster (HPC detector only)"
+            count: "Number of clusters in the shower (shower word +10)"
+            words:
+              - off: 1
+                text: "Layer number and energy (bitted word)"
+                bits:
+                  - {bits: "1-6", text: "Layer number. The layer number has the range from 1 to 10, 4 is the trigger gap. It is set to -1 in case of error."}
+                  - {bits: "7-20", text: "Energy (in MeV)"}
+              - off: 2
+                text: "φ and R (bitted word)"
+                bits:
+                  - {bits: "1-12", text: "φ(rad)×2⁹"}
+                  - {bits: "13-20", text: "(R(cm)−205)×5. The radius R of the cluster is offset by the inner radius of the HPC detector."}
+              - off: 3
+                text: "Width and Z (bitted word)"
+                bits:
+                  - {bits: "1-8", text: "(Width(cm) in Z)×10"}
+                  - {bits: "9-20", text: "(Z(cm)+260)×8. The Z coordinate of the cluster is offset by 260 cm to be a positive number."}

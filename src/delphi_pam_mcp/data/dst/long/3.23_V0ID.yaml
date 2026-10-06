@@ -1,0 +1,70 @@
+format: long
+toc: "3.23"
+kind: bank
+name: V0ID
+title: "V0ID BANK"
+id: "-22"
+parent: DTOP
+pages: [157, 158]
+access: "Link LV0ID = LQ(LDTOP-22); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "2N_V0"
+  data_format: "1I-F"
+  length: "N"
+  link: "LV0ID = LQ(LDTOP-22)"
+links:
+  - {expr: "LQ(LV0ID-2*I+1)", text: "−L1: PA bank of the 1st decay product of the i-th V0"}
+  - {expr: "LQ(LV0ID-2*I)", text: "−L2: PA bank of the 2nd decay product of the i-th V0"}
+variants:
+  - words:
+      - {off: 1, text: "Number of reconstructed V0's N_V0"}
+      - group: "For each reconstructed V0"
+        count: "N_V0 (word +1)"
+        words:
+          - off: 1
+            text: "V0 descriptor (bitted word)"
+            bits:
+              - {bits: "1-10", text: "Number of words"}
+              - {bits: "11-14", text: "Number of hypothesis"}
+              - bits: "15-20"
+                text: "Tagging flag (2, 3, 22, 33: very tight V0)"
+                values: {0: "loose V0", 1: "tight V0", 2: "very tight V0: K0 background", 3: "very tight V0: Λ background", 22: "very tight V0: K0", 33: "very tight V0: Λ"}
+          - {off: 2, text: "V0 momentum (GeV/c)"}
+          - {off: 3, text: "Probability of χ² (from PXFVTX fit)"}
+          - {off: 4, text: "X coordinate of V0 vertex (cm)"}
+          - {off: 5, text: "Y coordinate of V0 vertex (cm)"}
+          - {off: 6, text: "Z coordinate of V0 vertex (cm)"}
+          - {off: 7, text: "Flight distance in XY (XYZ since 94) normalized to its error"}
+          - {off: 8, text: "Angle (in radians) in XY with respect to the line joining to the primary vertex"}
+          - {off: 9, text: "|p+| coordinate x after the fit (GeV/c)"}
+          - {off: 10, text: "|p+| coordinate y after the fit (GeV/c)"}
+          - {off: 11, text: "|p+| coordinate z after the fit (GeV/c)"}
+          - {off: 12, text: "|p−| coordinate x after the fit (GeV/c)"}
+          - {off: 13, text: "|p−| coordinate y after the fit (GeV/c)"}
+          - {off: 14, text: "|p−| coordinate z after the fit (GeV/c)"}
+          - {off: 15, text: "V0 suggested mass (GeV/c²), negative if antiparticle"}
+          - group: "For each hypothesis"
+            count: "bits 11-14 of word +1 of the V0"
+            versions: "<=1.02"
+            words:
+              - off: 1
+                text: "Hypothesis descriptor (bitted word)"
+                bits:
+                  - {bits: "1-10", text: "Number of words"}
+                  - bits: "11-16"
+                    text: "Kind of fit"
+                    values: {1: "VTX fit, no mass constraint", 2: "VTX+DIR fit, no mass constraint", 11: "VTX fit, K0 mass constraint", 12: "VTX+DIR fit, K0 mass constraint", 21: "VTX fit, Λ mass constraint", 22: "VTX+DIR fit, Λ mass constraint", 31: "VTX fit, Λ̄ mass constraint", 32: "VTX+DIR fit, Λ̄ mass constraint", -1: "fit failed or low probability"}
+                  - {bits: "17-23", text: "Hypothesis probability × 100"}
+              - {off: 2, text: "X fitted coordinate of the V0 vertex (cm)"}
+              - {off: 3, text: "Y fitted coordinate of the V0 vertex (cm)"}
+              - {off: 4, text: "Z fitted coordinate of the V0 vertex (cm)"}
+              - {off: 5, text: "Px fitted momentum of the V0 (GeV/c)"}
+              - {off: 6, text: "Py fitted momentum of the V0 (GeV/c)"}
+              - {off: 7, text: "Pz fitted momentum of the V0 (GeV/c)"}
+              - {off: 8, text: "Impact in xy projection (cm) (impacts for noDIR fits only)"}
+              - {off: 9, text: "Error of xy impact (cm) (impacts for noDIR fits only)"}
+              - {off: 10, text: "Impact in z (cm) (impacts for noDIR fits only)"}
+              - {off: 11, text: "Error of z impact (cm) (impacts for noDIR fits only)"}
+notes: |
+  The per-hypothesis block (page 158) is headed "Up to the version 1.02"; no later layout of it is printed.

@@ -1,0 +1,90 @@
+format: xshort
+toc: "2.07"
+kind: blocklet
+name: TRIG
+title: "PILOT RECORD TRIG blocklet(12.0)"
+id: "12.0"
+parent: PILOT
+pages: [27, 28]
+access: "IADDR = IPHPIC('TRIG', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - words:
+      - {off: 1, text: "Wordcount (69)"}
+      - off: 2
+        text: "Identifier / error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (12)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (0)"}
+      - {off: 4, text: "B1 trigger (from scalers)"}
+      - {off: 5, text: "PYTHIA 1st level : input 1 from receiver"}
+      - {off: 6, text: "PYTHIA 1st level : input 2 from receiver"}
+      - {off: 7, text: "PYTHIA 1st level : input 3 from receiver"}
+      - {off: 8, text: "PYTHIA 1st level : input 4 from receiver"}
+      - {off: 9, text: "Output from A module, 1st level"}
+      - {off: 10, text: "Output from A module, 1st level"}
+      - {off: 11, text: "Output from A/B module, 1st level"}
+      - {off: 12, text: "Output from A/B module, 1st level"}
+      - {off: 13, text: "B1 forward majority trigger (from scalers)"}
+      - {off: 14, text: "PYTHIA 2nd level : input 1 from receiver"}
+      - {off: 15, text: "PYTHIA 2nd level : input 2 from receiver"}
+      - {off: 16, text: "PYTHIA 2nd level : input 3 from receiver"}
+      - {off: 17, text: "PYTHIA 2nd level : input 4 from receiver"}
+      - {off: 18, text: "Output from A module, 2nd level"}
+      - {off: 19, text: "Output from A module, 2nd level"}
+      - {off: 20, text: "Output from A/B module, 2nd level"}
+      - {off: 21, text: "Output from A/B module, 2nd level"}
+      - {off: 22, text: "Input module C, 1st level"}
+      - {off: 23, text: "Results from C, 1st level"}
+      - {off: 24, text: "Results from C after mask, 1st level"}
+      - {off: 25, text: "Results from C after scaling, 1st level"}
+      - {off: 26, text: "Trigger pattern, 1st level"}
+      - {off: 27, text: "Trigger pattern, 1st level"}
+      - {off: 28, text: "Trigger pattern, 1st level"}
+      - {off: 29, text: "Trigger pattern, 1st level"}
+      - {off: 30, text: "Majority pattern, 1st level"}
+      - {off: 31, text: "Majority pattern, 1st level"}
+      - {off: 32, text: "Input module C, 2nd level"}
+      - {off: 33, text: "Results from C, 2nd level"}
+      - {off: 34, text: "Results from C after mask, 2nd level"}
+      - {off: 35, text: "Results from C after scaling, 2nd level"}
+      - {off: 36, text: "Trigger pattern, 2nd level"}
+      - {off: 37, text: "Trigger pattern, 2nd level"}
+      - {off: 38, text: "Trigger pattern, 2nd level"}
+      - {off: 39, text: "Trigger pattern, 2nd level"}
+      - {off: 40, text: "Majority pattern, 2nd level"}
+      - {off: 41, text: "Majority pattern, 2nd level"}
+      - {off: 42, text: "B1 pattern"}
+      - {off: 43, text: "Internal T3 trigger pattern"}
+      - {off: 44, text: "Internal T3 trigger pattern"}
+      - {off: 45, text: "Internal T3 trigger pattern"}
+      - {off: 46, text: "Internal T3 trigger pattern"}
+      - {off: 47, text: "Internal T3 majority pattern"}
+      - {off: 48, text: "Internal T3 majority pattern"}
+      - {off: 49, text: "Internal T3 DF pattern"}
+      - {off: 50, text: "Output T3 trigger pattern"}
+      - {off: 51, text: "Output T3 trigger pattern"}
+      - {off: 52, text: "Output T3 trigger pattern"}
+      - {off: 53, text: "Output T3 trigger pattern"}
+      - {off: 54, text: "Output T3 majority pattern"}
+      - {off: 55, text: "Output T3 majority pattern"}
+      - {off: 56, text: "Output T3 DF pattern"}
+      - {off: 57, text: "TPC tagging"}
+      - {off: 58, text: "Bunch number from VSAT"}
+      - {off: 59, text: "Bunch number from UNG_CLK_BCO"}
+      - off: 60
+        text: "Vernier scan (bitted)"
+        bits:
+          - {bits: "1-2", text: "start of scan"}
+          - {bits: "3-4", text: "end of scan"}
+          - {bits: "5-8", text: "detector identification"}
+          - {bits: "9-32", text: "step"}
+      - {off: 61, text: "First level prescaling factors"}
+      - {off: 62, text: "First level prescaling factors"}
+      - {off: 63, text: "First level prescaling factors"}
+      - {off: 64, text: "First level prescaling factors"}
+      - {off: 65, text: "Second level prescaling factors"}
+      - {off: 66, text: "Second level prescaling factors"}
+      - {off: 67, text: "Second level prescaling factors"}
+      - {off: 68, text: "Second level prescaling factors"}
+      - {off: 69, text: "Wordcount (69)"}

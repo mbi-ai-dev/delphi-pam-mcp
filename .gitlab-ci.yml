@@ -1,0 +1,158 @@
+# On every pipeline:
+#   lint          ruff over the Python code, bash -n over the scripts
+#   test          the test suite from the checkout (editable install)
+#   build         wheel and sdist (python -m build)
+#   test:install  the wheel as a user gets it: installed into a fresh venv on the
+#                 key4hep Python, the test suite against the install, then the real
+#                 DELPHI sources -- index built and reused, the installed server
+#                 driven over MCP stdio (scripts/test_install.sh)
+# On a version tag (vX.Y.Z, matching pyproject.toml; see scripts/release.sh),
+# once all of the above passed, also:
+#   upload        wheel and sdist to the project's Generic Package Registry
+#   release       a GitLab release linking them, with the tag's release notes
+#
+# key4hep (Python, pytest, ruff) and the DELPHI sources ($DELPHI_PAM, from the
+# DELPHI setup) come from CVMFS, so those jobs run on CERN's CVMFS-enabled shared
+# runners (`k8s-cvmfs` tag). mcp and its dependencies come from PyPI.
+
+stages: [check, build, test, upload, release]
+
+variables:
+  K4H_RELEASE: "2026-04-08"
+  PACKAGE_REGISTRY_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/delphi-pam-mcp"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+.key4hep:
+  tags: [k8s-cvmfs]
+  # Any AlmaLinux 9 image with key4hep's system dependencies works; this is
+  # the one key4hep's own CERN GitLab pipelines use (CERN registry mirror).
+  image: registry.cern.ch/ghcr.io/key4hep/key4hep-images/alma9:latest
+  before_script:
+    - source /cvmfs/sw.hsf.org/key4hep/setup.sh -r "${K4H_RELEASE}"
+
+lint:
+  extends: .key4hep
+  stage: check
+  needs: []
+  script:
+    - ruff check .
+    - for f in scripts/*.sh bin/* setup.sh; do bash -n "$f"; done
+
+test:
+  extends: .key4hep
+  stage: check
+  needs: []
+  script:
+    - python3 -m venv --system-site-packages .venv-ci
+    - .venv-ci/bin/python -m pip install --quiet -e .
+    - .venv-ci/bin/python -m pytest --junitxml pytest.xml
+  artifacts:
+    when: always
+    reports:
+      junit: pytest.xml
+
+build:
+  extends: .key4hep
+  stage: build
+  needs: []
+  script:
+    - |
+      version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' pyproject.toml)
+      if [ -n "${CI_COMMIT_TAG}" ] && [ "${CI_COMMIT_TAG}" != "v${version}" ]; then
+        echo "Tag ${CI_COMMIT_TAG} doesn't match pyproject.toml's version ${version} (expected v${version})"
+        exit 1
+      fi
+    - python3 -m venv .venv-build
+    - .venv-build/bin/python -m pip install --quiet build
+    - .venv-build/bin/python -m build --outdir dist .
+    - ls -l dist
+  artifacts:
+    paths: [dist/]
+    expire_in: 1 week
+
+test:install:
+  extends: .key4hep
+  stage: test
+  needs: [build]
+  script:
+    # for $DELPHI_PAM: the DELPHI sources the end-to-end tests index
+    - source /cvmfs/delphi.cern.ch/setup.sh
+    - scripts/test_install.sh dist/delphi_pam_mcp-*.whl pytest-install.xml
+  artifacts:
+    when: always
+    reports:
+      junit: pytest-install.xml
+
+upload:
+  stage: upload
+  image:
+    name: registry.cern.ch/docker.io/curlimages/curl:latest
+    entrypoint: [""]  # the image's own entrypoint is curl itself
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+  # Only after everything passed; artifacts (dist/) from build only.
+  needs:
+    - job: build
+    - job: test:install
+      artifacts: false
+    - job: test
+      artifacts: false
+    - job: lint
+      artifacts: false
+  script:
+    - version=${CI_COMMIT_TAG#v}
+    - wheel=$(basename dist/delphi_pam_mcp-*.whl)
+    - sdist=$(basename dist/delphi_pam_mcp-*.tar.gz)
+    - |
+      for f in "$wheel" "$sdist"; do
+        curl --fail-with-body --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+          --upload-file "dist/$f" "${PACKAGE_REGISTRY_URL}/${version}/$f"
+      done
+    # Hand these on to the release job: its `release:` keyword only expands
+    # plain $VARIABLES, no shell ${...#...} string operations.
+    - |
+      {
+        echo "WHEEL=${wheel}"
+        echo "SDIST=${sdist}"
+        echo "WHEEL_URL=${PACKAGE_REGISTRY_URL}/${version}/${wheel}"
+        echo "SDIST_URL=${PACKAGE_REGISTRY_URL}/${version}/${sdist}"
+      } > release.env
+  artifacts:
+    reports:
+      dotenv: release.env
+
+release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+  needs: [upload]
+  script:
+    - echo "Releasing ${CI_COMMIT_TAG} with ${WHEEL} and ${SDIST}"
+  release:
+    tag_name: $CI_COMMIT_TAG
+    name: "delphi-pam-mcp $CI_COMMIT_TAG"
+    # The tag's own message: the git-cliff release notes scripts/release.sh
+    # puts there.
+    description: |
+      $CI_COMMIT_TAG_MESSAGE
+
+      ### Installation
+
+      Into a venv on the key4hep Python (tested with key4hep $K4H_RELEASE):
+
+          source /cvmfs/sw.hsf.org/key4hep/setup.sh -r $K4H_RELEASE
+          python3 -m venv --system-site-packages ~/venvs/delphi-pam
+          ~/venvs/delphi-pam/bin/pip install $WHEEL_URL
+          claude mcp add delphi-pam -- ~/venvs/delphi-pam/bin/delphi-pam-mcp
+
+      The server indexes the DELPHI sources in DELPHI_PAM (set by the DELPHI
+      setup), so that must be set where Claude Code runs. See the [README]($CI_PROJECT_URL/-/blob/$CI_COMMIT_TAG/README.md).
+    assets:
+      links:
+        - name: $WHEEL
+          url: $WHEEL_URL
+          link_type: package
+        - name: $SDIST
+          url: $SDIST_URL
+          link_type: package

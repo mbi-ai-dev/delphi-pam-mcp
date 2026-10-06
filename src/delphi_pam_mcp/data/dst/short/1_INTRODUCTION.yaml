@@ -1,0 +1,334 @@
+format: short
+toc: "1"
+kind: text
+name: INTRODUCTION
+title: "INTRODUCTION"
+pages: [3, 4, 5, 6, 7, 8, 9, 10]
+notes: |
+  Access tools (PHDST, sequence /PHCDE/):
+  - IADDR = IPHPIL ( IDN1, IDN2 ) — blocklet address by integer blocklet identifier IDN1 and
+    sub-identifier IDN2. IADDR = -1 not found, -13 contradiction encountered.
+  - IADDR = IPHPIC ( CTYPE, DUMMY ) — blocklet address by character blocklet identifier CTYPE
+    (DUMMY not used). IADDR = -1 not found, -13 contradiction encountered.
+    IADDR points in front of the blocklet in IPILOT, i.e. IPILOT(IADDR+1) = Wordcount.
+  - L = LPHPA ( CHID, LPA, NUM ) — address of a PA extra-module by character name CHID, PA bank
+    address LPA, module number NUM (if many). L = 0 if not found.
+  - L = LPHPAN ( LPA, NUM ) — address of a PA extra-module by its label number NUM. L = 0 if not found.
+    L points in front of the extra-module in Q, i.e. Q(L+1) = Label of the module.
+  - CHARACTER*4 PHRTY; RECTYP = PHRTY() — character record type (e.g. 'DST'), from the record
+    identifier in word 4 of the first pilot blocklet (DAS).
+  Data structure links: LPV = LQ(LDTOP-1) (primary vertex), next vertex LPV = LQ(LPV);
+  LPA = LQ(LPV-1) (first particle of the vertex), next particle LPA = LQ(LPA).
+text: |
+  # 1 INTRODUCTION
+
+  The general structure of the DELPHI ShortDST data follows the rules of the ZEBRA I/O package FZ [1]
+  and in this respect it is not different from the general structure of the other DELPHI data sets
+  (RAW, TANAGRA, fullDST [3] etc.). For every data structure there are two logical records – a pilot
+  record in integer format followed by a data record containing the actual data as ZEBRA banks. These
+  records may be related either to event data or to status information.
+
+  The event data records provide all data relative to the events. In this case the pilot records held
+  an event summary while the ZEBRA data records contain more detailed information about the events.
+  The ShortDST event data are written in the form of a single ZEBRA structure – one pilot record
+  followed by one data record.
+
+  Interleaved with the actual event data some status records are written out at each change of a run.
+  They provide a technical information on the running conditions of the detector modules or software
+  processors. The status records are valid for all the events which follow until another status record
+  is encountered.
+
+  The DELPHI ShortDST content may be subject to improvement and development reflecting the increasing
+  ability of the Delphi analysis software to identify particles and secondary interactions in a
+  reliable way. With any important change of the content of the ShortDST its version number is
+  changing as well. The present description indicates in a clear way the new material of each
+  consecutive version.
+
+  ## Pilot Record
+
+  The ZEBRA pilot record is aimed to contain sufficient information to determine if the data contained
+  in the ZEBRA data record which follows are of any use for a given topic of interest. It includes
+  information about the status of the processing, the event quality and topoligy as well as its global
+  physics characteristics. The ZEBRA I/O package [2] reads first the pilot record and allows the user
+  to examine its contents and to decide whether to load into the memory or skip the following record
+  containing the actual ZEBRA data banks. This feature speeds up considerably the scanning through a
+  sequential medium if only few events have to be selected. Subsequently when the list of these events
+  is known the direct access organization of the DELPHI ShortDST data should be used instead.
+
+  All pilot records, whether containing status information or event data, have the same structure.
+  They are formatted as a set of "blocklets" which are the minimum units of information accessed by a
+  standard software. Each blocklet consists of a set of actual data words surrounded by a 3-word header
+  defining the size of the blocklet and the origin of its data, and a 1-word trailer. The definition of
+  a blocklet leaves the possibility not only to create an arbitrary number of levels of nesting for the
+  blocklets, but also to drop or add blocklets to the original content without disturbing the rest of
+  the pilot record.
+
+  The blocklet header consists of the blocklet wordcount WC which is a single word giving the total
+  number of the 32-bit words in the blocklet, and two words identifying the blocklet (identifier and
+  sub-identifier), giving the type and the source of the data and reporting errors if any. The blocklet
+  type can be identified as well by a mnemonic character name (e.g. DAS, DANA, LEP etc.) atributted to
+  each combination of identifier and subidentifier. The blocklet trailer contains once again the
+  wordcount WC (as the first word of the blocklet) which allows the scan of the pilot record in forward
+  and backward direction.
+
+  After the end of the last blocklet the pilot record contains a *zero* to indicate the end of the
+  record.
+
+  The ShortDST pilot record contains the following blocklets :
+
+  - **DAS** blocklet (0.0) written on the main Raw data pilot by the Data Aquisition System during the
+    data taking and copied subsequently on the ShortDST. It contains the experiment, run, file (tape)
+    and event number, as well as the event date and time defined by the on-line system (or by the
+    simulation). The processing status describes the stages of processing through which the event has
+    passed and the corresponding information which exists in the event record. Set to 0 by DAS it is
+    updated at the processing stages. The calibration status gives the list of detector modules for
+    which a calibration has been done by setting bits to 0 or 1. The last two words are not always
+    present in the blocklet.
+  - **VERS** blocklet (1.0) written on the pilot during the ShortDST creation. It contains the version
+    numbers of the main identification packages used to produce the ShortDST as well as the general
+    data processing identifier.
+  - **NTRI** blocklet (2.0) containing a reduced version of the TRIG blocklet created by the TRIGGER
+    system during the data aquisition.
+  - **IDEN** blocklet (7.0) written in the pilot during the ShortDST creation. It contains the global
+    results (for the event as a whole) of the processors for the identification of the muons,
+    electrons, hadrons and other particles.
+  - **DANA** blocklet (8.0) created by the DELANA reconstruction program and copied on the ShortDST
+    pilot. It contains the main results of the event reconstruction including the event quality and
+    topology, as well as flags classifying the event as belonging to a given type.
+  - **TRGR** blocklet (12.1) containing a higher level trigger information for T4 and T3 triggers.
+    Created by the TRIGGER system during the data aquisition.
+  - **DETP** blocklet (13.5000) containing special information for the TPC detector.
+  - **LEP** blocklet (14.0) created by the Data Aquisition System and containing information about the
+    configuration and the status of LEP at the moment of the data taking.
+
+  ### Pilot blocklet access
+
+  When reading the ShortDST the pilot record information is contained in the vector IPILOT of the
+  sequence /PHCDE/ of the ZEBRA I/O package PHDST [2]. The users can easily access different pilot
+  blocklets using PHDST tools.
+
+  The following pilot record access tools are most appropriate :
+
+  - **IPHPIL** – search a blocklet address in the PILOT record by the integer blocklet type. The
+    function allows to find the address of a given blocklet using the numerical blocklet identifiers :
+
+    ```
+    IADDR = IPHPIL ( IDN1, IDN2 )
+
+    where
+
+      Input :  IDN1   –  blocklet identifier
+               IDN2   –  blocklet sub-identifier
+
+      Output:  IADDR  –  blocklet address in the pilot
+
+                          -1 = not found
+                         -13 = contradiction encountered
+    ```
+
+  - **IPHPIC** – search a blocklet address in the PILOT record by the character blocklet type. The
+    function allows to find the address of a given blocklet using the mnemonic names logically
+    connected to the numerical blocklet types.
+
+    ```
+    IADDR = IPHPIC ( CTYPE, DUMMY )
+
+    where
+
+      Input :  CTYPE  –  character blocklet identifier
+               DUMMY  –  not used
+
+      Output:  IADDR  –  blocklet address in the pilot
+
+                          -1 = not found
+                         -13 = contradiction encountered
+    ```
+
+  The address IADDR is pointing in front of the respective blocklet in the vector IPILOT, i.e.
+  IPILOT ( IADDR + 1 ) = Wordcount
+
+  ## Data Record
+
+  The ShortDST data record has the form of a very simple ZEBRA structure. Each event has one DTOP bank
+  supporting a linear chain of vertex banks PV at its first structural link. In the same way each PV
+  bank is supporting a chain of PA banks with information for the particles going out from this
+  vertex, one bank per particle.
+
+  Up to the version 1.02 there are only two vertices on the ShortDST data structure for the real data
+  (see PV BANK, page 31) as on the original fullDST :
+
+  - primary vertex (as defined by DELANA [4]) collecting all well converging to it particles PA. This
+    vertex is identified by no status bit of the respective PV bank set and a mass code of the origin
+    particle Q(LPV + 4) = 0.
+  - dummy vertex collecting the rest of the particles PA which do not converge to the primary one. For
+    this vertex the status bit 1 is set and the mass code is Q(LPA + 4) = 999.
+
+  Since version 1.03 additional PV-PA structures are created for many well identified secondary
+  interactions and decays as photon conversion, secondary hadronic interaction, V0 decay etc. While the
+  format of the new PV and PA banks corresponds to the general one they have some particularities :
+
+  - photon conversion - a new PV vertex is build up at the photon conversion point as well as a photon
+    track PA between the primary vertex and the new one which becomes an end vertex of that track. The
+    status bit 3 of the new PV bank is set to 1 to indicate that the vertex is secondary and the photon
+    identification bits 19-25 of the PA mass ambiguity code (see PA BANK, page 33) have a value of 21
+    to 24 for photon converted in front of the TPC. The charged tracks PA from the photon conversion
+    are moved from the primary or dummy vertex to the new one without any changes of their parameters.
+  - secondary hadronic interaction - a new PA bank is lifted with an end PV vertex in the interaction
+    point. The PA banks of the outgoing particles are moved to this PV. The new end PV is flagged as an
+    hadronic one by setting up the third status bit. The bits 19-25 of the mass ambiguity code of the
+    incoming PA are equal to 120. The incoming PA bank contains only the extra-module MAIN(0).
+  - VD only track - created when there is at least one hit in each Vertex Detector layer and no
+    measurements in any other detector. A new PA bank supported by the dummy PV vertex of the event is
+    lifted containing the MAIN(0) and TRAC(8) extra-modules. It can be identified by the bits 19-25 of
+    its mass ambiguity code which are equal to 75 if the Z information is measured, or 77 otherwise.
+  - VD only track with hadronic vertex - a combination of the previous two cases. The PA bank of the
+    incoming particle to the secondary hadronic interaction is dropped when a VD only track is found to
+    match better this interaction and its end vertex is moved to the VD only track. The mass ambiguity
+    code bits 19-25 are then changed from 75 to 124 or from 77 to 126.
+  - V⁰ decay - a new PA bank is lifted for the V₀ neutral track (K⁰ or Λ⁰) with an end PV vertex to it
+    at the V₀ decay point. The PV bank status bits 2 is set as for a secondary vertex and the mass
+    ambiguity code bits 19-25 have the value 111 for K⁰ and 112 for Λ⁰. The PA banks of the decay
+    particles are moved to the new V⁰ vertex bank without any change of their parameters.
+
+    This modification of the structure is done only if the V₀ is defined as "very tight" (see V0ID
+    BANK, page 75) and the charged outgoing tracks are not considered as candidates for a secondary
+    interaction. On the other hand tracks identified by the DELPHI analysis software as electrons (mass
+    ambiguity code bits 19-25 equal to 28, 29 or 30) are not considered as possible V⁰ decay products.
+  - HAC only track - a neutral track created when there is an appropriate shower in the Hadron
+    Calorimeter. A new PA bank supported by the dummy PV vertex of the event is lifted. It contains the
+    MAIN(0) and TRAC(8) extra-modules and the mass ambiguity code bits 19-25 are equal to 115 (the
+    track is created since the ShortDST version 1.02 with TANAGRA identifier 7777777).
+
+  The TANAGRA identifier of the new tracks is unique but negative to indicate that the track has been
+  created on the ShortDST level. It is composed by the mass ambiguity code plus thousend multiplied by
+  the sequential number of the track if there is more than one particle with the same code in the
+  event.
+
+  The PA bank includes information from different processors or detectors. This information is
+  organized inside the bank in separate linear sections following one after another and called
+  extra-modules. Each PA extra-module has an unique numerical label and a corresponding mnemonic
+  character name. It contains the results of one processor or detector having a distinct physical
+  nature. This internal organization of the PA bank contents is similar to the the pilot record
+  blocklets and allows the flexibility to add or drop modules without disturbing the rest of the bank.
+
+  The following PA extra-modules are written at present on the ShortDST :
+
+  - MAIN (0) – contains the main kinemathical characteristics of the track obtained by the DELANA
+    reconstruction program.
+  - TRAC (8) – contains the main track parameters after fitting, including their weight matrix.
+  - EMNC (22) – contains condensed results of the electromagnetic calorimetry (HPC and EMF).
+  - HCNC (23) – contains condensed results of the hadron calorimetry (HCAL) after fixing (package
+    HACFIX) and neutral shower correction (package HACCOR).
+  - MUID (24) – contains muon identification information after fixing (packages MUCFIX and MUFLAG).
+  - ELID (25) – contains electron identification information also after fixing (package ELEPHANT).
+  - HAID (26) – contains hadron identification information (package HADSIGN).
+  - MUFI (27) – contains the information from the muon chambers after muon refitting. It is
+    written-out only for leptonic events.
+  - ELTR (28) – contains the track parameters (as module TRAC) refitted for the electron tracks.
+  - ODHI (29) – contains information for the Outer Detector hits.
+  - PHOT (30) – contains results of the photon and π⁰ identification in HPC.
+  - OTRK (31) – contains the old parameters (as in modules MAIN and TRAC) of the tracks replaced by
+    the ID–VD track search package IDVDANA.
+  - NMUS (32) – contains information from the surrounding muon chambers.
+  - SSTC (33) – contains condensed information from the STIC detector.
+  - HCRO (34) – contains HCAL cathode read-out information.
+
+  The extra-modules with labels between 22 and 40 are created during during the ShortDST production.
+  The others are created at previous stages of data processing and copied to the ShortDST. While the
+  extra-module MAIN is always present, as well as the extra-modules TRAC for the charged tracks, the
+  others are written out only if the respective information exists.
+
+  Besides the PA bank several other banks are created or copied during the ShortDST production. They
+  contain an information which could not be reffered to one PA track only and concerns the event as a
+  whole. As for the PA bank their supporting bank is DTOP.
+
+  Some of the PA extra-modules (e.g. OTRK(31)) and banks (e.g. V0ID(22)) are temporarily created
+  during the ShortDST production. This creation has found its natural place in the DELANA
+  reconstruction program [4].
+
+  ### Data structure access
+
+  When reading the ShortDST the data record information is contained in the ZEBRA storage residing in
+  the /PHCDE/ sequence of the ZEBRA I/O package PHDST [2]. The users can access different banks using
+  the ZEBRA structural links, e.g. the primary vertex is at address LPV = LQ(LDTOP–1) and each
+  consecutive vertex (if any) at LPV = LQ(LPV) along the linear chain of vertex banks. The particle
+  banks PA are supported by the vertex from which they are comming out and their address is
+  LPA = LQ(LPV–1) the next particle from the same vertex being at LPA = LQ(LPA).
+
+  The PA bank extra-modules can be accessed using the PHDST tools :
+
+  - **LPHPA** – get the address of a PA bank extra-module using the character module type (name). The
+    calling syntax of this function is :
+
+    ```
+    L = LPHPA ( CHID, LPA, NUM )
+
+    where
+
+      Input :  CHID  –  character string specifying
+                        the extra-module name
+               LPA   –  ZEBRA address of the PA bank
+               NUM   –  module number (if many)
+
+      Output:  L     –  address of the extra-module
+                        = 0 if not found
+    ```
+
+  - **LPHPAN** – get the address of a PA bank extra-module using its label number. The calling syntax
+    of this function is :
+
+    ```
+    L = LPHPAN ( LPA, NUM )
+
+    where
+
+      Input :  LPA  –  ZEBRA address of the PA bank
+               NUM  –  module label number
+
+      Output:  L    –  address of the extra-module
+                       = 0 if not found
+    ```
+
+  The address L is pointing in front of the respective extra-module in the Q vector of ZEBRA, i.e.
+  Q ( L + 1 ) = Label of the module.
+
+  ## Status Records
+
+  Status records are written out by DAS for a change of run or file, and by the off-line to indicate
+  the start/end of a program run. The start records provide information remaining unchanged for all
+  events which follow until a new start record is encountered. The end records point out the end of
+  validity of the current start information and contain some statistics related to the events since
+  the last start record.
+
+  On the ShortDST the following status records are written :
+
+  - SOR (Start Of Run), start status at each start of a new DAS run
+  - BOF (Begining Of File), start status at each start of a new file (tape)
+  - SOS (Start Of Simulation), start status for simulation
+  - EOS (End Of Simulation), end status for simulation
+
+  ### Record type access
+
+  The different data and status records are distinguished by the record identifier contained in the
+  word 4 of their first Pilot blocklet (DAS) which is always present. The integer identifier could be
+  converted into a character name by the PHDST function :
+
+  - **PHRTY** – get character record type
+
+  **Example**:
+
+  ```fortran
+        SUBROUTINE USER02
+  *
+        IMPLICIT NONE
+  +CDE, PHCDE.
+        CHARACTER*4 PHRTY
+        CHARACTER*4 RECTYP
+        ...............
+  *
+  *--   Check the record type
+        RECTYP = PHRTY()
+        IF ( RECTYP .NE. 'DST' ) RETURN
+        ...............
+        END
+  ```

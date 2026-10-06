@@ -1,0 +1,52 @@
+format: xshort
+toc: 3.04.25
+kind: pa_module
+name: HCRO
+title: PA extra-module HCRO(34)
+id: '34'
+parent: PA
+pages:
+- 99
+access: L = LPHPA('HCRO', LPA, 0); word +n is Q(L+n)
+header:
+  length: 8 or 13 words
+variants:
+- words:
+  - 'off': 1
+    text: Label of the module ( =34 )
+  - 'off': 2
+    text: Number of words + 1000 ×number of assigned hits
+  - 'off': 3
+    text: Mean distance (with sign) between the hits and the track
+  - 'off': 4
+    text: RMS of the mean distance
+  - 'off': 5
+    text: Number of hits in planes 1 - 5
+  - 'off': 6
+    text: Number of hits in planes 6 - 10
+  - 'off': 7
+    text: Number of hits in planes 11 - 15
+  - 'off': 8
+    text: Number of hits in planes 16 - 20
+  - 'off': 9
+    text: Muon identification flags
+    values:
+      1: loose μ
+      2: standard μ
+      3: tight μ
+    cond: if the track is identified as muon
+  - 'off': 10
+    text: φ angle of the matching TE
+    cond: if the track is identified as muon
+  - 'off': 11
+    text: χ² of the matching
+    cond: if the track is identified as muon
+  - 'off': 12
+    text: Dispersion of the number of near-by hits
+    cond: if the track is identified as muon
+  - 'off': 13
+    text: Number of points used in the fit + Maximum layer number of hits in the fit × 100 + Minimum layer number of hits in the fit × 10000 + Number of degrees of freedom in the fit × 1000000
+    cond: if the track is identified as muon
+notes: 'CONTENT: HCAL cathode read-out information.
+
+  '

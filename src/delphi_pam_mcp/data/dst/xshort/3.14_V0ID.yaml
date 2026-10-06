@@ -1,0 +1,75 @@
+format: xshort
+toc: '3.14'
+kind: bank
+name: V0ID
+title: V0ID BANK
+id: '-22'
+parent: DTOP
+pages:
+- 126
+access: Link LV0ID = LQ(LDTOP-22); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: 2NV0
+  data_format: 1I-F
+  length: N
+  link: Link LV0ID = LQ(LDTOP-22)
+links:
+- expr: LQ(LV0ID-2I+1)
+  text: '−L1: PA bank of the 1st decay product of the I-th V0'
+- expr: LQ(LV0ID-2I)
+  text: '−L2: PA bank of the 2nd decay product of the I-th V0'
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Number of reconstructed V0's NV0
+  - group: For each reconstructed V0
+    count: NV0 (word +1)
+    words:
+    - 'off': 1
+      text: Bitted word
+      bits:
+      - bits: 1-10
+        text: Number of words
+      - bits: 11-14
+        text: Number of hypothesis
+      - bits: 15-20
+        text: Tagging flag
+        values:
+          0: loose V0
+          1: tight V0
+          2: 'very tight V0: K0 background'
+          3: 'very tight V0: Λ background'
+          22: 'very tight V0: K0'
+          33: 'very tight V0: Λ'
+    - 'off': 2
+      text: V0 momentum (GeV/c)
+    - 'off': 3
+      text: Probability of χ² (from PXFVTX fit)
+    - 'off': 4
+      text: X coordinate of V0 vertex (cm)
+    - 'off': 5
+      text: Y coordinate of V0 vertex (cm)
+    - 'off': 6
+      text: Z coordinate of V0 vertex (cm)
+    - 'off': 7
+      text: Flight distance in XY (XYZ since 94) normalized to its error
+    - 'off': 8
+      text: Angle (in radians) in XY with respect to the line joining to the primary vertex
+    - 'off': 9
+      text: '|p+| coordinate x after the fit (GeV/c)'
+    - 'off': 10
+      text: '|p+| coordinate y after the fit (GeV/c)'
+    - 'off': 11
+      text: '|p+| coordinate z after the fit (GeV/c)'
+    - 'off': 12
+      text: '|p−| coordinate x after the fit (GeV/c)'
+    - 'off': 13
+      text: '|p−| coordinate y after the fit (GeV/c)'
+    - 'off': 14
+      text: '|p−| coordinate z after the fit (GeV/c)'
+    - 'off': 15
+      text: V0 suggested mass (GeV/c²), negative if antiparticle
+notes: |
+  LINKS: PA banks of the i-th V0 decay products, printed as −L1 LQ(LV0ID − 2∗I + 1) and −L2 LQ(LV0ID − 2∗I).

@@ -1,0 +1,57 @@
+format: long
+toc: "3.04.06"
+kind: pa_module
+name: EL
+title: "PA extra-module EL(5)"
+id: "5"
+parent: PA
+pages: [64, 65]
+access: "L = LPHPA('EL', LPA, 0); word +n is Q(L+n)"
+header:
+  length: "variable"
+variants:
+  - versions: all
+    words:
+      - {off: 1, text: "Label of the module ( =5 )"}
+      - {off: 2, text: "Length of the module information + 100 × Detector identifier ( 9 = HPC, 26 = EMF )"}
+      - {off: 3, text: "Shower number + 10×length of the shower information (up to 3 showers could be associated to the track)", cond: "EMF information"}
+      - {off: 4, text: "Address of the central counter of the shower", cond: "EMF information"}
+      - off: 5
+        to: 13
+        cond: "EMF information"
+        text: >-
+          Energy deposeted in the internal frame of glass blocks or ERROR FLAG:
+          +5 Energy deposited in block 1 ... +13 Energy deposited in block 9, or ERROR FLAG.
+          The block order in standard X−Y view is:
+          3 2 1 / 6 5 4 / 9 8 7
+        values:
+          "-9999.": "non existing glass"
+          "-999.": "dead sting glass"
+          "-998.": "glass killed by EMFANA"
+          "1000. + Energy": "noisy glass"
+      - {off: 14, text: "not used", cond: "EMF information"}
+      - {off: 15, text: "1000×E1 + E2", cond: "EMF information"}
+      - {off: 16, text: "1000×E3 + E4", cond: "EMF information"}
+      - {off: 17, text: "1000×E5 + E6", cond: "EMF information"}
+      - {off: 18, text: "1000×E7 + E8", cond: "EMF information"}
+      - {off: 19, text: "1000×E9 + E10", cond: "EMF information"}
+      - {off: 20, text: "1000×E11 + E12", cond: "EMF information"}
+      - {off: 21, text: "1000×E13 + E14", cond: "EMF information"}
+      - {off: 22, text: "1000×E15 + E16", cond: "EMF information"}
+      - {off: 3, text: "Rotation angle of the transverse charge distribution tensor (in mrad) + 1000×Calculated shower mass", cond: "HPC information"}
+      - {off: 4, text: "Shower history", cond: "HPC information"}
+      - {off: 5, text: "Mass selection flag - γ or π0 for neutrals, π+ for charged", cond: "HPC information"}
+      - {off: 6, text: "Eigenvalue of the transverse charged deposition×10", cond: "HPC information"}
+      - {off: 7, text: "Accepted local maxima×1000 + 10×Total local maxima×1000", cond: "HPC information"}
+notes: |
+  CONTENT: Extra EMF and HPC detector information. This information is not forseen in the standard
+  electromagnetic calorimetry module EMCA(2). It is intended mainly for the electron identification.
+  Up to 3 showers could be associated to the track.
+  Words +15 ... +22 hold the energy deposeted in the external frame of glass blocks (if any).
+  The block order in standard X−Y view is:
+     5  4  3  2  1
+     7           6
+     9           8
+    11          10
+    16 15 14 13 12
+  The energies are packed as follwes: +15 = 1000×E1 + E2, ..., +22 = 1000×E15 + E16.

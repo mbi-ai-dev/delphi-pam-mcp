@@ -1,0 +1,101 @@
+format: xshort
+toc: 3.04.01
+kind: pa_module
+name: MAIN
+title: PA extra-module MAIN(0)
+id: '0'
+parent: PA
+pages:
+- 54
+- 55
+access: L = LPHPA('MAIN', LPA, 0); word +n is Q(L+n)
+header:
+  length: '32'
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Label of the module ( =0 )
+  - 'off': 2
+    text: Particle mass
+  - 'off': 3
+    text: Px (at the closest distance approach to the vertex)
+  - 'off': 4
+    text: Py (at the closest distance approach to the vertex)
+  - 'off': 5
+    text: Pz (at the closest distance approach to the vertex)
+  - 'off': 6
+    text: E, energy
+  - 'off': 7
+    text: P, momentum (absolute value)
+  - 'off': 8
+    text: Charge
+    values:
+      0: neutral
+      1: positive
+      2: negative
+      3: undefined
+  - 'off': 9
+    text: Track length (negative if incoming particle)
+  - 'off': 10
+    text: Mass code
+  - 'off': 11
+    text: 'Impact parameter (with sign): If VC is the distance of the vertex to the curvature center and R the curvature radius
+      with sign opposite to the charge sign, then rp = sign(R)*(|R|-VC)'
+  - 'off': 12
+    text: Error on the impact parameter
+  - 'off': 13
+    to: 18
+    text: Error matrix on Px, Py, Pz (at the beam pipe inner surface)
+  - 'off': 19
+    text: Error on E
+  - 'off': 20
+    text: Z impact parameter = ZP - ZV, where ZP is the z coordinate of the track extrapolation at the closest distance approach
+      to the vertex in R-Rφ plane
+  - 'off': 21
+    text: Error on ZP
+  - 'off': 22
+    text: Polar angle of the point of closest approach to the vertex
+  - 'off': 23
+    text: X (coordinates of the first measured point of the track)
+  - 'off': 24
+    text: Y (coordinates of the first measured point of the track)
+  - 'off': 25
+    text: Z (coordinates of the first measured point of the track)
+  - 'off': 26
+    text: χ² of the fit of the TK with VD hits
+  - 'off': 27
+    text: Number of degrees of freedom with VD hits
+  - 'off': 28
+    text: Module identifier of the track created in DELANA (the 'x' digits are filled-up by the processors earlier in the
+      chain)
+    values:
+      51: 'forward search: TPC below 40°'
+      52: 'forward search: VFT multipoints'
+      53: 'forward search: FCB'
+      54: 'forward search: FCA'
+      55: 'forward search: ID + VFT combined'
+      56: 'forward search: TPC + VD below 40°'
+      57: 'forward search: ID + VD below 40°'
+      58: 'forward search: TPC + ID below 40°'
+      59: 'forward search: 2nd pass TE recovery'
+      60: 'forward search: FCA+FCB (not running)'
+      61: 'forward search: TPC only recovery or STRAW fix for barrel'
+      101: 'barrel search: ID + VD combined'
+      102: 'barrel search: TPC + VD combined'
+      103: 'barrel search: TPC'
+      2xx: 'miscellaneous: TE outlayer(s) in fit'
+      3xx: 'miscellaneous: Modified at 2nd stage DELANA steerings'
+      nxxx: 'miscellaneous: ID+VD(OD) only track'
+      nxxxx: 'miscellaneous: Modified by ambiguity processor'
+  - 'off': 29
+    text: Track type (V0, had. interaction etc.)
+  - 'off': 30
+    text: not used
+  - 'off': 31
+    text: χ² of the VD hits associated with the track
+  - 'off': 32
+    text: 'Ambiguity track processor word: n1 + 100 × n2 + 10000 × n3 + 100000 × n4, where n1 = number of potential PA''s
+      having the same TPC TE; n2 = number of potential PA''s having at least one VD or TPC TE in common; n3 = the largest
+      number of PA''s which could be chosen from the n2 possibilities, so that any TE is assigned to only one PA; n4 = number
+      of ways to choose the n3 unique solutions from the n2 poosibilities'

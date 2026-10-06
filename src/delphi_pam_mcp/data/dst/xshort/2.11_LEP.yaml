@@ -1,0 +1,126 @@
+format: xshort
+toc: "2.11"
+kind: blocklet
+name: LEP
+title: "PILOT RECORD LEP blocklet(14.0)"
+id: "14.0"
+parent: PILOT
+pages: [32, 33]
+access: "IADDR = IPHPIC('LEP', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - words:
+      - {off: 1, text: "Wordcount (variable)"}
+      - off: 2
+        text: "Identifier / error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (14)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (0)"}
+      - {off: 4, text: "Date of last update ('yymmdd')"}
+      - {off: 5, text: "Time of last update ('hhmmss')"}
+      - {off: 6, text: "Fill number"}
+      - {off: 7, text: "LEP status as given by the machine (from 1 to 9)"}
+      - off: 8
+        text: "LEP status derived from current, energy and collimator (DELPHI evaluation)"
+        values:
+          1: "No beam"
+          2: "Setup"
+          3: "Physics"
+          4: "End of fill"
+          5: "Unknown"
+      - {off: 9, text: "Time of last change of LEP status ('hhmmss')"}
+      - off: 10
+        text: "Collimators setting"
+        values:
+          0: "Unknown"
+          1: "Open"
+          2: "Coarse"
+          3: "Fine"
+      - {off: 11, text: "Number of positron bunches in the machine"}
+      - {off: 12, text: "Actual ring energy in MeV"}
+      - {off: 13, text: "Flip coil energy"}
+      - {off: 14, text: "Current in the main coil (Amps)"}
+      - {off: 15, text: "Field in mids-NRM probe (Gauss)"}
+      - {off: 16, text: "Horizontal (X) beta value"}
+      - {off: 17, text: "Vertical (Y) beta value"}
+      - {off: 18, text: "X of the Beam spot position (used by DELANA)"}
+      - {off: 19, text: "Y of the Beam spot position (used by DELANA)"}
+      - {off: 20, text: "Z of the Beam spot position (used by DELANA)"}
+      - {off: 21, text: "σX of the Beam spot position"}
+      - {off: 22, text: "σY of the Beam spot position"}
+      - {off: 23, text: "σZ of the Beam spot position"}
+      - {off: 24, text: "Positron stack current (μ amps)"}
+      - {off: 25, text: "Positron stack current (μ amps)"}
+      - {off: 26, text: "Positron stack current (μ amps)"}
+      - {off: 27, text: "Positron stack current (μ amps)"}
+      - {off: 28, text: "Electron stack current (μ amps)"}
+      - {off: 29, text: "Electron stack current (μ amps)"}
+      - {off: 30, text: "Electron stack current (μ amps)"}
+      - {off: 31, text: "Electron stack current (μ amps)"}
+      - off: 32
+        text: "Crossing time measurement flag"
+        cond: "If LEP works in a bunch mode − for cosmic data"
+        values:
+          1: "no measurement available (-9999)"
+          2: "the crossing time in nsec. measured"
+      - off: 33
+        text: "Crossing time wrt BCO from TOF"
+        cond: "If LEP works in a bunch mode − for cosmic data"
+      - off: 34
+        text: "Crossing time wrt BCO from OD"
+        cond: "If LEP works in a bunch mode − for cosmic data"
+      - off: 35
+        text: "Crossing time wrt BCO from FCB"
+        cond: "If LEP works in a bunch mode − for cosmic data"
+      - off: 36
+        text: "Crossing time wrt BCO from HOF"
+        cond: "If LEP works in a bunch mode − for cosmic data"
+      - off: 37
+        text: "Crossing time wrt BCO from ID straws"
+        cond: "If LEP works in a bunch mode − for cosmic data"
+      - off: 32
+        text: "Interacting bunch (used in DELANA)"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - off: 33
+        text: "Bunch number from ID"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - off: 34
+        text: "Bunch number from FCB"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - off: 35
+        text: "Bunch number from FCA"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - off: 36
+        text: "Bunch number from TOF"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - off: 37
+        text: "Bunch number from OD"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - off: 38
+        text: "Bunch number from HOF"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - off: 39
+        text: "Bunch number from STIC"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - off: 40
+        text: "Bunch number from ID straws"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - off: 41
+        text: "Number of wagons from LEP"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - off: 42
+        text: "Distance in RF buckets from LEP"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - off: 43
+        text: "Number of clock BCOs from ZEUS"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - off: 44
+        text: "Background 1 from LEP data base × 1000"
+        cond: "If LEP works in a bunch mode − for physics data"
+      - {off: 45, text: "Wordcount (variable)"}
+notes: |
+  +18 … +20 are printed as one bracket "X ) Y ) ⇒ Beam spot position (used by DELANA) Z )", and
+  +21 … +23 as "σX ) σY ) ⇒ of the Beam spot position σZ )".
+  Words +32 onwards are given "If LEP works in a bunch mode −", with two alternative layouts
+  (cosmic data: +32 … +37; physics data: +32 … +44). The trailer wordcount is printed at +45
+  (variable).

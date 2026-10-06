@@ -1,0 +1,26 @@
+format: long
+toc: "3.04.18"
+kind: pa_module
+name: SAT
+title: "PA extra-module SAT(18)"
+id: "18"
+parent: PA
+pages: [92]
+access: "L = LPHPA('SAT', LPA, 0); word +n is Q(L+n)"
+header:
+  length: "variable"
+variants:
+  - words:
+      - {off: 1, text: "Label of the module (=18)"}
+      - {off: 2, text: "Number of associated shower Ns"}
+      - group: "For each shower"
+        count: "Ns (word +2)"
+        words:
+          - {off: 1, text: "Length of the shower information"}
+          - {off: 2, text: "Z coordinate of the shower"}
+          - group: "For each SAT detector contributing to the shower"
+            count: "not printed (given by the length of the shower information)"
+            words:
+              - {off: 1, text: "R coordinate of the detector"}
+              - {off: 2, text: "Rφ coordinate of the detector"}
+              - {off: 3, text: "Energy deposited in the detector"}

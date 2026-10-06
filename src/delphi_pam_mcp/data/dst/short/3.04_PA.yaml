@@ -1,0 +1,168 @@
+format: short
+toc: "3.04"
+kind: bank
+name: PA
+title: "PA BANK"
+id: "-1"
+parent: PV
+pages: [33, 34, 35, 36, 37]
+access: "Link LPA = LQ(LPV-1); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "4"
+  data_format: "3B *I -F"
+  length: "N"
+  link: "Link LPA = LQ(LPV-1)"
+links:
+  - {"off": 0, text: "Next PA bank"}
+  - {"off": -1, text: "PV bank of the end vertex (if any)"}
+  - {"off": -2, text: "Matching simulated PA (if any)"}
+status_bits:
+  - {bits: "1", text: "= 1 if the track is discarded"}
+  - {bits: "2", text: "= 1 if the correlation matrix is given"}
+  - {bits: "3", text: "= 1 if the track has an unresolved TE"}
+  - {bits: "4", text: "= 1 if the track is made with overlapping showers"}
+  - {bits: "5", text: "= 1 if the track contains results from CCA"}
+  - {bits: "6", text: "= 1 if the track is given by the forward combined fit"}
+  - {bits: "7", text: "= 1 if the energy is obtained from substraction in the calorimeters"}
+  - {bits: "8", text: "= 1 if the match with simulated track is good"}
+  - {bits: "9", text: "= 1 if the match is O.K., ambiguity solved"}
+  - {bits: "10", text: "= 1 if matched with showers"}
+  - {bits: "11", text: "= 1 if unmatched track"}
+  - {bits: "12", text: "= 1 if remaining TER from calorimeters"}
+  - {bits: "13", text: "= 1 if remaining TER from OD not associated to TKX (this track is attached to a dummy vertex)"}
+  - {bits: "14", text: "= 1 when multiple scattering from the first measured point is included"}
+  - {bits: "15", text: "= 1 for a track tagged as a V0 branch candidate by the TPCANA algorithm"}
+  - bits: "16-17"
+    text: "D0/D* tagging"
+    cond: "If a D0 or D* is tagged"
+    values:
+      1: "the track is a K candidate from a D0 → Kπ"
+      2: "the track is a π candidate from a D0 → Kπ"
+      3: "the track is a π candidate from a D* → D0π"
+  - bits: "16-17"
+    text: "Ds tagging"
+    cond: "If a Ds is tagged"
+    values:
+      1: "the track is a K+ candidate from a Φ → K+K−"
+      2: "the track is a K− candidate from a Φ → K+K−"
+      3: "the track is a π candidate from a Ds → Φπ"
+variants:
+  - words:
+      - {"off": 1, text: "TANAGRA identifier of the TA bank, or Label for simulated tracks"}
+      - "off": 2
+        text: "Detector used in the reconstruction (bitted word)"
+        bits:
+          - {bits: "4", text: "VD"}
+          - {bits: "5", text: "ID"}
+          - {bits: "6", text: "TPC"}
+          - {bits: "7", text: "RIB"}
+          - {bits: "9", text: "OD"}
+          - {bits: "10", text: "HPC"}
+          - {bits: "12", text: "TOF"}
+          - {bits: "14", text: "HAB"}
+          - {bits: "15", text: "MUB"}
+          - {bits: "18", text: "MUS"}
+          - {bits: "19", text: "STIC"}
+          - {bits: "21", text: "FCA"}
+          - {bits: "22", text: "RIF"}
+          - {bits: "23", text: "HAF"}
+          - {bits: "24", text: "SAT"}
+          - {bits: "25", text: "LUM"}
+          - {bits: "26", text: "FCB"}
+          - {bits: "27", text: "EMF"}
+          - {bits: "30", text: "HOF"}
+          - {bits: "31", text: "MUF"}
+      - "off": 3
+        text: "Mass ambiguity code (bitted word)"
+        bits:
+          - {bits: "1", text: "Muon identification: = 1 very loose μ"}
+          - {bits: "2", text: "Muon identification: = 1 loose μ"}
+          - {bits: "3", text: "Muon identification: = 1 standard μ"}
+          - {bits: "4", text: "Muon identification: = 1 tight μ"}
+          - {bits: "5", text: "Muon identification: = 1 HCAL μ"}
+          - {bits: "6", text: "= 0 free"}
+          - bits: "7-9"
+            text: "Electron identification"
+            values:
+              0: "no identification run on this track"
+              1: "identified NOT to be an electron"
+              2: "very loose electron"
+              3: "loose electron"
+              4: "standard electron"
+              5: "tight electron"
+          - bits: "10-12"
+            text: "Electron from γ-convertion (veto)"
+            values:
+              0: "no identification run on this track"
+              1: "loose electron"
+              2: "standard electron"
+              3: "tight electron"
+          - bits: "13-15"
+            text: "Kaon signature with RICH"
+            values:
+              0: "no measurement available"
+              1: "track compatible with π"
+              2: "loose K"
+              3: "standard K"
+              4: "tight K"
+          - bits: "16-18"
+            text: "Proton signature with RICH"
+            values:
+              0: "no measurmenet available"
+              1: "track compatible with π"
+              2: "loose proton"
+              3: "standard proton"
+              4: "tight proton"
+          - bits: "19-25"
+            text: "Photon / electron / neutral classification code"
+            values:
+              1: "HPC photon identification: good HPC photon"
+              6: "HPC photon identification: HPC shower, failed transverse profile cuts"
+              7: "HPC photon identification: HPC shower, failed longitudinal profile cuts"
+              8: "HPC photon identification: HPC shower, failed both cuts"
+              11: "HPC photon with linked OD shower TE: HPC good photon"
+              16: "HPC photon with linked OD shower TE: HPC shower, failed transverse profile cuts"
+              17: "HPC photon with linked OD shower TE: HPC shower, failed longitudinal profile cuts"
+              18: "HPC photon with linked OD shower TE: HPC shower, failed both cuts"
+              21: "Photon converted in front of the TPC: convertion from 2 TPC tracks (type I pair)"
+              22: "Photon converted in front of the TPC: convertion from 2 TPC tracks (type II pair)"
+              23: "Photon converted in front of the TPC: convertion from 2 TPC tracks (type III pair)"
+              24: "Photon converted in front of the TPC: convertion from 1 TPC track (type I pair)"
+              28: "Electron from converted photon: electron forming a single track converted photon"
+              29: "Electron from converted photon: electron forming a double track converted photon"
+              30: "Electron radiation: electron radiating a photon in front of TPC"
+              40: "Electron radiation: electron radiating a photon behind the TPC"
+              39: "Photon from electron radiation behind TPC: photon linked to electron"
+              49: "Photon from electron radiation in front of TPC: photon linked to electron"
+              50: "Photon converted behind of the TPC: convertion from 2 OD TEs with a HPC link"
+              51: "Photon converted behind of the TPC: convertion from 2 OD TEs one with HPC"
+              52: "Photon converted behind of the TPC: convertion from 2 OD TEs without HPC link"
+              53: "Photon converted behind of the TPC: convertion from 1 OD TE with a HPC link"
+              56: "Photon converted behind of the TPC: as 53 but failed transverse profile cuts"
+              57: "Photon converted behind of the TPC: as 53 but failed longitudinal profile cuts"
+              58: "Photon converted behind of the TPC: as 53 but failed both cuts"
+              59: "Photon converted behind of the TPC: shower linked to a OD TEs used in (50)-(58)"
+              61: "Photon which is part of a shower cluster: HPC good photon"
+              66: "Photon which is part of a shower cluster: HPC shower, failed transverse profile cuts"
+              67: "Photon which is part of a shower cluster: HPC shower, failed longitudinale profile cuts"
+              68: "Photon which is part of a shower cluster: HPC shower, failed both cuts"
+              69: "Photon which is part of a shower cluster: HPC shower, rejected (from curling electron)"
+              75: "VD only track: VD only track, Z information measured"
+              77: "VD only track: VD only track, Z information not measured"
+              120: "Incoming track to hadronic interaction: track to a secondary hadronic interaction (not seen)"
+              124: "Incoming track to hadronic interaction: VD only track to hadronic interaction, Z measured"
+              126: "Incoming track to hadronic interaction: VD only track to hadronic interaction, Z not measured"
+              101: "Shower unambiguously identified as a clean π0: good π0 (unlikely to be a single photon)"
+              111: "Neutral tracks: K0 to a V0 decay"
+              112: "Neutral tracks: Λ0 to a V0 decay"
+              115: "Neutral tracks: track to a shower in HAC"
+          - {bits: "26-28", text: "= 0 free"}
+          - {bits: "29", text: "= 0 dE/dx defined"}
+          - {bits: "30-32", text: "= 0 free"}
+      - {"off": 4, text: "Number of information modules (main + extra)"}
+      - {"off": 5, text: "Length of the main module ( = 27 or 32 )"}
+      - group: "For each extra-module"
+        count: "For each extra-module"
+        words:
+          - {"off": 1, text: "Length of the extra-module"}

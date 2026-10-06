@@ -1,0 +1,83 @@
+format: long
+toc: B.2.06
+kind: bank
+name: FRAG
+title: FRAG BANK
+id: '-3'
+parent: GEN
+pages:
+- 195
+- 196
+access: Link LFRAG = LQ(LGEN-3); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −F
+  length: L
+  link: Link LFRAG = LQ(LGEN-3)
+variants:
+- words:
+  - 'off': 1
+    text: Fragmentation model (footnote 1)
+    values:
+      1: LUND model
+  - 'off': 2
+    text: LUND program version
+  - 'off': 3
+    text: Flag for gluon radiation
+    values:
+      1: no gluon generation
+      2: gluon generation allowed
+  - 'off': 4
+    to: 66
+    text: 'Utility functions: MSTU(1) … MSTU(63)'
+  - 'off': 67
+    to: 74
+    text: 'Utility functions: MSTU(111) … MSTU(118)'
+  - 'off': 75
+    text: 'Utility functions: MSTU(161)'
+  - 'off': 76
+    text: 'Utility functions: MSTU(162)'
+  - 'off': 77
+    to: 81
+    text: 'Utility functions: MSTU(181) … MSTU(185)'
+  - 'off': 82
+    to: 138
+    text: 'Standard model parameters: PARU(1) … PARU(57)'
+  - 'off': 139
+    text: 'Standard model parameters: PARU(101)'
+  - 'off': 140
+    text: 'Standard model parameters: PARU(102)'
+  - 'off': 141
+    to: 144
+    text: 'Standard model parameters: PARU(111) … PARU(114)'
+  - 'off': 145
+    text: 'Standard model parameters: PARU(121)'
+  - 'off': 146
+    to: 197
+    text: 'Physics assumptions: MSTJ(1) … MSTJ(52)'
+  - 'off': 198
+    to: 209
+    text: 'Physics assumptions: MSTJ(101) … MSTJ(112)'
+  - 'off': 210
+    to: 302
+    text: 'Physics assumptions: PARJ(1) … PARJ(93)'
+  - 'off': 303
+    to: 321
+    text: 'Physics assumptions: PARJ(121) … PARJ(139)'
+  - 'off': 322
+    to: 401
+    text: 'Flavour treatment parameters: PARF(1) … PARF(80)'
+  - 'off': 402
+    to: 426
+    text: 'Flavour treatment parameters: PARF(101) … PARF(125)'
+  - group: 'Particle decay parameters: for each particle allowed to decay'
+    count: number of particles allowed to decay (words printed as +427+N)
+    words:
+    - 'off': 1
+      text: Lund code KC of the particle ( MDCY(KC,1) = 1 ) (printed as word +427+N)
+notes: |
+  Fragmentation model parameters. Words +2 onwards are given "For the LUND model" (footnote 2).
+  The JETSET ranges are printed as first and last word with a vertical ellipsis between them; they are given here as word ranges.
+  Footnote 1: At present only the LUND fragmentation scheme is implemented.
+  Footnote 2: The selection of LUND parameters in the bank is taken from the main common blocks of the JETSET/PHYTIA program. They are described in details elsewhere [5]. ([5] "PYTHIA 5.6 and JETSET 7.3, Physics and Manual", T.Sjostrand, CERN-TH.6488/92)

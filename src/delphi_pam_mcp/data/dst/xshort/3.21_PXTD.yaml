@@ -1,0 +1,58 @@
+format: xshort
+toc: '3.21'
+kind: bank
+name: PXTD
+title: PXTD BANK
+id: '-42'
+parent: DTOP
+pages:
+- 139
+access: Link LPXTD = LQ(LDTOP-42); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −I
+  length: N
+  link: Link LPXTD = LQ(LDTOP-42)
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Number of clusters (hits) in the event
+  - group: For each cluster
+    count: word +1
+    words:
+    - 'off': 1
+      text: Module number (crown number + 1000 × raquette)
+    - 'off': 2
+      text: X cluster coordinate × 10000 (Delphi frame)
+    - 'off': 3
+      text: Y cluster coordinate × 10000 (Delphi frame)
+    - 'off': 4
+      text: Z cluster coordinate × 10000 (Delphi frame)
+    - 'off': 5
+      text: X cluster coordinate × 10000 (local frame)
+    - 'off': 6
+      text: Z cluster coordinate × 10000 (local frame)
+    - 'off': 7
+      text: Error of cluster local X coordinate × 10000
+    - 'off': 8
+      text: Error of cluster local Z coordinate × 10000
+    - 'off': 9
+      text: Tanagra identifier of the TK or TE
+    - 'off': 10
+      text: Number of pixels in the cluster + 100 × truth label
+    - 'off': 11
+      text: TANAGRA identifier of the TDR
+    - group: For each pixel in the cluster
+      count: word +10 of the cluster, modulo 100
+      words:
+      - 'off': 1
+        text: Address of the pixel
+        bits:
+        - bits: 1-8
+          text: column
+        - bits: 9-16
+          text: row
+notes: |
+  VFT Pixel cluster data.

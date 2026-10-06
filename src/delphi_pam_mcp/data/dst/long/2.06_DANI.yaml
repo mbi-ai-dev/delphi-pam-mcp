@@ -1,0 +1,29 @@
+format: long
+toc: '2.06'
+kind: blocklet
+name: DANI
+title: PILOT RECORD DANI blocklet(8.1)
+id: '8.1'
+parent: PILOT
+pages:
+- 26
+access: IADDR = IPHPIC('DANI', 0); word +n is IPILOT(IADDR+n)
+variants:
+- words:
+  - 'off': 1
+    text: Wordcount (5)
+  - 'off': 2
+    text: Identifier / Error code
+    bits:
+    - bits: 1-4
+      text: Identifier (8)
+    - bits: 5-32
+      text: Error code (usualy FF10)
+  - 'off': 3
+    text: Sub-identifier (1)
+  - 'off': 4
+    text: 'Processing identifier ''YYD '' where: YY is the year of data taking, L is the DELANA processing version'
+  - 'off': 5
+    text: Wordcount (5)
+notes: |
+  Word +4: the identifier is printed as 'YYD ' while the explanation refers to the letter L (DELANA processing version); transcribed as printed.

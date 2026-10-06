@@ -1,0 +1,39 @@
+format: xshort
+toc: 3.04.06
+kind: pa_module
+name: TOF
+title: PA extra-module TOF(9)
+id: '9'
+parent: PA
+pages:
+- 62
+access: L = LPHPA('TOF', LPA, 0); word +n is Q(L+n)
+header:
+  length: '12'
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Label of the module ( =9 )
+  - 'off': 2
+    text: Detector identifier
+  - 'off': 3
+    text: Counter number
+  - 'off': 4
+    text: Rφ coordinate
+  - 'off': 5
+    text: Z coordinate
+  - 'off': 6
+    text: Time of flight
+  - 'off': 7
+    text: Error on time of flight
+  - 'off': 8
+    text: External TDC + 256×(external ADC)
+  - 'off': 9
+    text: Internal TDC + 256×(internal ADC)
+  - 'off': 10
+    text: Extrapolated Z coordinate
+  - 'off': 11
+    text: TOF quality flag
+  - 'off': 12
+    text: Multihit information (1024×T3 level)

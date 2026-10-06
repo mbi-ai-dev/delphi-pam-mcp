@@ -1,0 +1,129 @@
+format: xshort
+toc: 3.04.20
+kind: pa_module
+name: MUFI
+title: PA extra-module MUFI(27)
+id: '27'
+parent: PA
+pages:
+- 90
+- 91
+access: L = LPHPA('MUFI', LPA, 0); word +n is Q(L+n)
+header:
+  length: variable
+variants:
+- words:
+  - 'off': 1
+    text: Label of the module ( =27 )
+  - 'off': 2
+    text: Detector identifier ( 14=MUB, 17=MUS, 30=MUF )
+  - 'off': 3
+    text: Number of associated layers
+  - 'off': 4
+    text: Number of degrees of freedom
+  - 'off': 5
+    text: Global χ²
+  - 'off': 6
+    text: X coordinate in the first layer
+  - 'off': 7
+    text: Y coordinate in the first layer
+  - 'off': 8
+    text: Expected number of missing layers
+  - 'off': 9
+    text: χ² for the MU chambers alone
+  - 'off': 10
+    text: X (extrapolated − fitted)
+  - 'off': 11
+    text: Y (extrapolated − fitted)
+  - 'off': 12
+    text: θ (extrapolated − fitted)
+  - 'off': 13
+    text: φ (extrapolated − fitted)
+  - 'off': 14
+    text: Error on X (extrapolated − fitted)
+  - 'off': 15
+    text: Error on Y (extrapolated − fitted)
+  - 'off': 16
+    text: Error on θ (extrapolated − fitted)
+  - 'off': 17
+    text: Error on φ (extrapolated − fitted)
+  - 'off': 18
+    text: Layer hit pattern (bitted word) − each bit set indicates a layer hit
+  - group: Layer information for MUB and MUS
+    words:
+    - 'off': 1
+      text: Submodule identifier TER(2)
+    - 'off': 2
+      text: χ² of the layer
+    - 'off': 3
+      text: R measured
+    - 'off': 4
+      text: Rφ(fitted) − Rφ(measured)
+    - 'off': 5
+      text: Z (fitted) − Z (measured)
+    - 'off': 6
+      text: Error on Rφ
+    - 'off': 7
+      text: Error on Z
+    - 'off': 8
+      text: Rφ measured
+    - 'off': 9
+      text: Z measured
+    - 'off': 10
+      text: Status of the TER bank after EMMASS
+      values: &id001
+        0: deactive (0.)
+        1: active (1.)
+  - group: Layer information for MUF
+    words:
+    - 'off': 1
+      text: Submodule identifier 100×TER(2) + TER(36)
+    - 'off': 2
+      text: χ² of the layer
+    - 'off': 3
+      text: X (fitted) − X (measured)
+    - 'off': 4
+      text: Y (fitted) − Y (measured)
+    - 'off': 5
+      text: Z measured
+    - 'off': 6
+      text: Error on X
+    - 'off': 7
+      text: Error on Y
+    - 'off': 8
+      text: X measured
+    - 'off': 9
+      text: Y measured
+    - 'off': 10
+      text: Status of the TER bank after EMMASS
+      values: *id001
+  - group: Information for refit
+    words:
+    - 'off': 1
+      text: T3 fit ⇒ Covariance matrix of TKX at the closest reference surface to the interaction point
+    - 'off': 2
+      text: dT1 − dT1 ⇒ Covariance matrix of TKX at the closest reference surface to the interaction point
+    - 'off': 3
+      text: dT1 − dT2 ⇒ Covariance matrix of TKX at the closest reference surface to the interaction point
+    - 'off': 4
+      text: dT2 − dT2 ⇒ Covariance matrix of TKX at the closest reference surface to the interaction point
+    - 'off': 5
+      text: dT1 − dθ ⇒ Covariance matrix of TKX at the closest reference surface to the interaction point
+    - 'off': 6
+      text: dT2 − dθ ⇒ Covariance matrix of TKX at the closest reference surface to the interaction point
+    - 'off': 7
+      text: dθ − dθ ⇒ Covariance matrix of TKX at the closest reference surface to the interaction point
+    - 'off': 8
+      text: dT1 − dφ ⇒ Covariance matrix of TKX at the closest reference surface to the interaction point
+    - 'off': 9
+      text: dT2 − dφ ⇒ Covariance matrix of TKX at the closest reference surface to the interaction point
+    - 'off': 10
+      text: dθ − dφ ⇒ Covariance matrix of TKX at the closest reference surface to the interaction point
+    - 'off': 11
+      text: dφ − dφ ⇒ Covariance matrix of TKX at the closest reference surface to the interaction point
+notes: 'CONTENT: Muon Chambers information after refitting.
+
+
+  Information for refit: T1/T2 stands for Rφ/Z (MUB) or X/Y (MUF). The angle in the covariance elements is printed as ϕ (dϕ).
+
+  '

@@ -1,0 +1,81 @@
+format: long
+toc: 3.04.33
+kind: pa_module
+name: SSTC
+title: PA extra-module SSTC(33)
+id: '33'
+parent: PA
+pages:
+- 122
+access: L = LPHPA('SSTC', LPA, 0); word +n is Q(L+n)
+header:
+  length: variable
+variants:
+- versions: <=1.02
+  words:
+  - 'off': 1
+    text: Label of the module ( =33 )
+  - 'off': 2
+    text: Number of associated showers + 100 × length of the shower information
+  - group: For each shower
+    words:
+    - 'off': 1
+      text: Energy of the shower (GeV)
+    - 'off': 2
+      text: R (cm)
+    - 'off': 3
+      text: R × φ (cm × radian)
+    - 'off': 4
+      text: Detector identification code and charge tag from the veto
+      bits:
+      - bits: 1-12
+        text: Detector identification code
+        values:
+          1: STIC_A (at z=−220. cm)
+          2: STIC_C (at z=+220. cm)
+      - bits: 13-24
+        text: Charge tag from the veto
+        values:
+          0: no information available
+          1: for neutrals
+          2: for charged
+- versions: '>=1.03'
+  words:
+  - 'off': 1
+    text: Label of the module ( =33 )
+  - 'off': 2
+    text: Number of associated showers
+  - group: For each shower
+    words:
+    - 'off': 1
+      text: Length of the shower information
+    - 'off': 2
+      text: Cluster quality flag + 10 × number of hits for this shower
+    - group: For each hit
+      words:
+      - 'off': 1
+        text: Tower hit information
+        bits:
+        - bits: 1-8
+          text: tower θ + 10 × φ
+        - bits: 9-22
+          text: deposeted energy (in 10 MeV units)
+  - group: Veto counter information
+    count: once, after the shower blocks
+    words:
+    - 'off': 1
+      text: Veto counter signal 1000 × S(1)left + S(1)center
+    - 'off': 2
+      text: Veto counter signal 1000 × S(1)righ + S(2)left
+    - 'off': 3
+      text: Veto counter signal 1000 × S(2)center + S(2)right
+    - 'off': 4
+      text: Veto counter hit pattern for plane 1 (bits 1-16)
+    - 'off': 5
+      text: Veto counter hit pattern for plane 2 (bits 1-16)
+notes: 'CONTENT: Shortened STIC information
+
+  Word +1 is common to both versions. In the ''Since the version 1.03'' layout the veto counter words +1 … +5 are
+  printed without a heading after the ''For each hit'' block; their placement (once per module after the showers,
+  or per shower) is not stated in the note — grouped here as ''Veto counter information'' (heading added). ''S(1)righ''
+  and ''deposeted'' are printed as such.'

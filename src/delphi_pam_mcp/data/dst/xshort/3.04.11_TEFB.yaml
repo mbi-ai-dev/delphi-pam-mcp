@@ -1,0 +1,94 @@
+format: xshort
+toc: 3.04.11
+kind: pa_module
+name: TEFB
+title: PA extra-module TEFB(16)
+id: '16'
+parent: PA
+pages:
+- 71
+- 72
+access: L = LPHPA('TEFB', LPA, 0); word +n is Q(L+n)
+header:
+  length: variable
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Label of the module ( =16 ) + 0.1×stage at which the TE is created (1 or 2)
+  - 'off': 2
+    text: TE data descriptor and measurement code
+    bits:
+    - bits: '1'
+      text: Coordinate system
+      values:
+        0: coordinates are given as x, y, z
+        1: coordinates are given as R, RΦ, z
+    - bits: '2'
+      text: Coordinate type
+      values:
+        0: standard coordinates (as above)
+        1: non-standard coordinates (u,v,z)
+    - bits: '3'
+      text: = 1 if coordinate 1 is measured
+    - bits: '4'
+      text: = 1 if coordinate 2 is measured
+    - bits: '5'
+      text: = 1 if coordinate 3 is measured
+    - bits: '6'
+      text: = 1 if t1 (x or RΦ) is measured
+    - bits: '7'
+      text: = 1 if t2 (y or z ) is measured
+    - bits: '8'
+      text: = 1 if θ is measured
+    - bits: '9'
+      text: = 1 if φ is measured
+    - bits: '10'
+      text: = 1 if 1/P is measured
+    - bits: '11'
+      text: = 1 if 1/Pt is measured
+    - bits: '12'
+      text: = 1 if E is measured
+    - bits: '13'
+      text: = 1 if β is measured
+    - bits: '14'
+      text: = 1 if dE/dx is measured
+    - bits: '15'
+      text: = 1 if time is measured
+  - 'off': 3
+    text: 'Coordinate 1 : X or R (of TE reference point)'
+  - 'off': 4
+    text: 'Coordinate 2 : Y or RΦ (of TE reference point)'
+  - 'off': 5
+    text: 'Coordinate 3 : Z (of TE reference point)'
+  - 'off': 6
+    text: θ angle
+  - 'off': 7
+    text: φ angle
+  - 'off': 8
+    text: 1/P or 1/Pt momentum at TE reference point
+  - group: Error matrix (words +8+1 … +8+m; offsets relative to +8)
+    count: m = n(n+1)/2, n = number of measured quantities in the measurement code (word +2)
+    words:
+    - 'off': 1
+      text: Error matrix element 1 … element m (printed +8+1 … +8+m)
+  - group: After the error matrix (printed +9+m … +11+m; offsets relative to +m)
+    words:
+    - 'off': 9
+      text: Number of degrees of freedom (+9+m)
+    - 'off': 10
+      text: χ² (+10+m)
+    - 'off': 11
+      text: Length of the Track Element (+11+m)
+notes: |
+  The module contains extra information from the TER's in the Forward Chamber B associated to the TK of the track.
+
+  The error matrix contains only the elements corresponding to the (n) measured quantities declared in the measurement code, i.e. m = n(n+1)/2 elements. When t1, t2, θ, φ and p are measured the order is (reading line by line):
+
+      D(t1, t1)
+      C(t1, t2)  D(t2, t2)
+      C(t1, θ)   C(t2, θ)   D(θ, θ)
+      C(t1, φ)   C(t2, φ)   C(θ, φ)   D(φ, φ)
+      C(t1, p)   C(t2, p)   C(θ, p)   C(φ, p)   D(p, p)
+
+  The printed offsets +8+1 … +8+m (error matrix) and +9+m, +10+m, +11+m are transcribed as two groups: the error-matrix group with offsets relative to +8, and a trailing group with offsets relative to +m (i.e. Q(L+m+9), Q(L+m+10), Q(L+m+11)).

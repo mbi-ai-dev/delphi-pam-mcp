@@ -1,0 +1,30 @@
+format: long
+toc: "3.04.02"
+kind: pa_module
+name: CCAL
+title: "PA extra-module CCAL(1)"
+id: "1"
+parent: PA
+pages: [59]
+access: "L = LPHPA('CCAL', LPA, 0); word +n is Q(L+n)"
+header:
+  length: "variable"
+variants:
+  - versions: all
+    words:
+      - {off: 1, text: "Label of the module ( =1 )"}
+      - {off: 2, text: "Number of associated showers Ns"}
+      - group: "For each associated shower"
+        count: "Ns (word +2)"
+        words:
+          - {off: 1, text: "Length of the shower information"}
+          - {off: 2, text: "Detector identifier : 31 = CCA", values: {31: CCA}}
+          - {off: 3, text: "Energy of the shower"}
+          - {off: 4, text: "X (coordinates of the shower)"}
+          - {off: 5, text: "Y (coordinates of the shower)"}
+          - {off: 6, text: "Z (coordinates of the shower)"}
+          - {off: 7, text: "Mass identification (from DELANA)"}
+          - {off: 8, text: "θ angle"}
+          - {off: 9, text: "φ angle"}
+notes: |
+  The note prints a stray LaTeX "Rightarrow" (instead of ⇒) next to the coordinates of the shower (+4 ... +6).

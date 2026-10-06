@@ -1,0 +1,43 @@
+format: short
+toc: "3.12"
+kind: bank
+name: PXPC
+title: "PXPC BANK(24)"
+id: "-24"
+parent: DTOP
+pages: [78]
+access: "Link LPHOT = LQ(LDTOP-24); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "3N_ph"
+  data_format: "1I / 1I 8F"
+  length: "N"
+  link: "Link LPHOT = LQ(LDTOP-24)"
+links:
+  - {expr: "LQ(LPHOT-3*I+2)", text: "−L1: PA bank of the 1st decay product of the i-th photon"}
+  - {expr: "LQ(LPHOT-3*I+1)", text: "−L2: PA bank of the 2nd decay product of the i-th photon"}
+  - {expr: "LQ(LPHOT-3*I)", text: "−L3: PA bank of simulated photon (if any)"}
+variants:
+  - versions: "<=1.02"
+    words:
+      - {off: 1, text: "Number of converted photons N_ph"}
+      - group: "For each converted photon"
+        count: "N_ph (word +1)"
+        words:
+          - off: 1
+            text: "PXPHOT code − Photon converted in front of TPC (mass code 21)"
+            values:
+              -21: "conversion from 2 TPC tracks (type I pair)"
+              -22: "conversion from 2 TPC trakcs (type II pair)"
+              -23: "conversion from 2 TPC tracks (type III pair)"
+              -24: "conversion from 1 TPC track (type I pair)"
+          - {off: 2, text: "Px of the converted photon"}
+          - {off: 3, text: "Py of the converted photon"}
+          - {off: 4, text: "Pz of the converted photon"}
+          - {off: 5, text: "Energy of the photon"}
+          - {off: 6, text: "Photon track length from Beam Spot to convertion"}
+          - {off: 7, text: "X position of the conversion vertex"}
+          - {off: 8, text: "Y position of the conversion vertex"}
+          - {off: 9, text: "Z position of the conversion vertex"}
+notes: |
+  The whole bank is printed under the heading "Up to the version 1.02".

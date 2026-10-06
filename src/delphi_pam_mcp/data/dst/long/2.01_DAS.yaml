@@ -1,0 +1,42 @@
+format: long
+toc: "2.01"
+kind: blocklet
+name: DAS
+title: "PILOT RECORD DAS blocklet(0.0)"
+id: "0.0"
+parent: PILOT
+pages: [15]
+access: "IADDR = IPHPIC('DAS', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - words:
+      - {off: 1, text: "Wordcount (12 or 14)"}
+      - off: 2
+        text: "Identifier / Error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (0)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (0)"}
+      - off: 4
+        text: "Record type"
+        values:
+          1: "RAW (Raw Data)"
+          2: "SIM (Simulation)"
+          3: "TAN (Tanagra)"
+          4: "INT (Intermediate)"
+          5: "DST (DST or longDST)"
+          11: "SOR (Start Of Run)"
+          16: "SOS (Start Of Simulation)"
+          61: "BOF (Beginning of file)"
+      - {off: 5, text: "Experiment number"}
+      - {off: 6, text: "Run number"}
+      - {off: 7, text: "File sequence number"}
+      - {off: 8, text: "T2 (trigger level 2) event number"}
+      - {off: 9, text: "Event number"}
+      - {off: 10, text: "Event date (format 'yymmdd')"}
+      - {off: 11, text: "Event time (format 'hhmmss')"}
+      - {off: 12, text: "Processing status (if wordcount >12)"}
+      - {off: 13, text: "Calibration status (if wordcount >12)"}
+      - {off: 14, text: "Wordcount (12 or14)"}
+notes: |
+  The note prints the last word as +14 Wordcount (12 or 14); when the wordcount is 12 the
+  processing and calibration status words are absent and the trailing wordcount is at +12.

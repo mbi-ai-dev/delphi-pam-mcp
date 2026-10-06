@@ -1,0 +1,45 @@
+format: xshort
+toc: "2.09"
+kind: blocklet
+name: DETV
+title: "PILOT RECORD DETV blocklet(13.4)"
+id: "13.4"
+parent: PILOT
+pages: [30]
+access: "IADDR = IPHPIC('DETV', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - words:
+      - {off: 1, text: "Wordcount (16)"}
+      - off: 2
+        text: "Identifier / error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (13)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - off: 3
+        text: "Sub-identifier - (ID): Module identifier ID of the detectors for which the transformation matrix is given (the transformation matrix of the Inner Detector only is present in the XShortDST Pilot)"
+        values:
+          3: "VD"
+          4: "ID"
+          5: "TPC"
+          6: "RIB"
+          8: "OD"
+          9: "HPC"
+          11: "TOF"
+          13: "HAB"
+          14: "MUB"
+          17: "MUS"
+          18: "STIC"
+          20: "FCA"
+          21: "RIF"
+          22: "HAF"
+          23: "SAT"
+          24: "LUM"
+          25: "FCB"
+          26: "EMF"
+          29: "HOF"
+          30: "MUF"
+      - {off: 4, to: 15, text: "Transformation matrix elements 1 … 12 of the transformation matrix from a detector reference frame to the DELPHI general reference frame (multiplied by 1000000 before being stored as integers)"}
+      - {off: 16, text: "Wordcount (16)"}
+notes: |
+  Footnote 1: The transformation matrix of the Inner Detector only is present in the XShortDST Pilot.
+  Footnote 2: The transformation matrix elements are multiplied by 1000000 before being stored as integers.

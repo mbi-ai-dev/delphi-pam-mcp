@@ -1,0 +1,69 @@
+format: long
+toc: B.2.10
+kind: bank
+name: TRK
+title: TRK BANK
+id: '-1'
+parent: SIM
+pages:
+- 200
+access: Link LTRK = LQ(LSIM-1); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −F
+  length: '22'
+  link: Link LTRK = LQ(LSIM-1)
+variants:
+- words:
+  - 'off': 1
+    text: 'Constants for the tracking: Starting value of the step size (cm)'
+  - 'off': 2
+    text: Maximum allowed value of the step size (cm)
+  - 'off': 3
+    text: Precision on the length for convergence (cm)
+  - 'off': 4
+    text: Maximum variation of momentum dP/P per step
+  - 'off': 5
+    text: Current momentum at which the track stops (GeV/c)
+  - 'off': 6
+    text: Maximum magnetic field error per step
+  - 'off': 7
+    text: Maximum value of total track length (used to control the field variation per step)
+  - 'off': 8
+    text: Minimum value of (1.−length/max.tot.length)
+  - 'off': 9
+    text: Multiple scattering flag
+    values:
+      0: no multiple scattering
+      1: simulate multiple scattering
+      2: compute multiple scattering matrix
+      3: simulate multiple scattering (Moliere)
+  - 'off': 10
+    text: Minimum track momentum (GeV/c) for hadrons
+  - 'off': 11
+    text: Minimum track momentum (GeV/c) for e and γ
+  - 'off': 12
+    text: 'Active secondary processes: Delta-ray production'
+  - 'off': 13
+    text: 'Active secondary processes: Bremsstralung'
+  - 'off': 14
+    text: 'Active secondary processes: Pair production'
+  - 'off': 15
+    text: 'Active secondary processes: Compton scattering'
+  - 'off': 16
+    text: 'Active secondary processes: Decay of unstable particles'
+  - 'off': 17
+    text: 'Active secondary processes: Hadronic interactions'
+  - 'off': 18
+    text: 'Active secondary processes: Positron annihilation'
+  - 'off': 19
+    text: 'Active secondary processes: Photoelectric effect'
+  - 'off': 20
+    text: Number of simulated modules
+  - 'off': 21
+    text: Number of modules stopping the tracking
+  - 'off': 22
+    text: Current in the coil
+notes: |
+  Tracking parameters. Words +1 … +11 are "Constants for the tracking", words +12 … +19 "Active secondary processes".

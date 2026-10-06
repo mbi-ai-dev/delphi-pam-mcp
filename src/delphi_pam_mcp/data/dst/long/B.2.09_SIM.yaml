@@ -1,0 +1,30 @@
+format: long
+toc: B.2.09
+kind: bank
+name: SIM
+title: SIM BANK
+id: '-2'
+parent: RUN
+pages:
+- 199
+access: Link LGEN = LQ(LRUN-1); word +n is Q(L+n)
+header:
+  structural_links: '5'
+  reference_links: '0'
+  length: '0'
+  link: Link LGEN = LQ(LRUN-1)
+links:
+- 'off': -1
+  text: TRK tracking parameters
+- 'off': -2
+  text: DET detector description parameters
+- 'off': -3
+  text: MSIM simulated modules
+- 'off': -4
+  text: MSTP modules stopping the tracking
+- 'off': -5
+  text: Not used
+variants:
+- words: []
+notes: |
+  Header bank for event simulation. DATA CONTENT: None. The link line is printed as "Link LGEN = LQ(LRUN-1)" (apparently copied from the GEN bank); according to the RUN bank links and Figure 1 the SIM bank hangs from link -2 of RUN (LSIM = LQ(LRUN-2)), hence id "-2". Link -2 "DET" points to the DETC bank, with DETG attached to it (Figure 1).

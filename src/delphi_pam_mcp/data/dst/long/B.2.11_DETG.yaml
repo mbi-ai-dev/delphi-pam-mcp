@@ -1,0 +1,83 @@
+format: long
+toc: B.2.11
+kind: bank
+name: DETG
+title: DETG BANK
+id: '-2'
+parent: SIM
+pages:
+- 201
+- 202
+access: Link LDETG = LQ(LSIM-2); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −I
+  length: L
+  link: Link LDETG = LQ(LSIM-2)
+variants:
+- words:
+  - 'off': 1
+    text: 'General Data Base dates and levels: Data Base validity date'
+  - 'off': 2
+    text: Data Base validity time
+  - 'off': 3
+    text: Data Base edit date
+  - 'off': 4
+    text: Data Base edit time
+  - 'off': 5
+    text: Level of geometry description
+  - 'off': 6
+    to: 10
+    text: Not used (=0)
+  - 'off': 11
+    text: 'Module Data Base requests: Number of requested modules'
+  - group: 'Module Data Base requests: for each module'
+    count: word +11 (number of requested modules)
+    words:
+    - 'off': 1
+      text: Module name
+    - 'off': 2
+      text: Validity date
+    - 'off': 3
+      text: Validity time
+    - 'off': 4
+      text: Level of geometry description (… up to n)
+      values: &id001
+        0: no geometry data for this module
+        1: average geometrical description only
+        2: complete geometrical description
+        n: geometrical description down to the n-th level
+    - 'off': 5
+      text: Edit date
+    - 'off': 6
+      text: Edit time
+  - group: 'Module Data Base actually loaded: for each module'
+    count: word +N 'Number of loaded modules' (printed as +N, following the requested-modules block)
+    words:
+    - 'off': 1
+      text: Module name
+    - 'off': 2
+      text: Validity start date
+    - 'off': 3
+      text: Validity start time
+    - 'off': 4
+      text: Validity end date
+    - 'off': 5
+      text: Validity end time
+    - 'off': 6
+      text: Level of geometry description (… up to n)
+      values: *id001
+    - 'off': 7
+      text: First edit date
+    - 'off': 8
+      text: First edit time
+    - 'off': 9
+      text: Last edit date
+    - 'off': 10
+      text: Last edit time
+notes: |
+  Geometry Data Base selected parameters. The link is printed as LQ(LSIM-2), the same as for DETC; in Figure 1 DETG is drawn attached to DETC (next bank in the linear chain at SIM link -2).
+  Words +6 … +10 are printed as "+6 Not used (=0)", vertical ellipsis, "+10 Not used (=0)".
+  "Module Data Base actually loaded" (printed page 202): a word printed as "+N  Number of loaded modules" follows the per-module request blocks; it is followed by one 10-word block per loaded module (the second group).
+  The level codes are printed as 0, 1, 2, ⋮, n; the "n" entry of `values` stands for "geometrical description down to the n-th level".

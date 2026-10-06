@@ -1,0 +1,199 @@
+format: long
+toc: '2.07'
+kind: blocklet
+name: DPHA
+title: PILOT RECORD DPHA blocklet(9.0)
+id: '9.0'
+parent: PILOT
+pages:
+- 27
+- 28
+- 29
+access: IADDR = IPHPIC('DPHA', 0); word +n is IPILOT(IADDR+n)
+variants:
+- words:
+  - 'off': 1
+    text: Wordcount (43)
+  - 'off': 2
+    text: Identifier / Error code
+    bits:
+    - bits: 1-4
+      text: Identifier (9)
+    - bits: 5-32
+      text: Error code (usualy FF10)
+  - 'off': 3
+    text: Sub-identifier (0)
+  - 'off': 4
+    text: Event type (bitted word)
+    bits:
+    - bits: '1'
+      text: = 1 the type is defined
+    - bits: '2'
+      text: = 1 background event
+    - bits: '3'
+      text: = 1 cosmic event
+    - bits: '4'
+      text: = 1 beam-gas interaction
+    - bits: '5'
+      text: = 1 γγ or 3γ candidate
+    - bits: '6'
+      text: = 0 free
+    - bits: '7'
+      text: = 0 free
+    - bits: '8'
+      text: = 1 μ⁺μ⁻ candidate
+    - bits: '9'
+      text: = 1 e⁺e⁻ candidate
+    - bits: '10'
+      text: = 1 τ⁺τ⁻ candidate
+    - bits: '11'
+      text: = 0 free
+    - bits: '12'
+      text: = 0 free
+    - bits: '13'
+      text: = 1 e⁺e⁻ → γγ candidate
+    - bits: '14'
+      text: = 0 free
+    - bits: '15'
+      text: = 0 free
+    - bits: '16'
+      text: = 1 qq̄ candidate
+    - bits: '17'
+      text: = 1 uū and dd̄ candidate
+    - bits: '18'
+      text: = 1 ss̄ candidate
+    - bits: '19'
+      text: = 1 cc̄ candidate
+    - bits: '20'
+      text: = 1 bb̄ candidate
+    - bits: '21'
+      text: = 1 tt̄ candidate
+    - bits: '22'
+      text: = 0 free
+    - bits: '23'
+      text: = 0 free
+    - bits: '24'
+      text: = 1 large missing energy event
+    - bits: '25'
+      text: = 1 large sphericity event
+    - bits: '26'
+      text: = 1 high energy isolated γ event
+    - bits: '27'
+      text: = 1 high energy isolated lepton event
+    - bits: '28'
+      text: = 0 free
+    - bits: '29'
+      text: = 0 free
+    - bits: '30'
+      text: = 0 free
+    - bits: '31'
+      text: = 0 free
+    - bits: '32'
+      text: = 0 free
+  - 'off': 5
+    text: Total reconstructed energy (Mev)
+  - 'off': 6
+    text: Total reconstructed Px (Mev/c)
+  - 'off': 7
+    text: Total reconstructed Py (Mev/c)
+  - 'off': 8
+    text: Total reconstructed Pz (Mev/c)
+  - 'off': 9
+    text: Sphericity × 1000
+  - 'off': 10
+    text: Trust × 1000
+  - 'off': 11
+    text: Team tagging (bitted word)
+    bits:
+    - bits: '1'
+      text: = 1 event tagged by Team 1
+    - bits: '2'
+      text: = 1 event tagged by Team 2
+    - bits: '3'
+      text: = 1 event tagged by Team 3
+    - bits: '4'
+      text: = 1 event tagged by Team 4
+    - bits: '5'
+      text: = 1 event tagged by Team 5
+    - bits: '6'
+      text: = 1 event tagged by Team 6
+    - bits: '7'
+      text: = 1 event tagged by Team 7
+    - bits: '8'
+      text: = 1 event tagged by Team 8
+    - bits: '9'
+      text: = 1 event tagged by Team 9
+    - bits: '10'
+      text: = 1 event tagged by Team 10
+    - bits: '11'
+      text: = 1 event tagged by Team 11
+    - bits: '12'
+      text: = 1 event tagged by Team 12
+    - bits: '13'
+      text: = 1 event tagged by Team 13
+    - bits: '14'
+      text: = 1 event tagged by Team 14
+  - 'off': 12
+    text: Number of charged tracks from a vertex at R≤4. and Z≤10.
+  - 'off': 13
+    text: Energy of charged tracks from a vertex at R≤4. and Z≤10.
+  - 'off': 14
+    text: Number of charged tracks from a vertex at R>4.
+  - 'off': 15
+    text: Energy of charged tracks from a vertex at R>4.
+  - 'off': 16
+    text: Number of charged tracks from a vertex at R≤4. and Z>10.
+  - 'off': 17
+    text: Energy of charged tracks from a vertex at R≤4. and Z>10.
+  - 'off': 18
+    text: Number of HPC showers associated with charged tracks
+  - 'off': 19
+    text: Energy of HPC showers associated with charged tracks
+  - 'off': 20
+    text: Number of neutral HPC showers identified as photon
+  - 'off': 21
+    text: Energy of neutral HPC showers identified as photon
+  - 'off': 22
+    text: Number of neutral HPC showers not identified as photon
+  - 'off': 23
+    text: Energy of neutral HPC showers not identified as photon
+  - 'off': 24
+    text: Number of HAC showers associated with charged tracks
+  - 'off': 25
+    text: Energy of HAC showers associated with charged tracks
+  - 'off': 26
+    text: Number of neutral HAC showers with E>1. GeV
+  - 'off': 27
+    text: Total energy of neutral HAC showers with E>1. Gev
+  - 'off': 28
+    text: Number of neutral HAC showers with E<1. GeV
+  - 'off': 29
+    text: Total energy of neutral HAC showers with E<1. Gev
+  - 'off': 30
+    text: Number of EMF showers associated with charged tracks
+  - 'off': 31
+    text: Energy of EMF showers associated with charged tracks
+  - 'off': 32
+    text: Number of neutral EMF showers identified as photon
+  - 'off': 33
+    text: Energy of neutral EMF showers identified as photon
+  - 'off': 34
+    text: Number of neutral EMF showers not identified as photon
+  - 'off': 35
+    text: Energy of neutral EMF showers not identified as photon
+  - 'off': 36
+    text: Number of CCA showers associated with charged tracks
+  - 'off': 37
+    text: Energy of CCA showers associated with charged tracks
+  - 'off': 38
+    text: Number of neutral CCA showers
+  - 'off': 39
+    text: Energy of neutral CCA showers
+  - 'off': 40
+    text: Number of neutral CCA showers identified as charged by HAC
+  - 'off': 41
+    text: Energy of neutral CCA showers identified as charged by HAC
+  - 'off': 42
+    text: Total energy of the event (sum of 13, 15, 17, 21, 27, 29, 33, 35 and 39)
+  - 'off': 43
+    text: Wordcount (43)

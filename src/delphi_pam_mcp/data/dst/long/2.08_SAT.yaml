@@ -1,0 +1,43 @@
+format: long
+toc: '2.08'
+kind: blocklet
+name: SAT
+title: PILOT RECORD SAT blocklet(11.1)
+id: '11.1'
+parent: PILOT
+pages:
+- 30
+access: IADDR = IPHPIC('SAT', 0); word +n is IPILOT(IADDR+n)
+variants:
+- words:
+  - 'off': 1
+    text: Wordcount (13)
+  - 'off': 2
+    text: Identifier / Error code
+    bits:
+    - bits: 1-4
+      text: Identifier (11)
+    - bits: 5-32
+      text: Error code (usualy FF10)
+  - 'off': 3
+    text: Sub-identifier (1)
+  - 'off': 4
+    text: Number of Bhabha events accepted since the previous event has been written to the output
+  - 'off': 5
+    text: Number of Bhabha events accepted in BCO−1 since the previous event has been written to the output
+  - 'off': 6
+    text: Idem for BCO−2
+  - 'off': 7
+    text: Idem for BCO−3
+  - 'off': 8
+    text: Idem for BCO−4
+  - 'off': 9
+    text: Idem for BCO−5
+  - 'off': 10
+    text: Idem for BCO−6
+  - 'off': 11
+    text: Idem for BCO−7
+  - 'off': 12
+    text: Idem for BCO−8
+  - 'off': 13
+    text: Wordcount (13)

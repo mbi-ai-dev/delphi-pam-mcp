@@ -1,0 +1,29 @@
+format: short
+toc: "3.06"
+kind: bank
+name: FINAL_EE
+title: "FINAL e+e− BANK(5)"
+id: "-5"
+parent: DTOP
+pages: [71]
+access: "Link LPFEE = LQ(LDTOP-5); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "-F"
+  length: "9"
+  link: "Link LPFEE = LQ(LDTOP-5)"
+variants:
+  - versions: all
+    words:
+      - {off: 1, text: "Px of the system"}
+      - {off: 2, text: "Py of the system"}
+      - {off: 3, text: "Pz of the system"}
+      - {off: 4, text: "E"}
+      - {off: 5, text: "P"}
+      - {off: 6, text: "cos(θ)"}
+      - {off: 7, text: "φ"}
+      - {off: 8, text: "Code of particle 1 (DELPHI convention)"}
+      - {off: 9, text: "Code of particle 2 (DELPHI convention)"}
+notes: |
+  Simulated final state of the e+e− system after emitting a bremsstrahlung photon.

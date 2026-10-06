@@ -1,0 +1,25 @@
+format: xshort
+toc: 3.04.26
+kind: pa_module
+name: HCMU
+title: PA extra-module HCMU(35)
+id: '35'
+parent: PA
+pages:
+- 100
+access: L = LPHPA('HCMU', LPA, 0); word +n is Q(L+n)
+header:
+  length: 4 words
+variants:
+- words:
+  - 'off': 1
+    text: Label of the module ( =35 )
+  - 'off': 2
+    text: Number of words + 1000 ×Muon identification flag (1 = loose μ, 2 = standard μ, 3 = tight μ)
+  - 'off': 3
+    text: Mean distance (with sign) between the track extrapolation and tubes
+  - 'off': 4
+    text: RMS of the mean distance
+notes: 'CONTENT: HCAL muon identification.
+
+  '

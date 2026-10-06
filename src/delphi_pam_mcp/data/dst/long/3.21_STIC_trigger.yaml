@@ -1,0 +1,92 @@
+format: long
+toc: "3.21"
+kind: bank
+name: STIC_TRIGGER
+title: "STIC trigger BANK"
+id: "-20"
+parent: DTOP
+pages: [154, 155]
+access: "Link LSTT1 = LQ(LDTOP-20); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "5I −B"
+  length: "16"
+  link: "LSTT1 = LQ(LDTOP-20)"
+variants:
+  - words:
+      - off: 1
+        text: "General trigger description (STIC calorimeter and Veto counter trigger information)"
+        values: {0: "no problem detected", 1: "no Calorimeter LTS_DB trigger blocklet", 2: "no Veto counter VDB trigger blocklet", 3: "both trigger blocklets are absent"}
+      - {off: 2, text: "Side C low  threshold hit patterns for the Calorimeter"}
+      - {off: 3, text: "Side C high threshold hit patterns for the Calorimeter"}
+      - {off: 4, text: "Side A low  threshold hit patterns for the Calorimeter"}
+      - {off: 5, text: "Side A high threshold hit patterns for the Calorimeter"}
+      - off: 6
+        text: "Side A 1st Veto counter plane"
+        bits:
+          - {bits: "1-16", text: "1st wagon"}
+          - {bits: "17-32", text: "2nd wagon"}
+      - off: 7
+        text: "Side A 1st Veto counter plane"
+        bits:
+          - {bits: "1-16", text: "3rd wagon"}
+          - {bits: "17-32", text: "4th wagon"}
+      - off: 8
+        text: "Side A 2nd Veto counter plane"
+        bits:
+          - {bits: "1-16", text: "1st wagon"}
+          - {bits: "17-32", text: "2nd wagon"}
+      - off: 9
+        text: "Side A 2nd Veto counter plane"
+        bits:
+          - {bits: "1-16", text: "3rd wagon"}
+          - {bits: "17-32", text: "4th wagon"}
+      - off: 10
+        text: "Side C 1st Veto counter plane"
+        bits:
+          - {bits: "1-16", text: "1st wagon"}
+          - {bits: "17-32", text: "2nd wagon"}
+      - off: 11
+        text: "Side C 1st Veto counter plane"
+        bits:
+          - {bits: "1-16", text: "3rd wagon"}
+          - {bits: "17-32", text: "4th wagon"}
+      - off: 12
+        text: "Side C 2nd Veto counter plane"
+        bits:
+          - {bits: "1-16", text: "1st wagon"}
+          - {bits: "17-32", text: "2nd wagon"}
+      - off: 13
+        text: "Side C 2nd Veto counter plane"
+        bits:
+          - {bits: "1-16", text: "3rd wagon"}
+          - {bits: "17-32", text: "4th wagon"}
+      - off: 14
+        text: "Neutral triggers"
+        bits:
+          - {bits: "1-16", text: "Neutral trigger from arm A"}
+          - {bits: "17-32", text: "Neutral trigger from arm C"}
+      - off: 15
+        text: "Small veto counter trigger"
+        bits:
+          - {bits: "1-8", text: "Small veto counter trigger bits"}
+          - {bits: "9-32", text: "not used"}
+      - off: 16
+        text: "Small veto hit bits and ratio cut"
+        bits:
+          - {bits: "1-4", text: "Small veto hit bits from ADB 1st wagon"}
+          - {bits: "5-8", text: "Small veto hit bits from ADB 2nd wagon"}
+          - {bits: "9-12", text: "Small veto hit bits from ADB 3rd wagon"}
+          - {bits: "13-16", text: "Small veto hit bits from ADB 4th wagon"}
+          - {bits: "17", text: "Ratio cut decision side A"}
+          - {bits: "18", text: "Ratio cut decision side C"}
+          - {bits: "19", text: "Ratio cut enabled side A"}
+          - {bits: "20", text: "Ratio cut enabled side C"}
+          - {bits: "21", text: "Small veto enabled side A"}
+          - {bits: "22", text: "Small veto enabled side C"}
+          - {bits: "23-32", text: "not used"}
+notes: |
+  The last several words of this bank are added at a different time for various reprocessings.
+  To read its content correctly the exact number of the data words should be found in the ZEBRA
+  structure at IQ(LSST1-1).

@@ -1,0 +1,89 @@
+format: long
+toc: "3.04.08"
+kind: pa_module
+name: MTPC
+title: "PA extra-module MTPC(7)"
+id: "7"
+parent: PA
+pages: [75, 76, 77]
+access: "L = LPHPA('MTPC', LPA, 0); word +n is Q(L+n)"
+header:
+  length: "19 words (as printed for both layouts)"
+variants:
+  - versions: "<=1.03"
+    words:
+      - {off: 1, text: "Label of the module ( =7 )"}
+      - {off: 2, text: "dE/dx measured in the TPC − mean value of the 80% lowest amplitude (ampl.= maximum of the wire cluster) normalized to 1. for the MIPs"}
+      - {off: 3, text: "σ of the 80% truncated Landau distribution"}
+      - {off: 4, text: "not used"}
+      - {off: 5, text: "not used"}
+      - {off: 6, text: "Number of words in the TER extention of the TPC dedicated to dE/dx"}
+      - {off: 7, text: "Number of bad points in the track + 100×TPC sector number of the track start + 1000×TPC sector number of the track end"}
+      - {off: 8, text: "Number of hit wires + 1000×Number of wires crossed the track"}
+      - {off: 9, text: "Number of wires used in the dE/dx"}
+      - {off: 10, text: "Number of saturated hits inside the truncation"}
+      - {off: 11, text: "Average gap (cm)"}
+      - {off: 12, text: "Average distance of the track (cm) to the edges of the sector in Rφ plane"}
+      - {off: 13, text: "TPC presure (mbar)"}
+      - {off: 14, text: "Normalization factor used to convert the integral amplitude measurement into normalized dE/dx"}
+      - {off: 15, text: "Ratio between the normalization factor and the maximum amplitude measurement"}
+      - {off: 16, text: "Number of wires used in the Z fit of the track"}
+      - {off: 17, text: "χ² of the Z fit"}
+      - {off: 18, text: "80% dE/dx (integrated amplitude)"}
+      - off: 19
+        text: "Track bit pattern for V0"
+        bits:
+          - {bits: "1-16", text: "pad rows hit by the track"}
+          - {bits: "17-20", text: "number of the first pad row if V0 flagged, or 0 if no V0 detected with this track"}
+  - versions: ">=1.04"
+    words:
+      - {off: 1, text: "Label of the module ( =7 )"}
+      - {off: 2, text: "dE/dx measured in the TPC − mean value of the 80% lowest amplitude (ampl.= maximum of the wire cluster) normalized to 1. for the MIPs"}
+      - {off: 3, text: "σ of the 80% truncated Landau distribution"}
+      - {off: 4, text: "dE/dx measured in the TPC − mean value of the 65% lowest amplitude (= maximum of the wire cluster) normalized to 1. for the MIPs"}
+      - {off: 5, text: "σ of the 65% truncated Landau distribution"}
+      - {off: 6, text: "dE/dx measured in the TPC − mean value of the 80% lowest amplitude (ampl.= integral of the wire cluster) normalized to 1. for the MIPs"}
+      - {off: 7, text: "Number of pad points in the track + 100×TPC sector number of the track start + 10000×TPC sector number of the track end"}
+      - {off: 8, text: "Number of wires crossed by the track + 1000×Number of hits with a \"close cluster\" + 1000000×method used for dE/dx calculation (=1 good hits only, =2 hits from TPC edge included)"}
+      - {off: 9, text: "Number of wires considered in the dE/dx calculation + 1000×Number of usable hits at the TPC edge"}
+      - off: 10
+        text: "(bitted word)"
+        bits:
+          - {bits: "1-8", text: "Number of wires with saturated amplitude before truncation"}
+          - {bits: "9-16", text: "Number of empty hits kept before truncation"}
+          - {bits: "17-20", text: "Sector of the last wire seen (selected or not)"}
+      - {off: 11, text: "Mean gap (cm) after 80% truncation"}
+      - {off: 12, text: "Mean distance of the track (cm) to the edges of the sector in Rφ plane (after 80% truncation)"}
+      - {off: 13, text: "Number of wires used in the Z fit of the track"}
+      - {off: 14, text: "χ² of the Z fit"}
+      - off: 15
+        text: "Track bit pattern for V0"
+        bits:
+          - {bits: "1-16", text: "pad rows hit by the track"}
+          - {bits: "17-20", text: "number of the first pad row if V0 flagged, or 0 if no V0 detected with this track"}
+      - {off: 16, text: "Mean distance between wire clusters in Z (= average distance with n closest clusters, see +8)"}
+      - {off: 17, text: "Contribution of the empty hits to the dE/dx 80%"}
+      - off: 18
+        text: "(bitted word)"
+        bits:
+          - {bits: "1-8", text: "First non empty wire seen for the track"}
+          - {bits: "9-12", text: "Sector of the first wire seen"}
+          - {bits: "13-20", text: "Last wire seen for the track (selected or not)"}
+      - {off: 19, text: "Average undershoot correction for dE/dx 80%"}
+      - {off: 20, text: "(dE/dx) / (gap correction)  [information to compute the momenta of the Landau distribution up to order 3]"}
+      - {off: 21, text: "(dE/dx) / (gap correction)^(1/2)  [information to compute the momenta of the Landau distribution up to order 3]"}
+      - {off: 22, text: "(dE/dx)² / (gap correction)  [information to compute the momenta of the Landau distribution up to order 3]"}
+      - {off: 23, text: "(dE/dx) / (gap correction)^(1/3)  [information to compute the momenta of the Landau distribution up to order 3]"}
+      - {off: 24, text: "(dE/dx)² / (gap correction)^(2/3)  [information to compute the momenta of the Landau distribution up to order 3]"}
+      - {off: 25, text: "(dE/dx)³ / (gap correction)  [information to compute the momenta of the Landau distribution up to order 3]"}
+      - {off: 26, text: "Number of hits common to 2 tracks + 1000×Number of saturated hits (full Landau)", cond: "For modules longer than 25 words (first alternative)"}
+      - {off: 27, text: "dE/dx full Landau for common hits of 2 tracks", cond: "For modules longer than 25 words (first alternative)"}
+      - {off: 28, text: "Corresponding σ", cond: "For modules longer than 25 words (first alternative)"}
+      - {off: 26, text: "Average gap of the cluster contributing to the dE/dx 80%", cond: "For modules longer than 25 words (or: second alternative)"}
+      - {off: 27, text: "dE/dx 80% for common hits of 2 tracks", cond: "For modules longer than 25 words (or: second alternative)"}
+      - {off: 28, text: "Corresponding σ", cond: "For modules longer than 25 words (or: second alternative)"}
+      - {off: 29, text: "Index of the current track + 1000×Index of the track with common hits. The last word is positive or negative depending on the content of the words 26 to 28", cond: "For modules longer than 25 words"}
+notes: |
+  Both layouts print "LENGTH: 19 words", although the "Since the version 1.04" layout lists words up to +29
+  (+20 ... +25 always, +26 ... +29 for modules longer than 25 words).
+  The note does not say which sign of word +29 corresponds to which alternative for +26 ... +28.

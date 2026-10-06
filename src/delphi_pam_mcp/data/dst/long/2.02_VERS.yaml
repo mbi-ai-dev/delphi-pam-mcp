@@ -1,0 +1,40 @@
+format: long
+toc: "2.02"
+kind: blocklet
+name: VERS
+title: "PILOT RECORD VERS blocklet(1.0)"
+id: "1.0"
+parent: PILOT
+pages: [16]
+access: "IADDR = IPHPIC('VERS', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - words:
+      - {off: 1, text: "Wordcount (8)"}
+      - off: 2
+        text: "Identifier / Error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (0)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (0)"}
+      - off: 4
+        text: "Package version numbers (bitted word)"
+        bits:
+          - {bits: "1-10", text: "DSTFIX version number"}
+          - {bits: "11-20", text: "AABTAG version number"}
+          - {bits: "21-30", text: "RECV0 version number"}
+      - off: 5
+        text: "Package version numbers (bitted word)"
+        bits:
+          - {bits: "1-10", text: "MUFLAG version number"}
+          - {bits: "11-20", text: "ELEPHANT version number"}
+          - {bits: "21-30", text: "HADIDENT version number"}
+      - off: 6
+        text: "Package version numbers (bitted word)"
+        bits:
+          - {bits: "1-10", text: "HACCOR version number"}
+          - {bits: "11-20", text: "DEDXID version number"}
+          - {bits: "21-30", text: "not used version number"}
+      - {off: 7, text: "Processing identifier 'YYLN' where: YY is the year of data taking, L is the Full DST version letter, N is the Long DST version number"}
+      - {off: 8, text: "Wordcount (8)"}
+notes: |
+  The identifier value is printed as (0) in the note although the blocklet is (1.0).

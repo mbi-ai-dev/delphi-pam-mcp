@@ -1,0 +1,55 @@
+format: long
+toc: '3.11'
+kind: bank
+name: UNASSOCIATED_TE
+title: Unassociated TE BANK(10)
+id: '-10'
+parent: DTOP
+pages:
+- 135
+access: Link LPTEM = LQ(LDTOP-10); word +n is Q(L+n)
+header:
+  structural_links: '15'
+  reference_links: '0'
+  length: '0'
+  link: LPTEM = LQ(LDTOP-10)
+links:
+- 'off': -1
+  text: ID unassociated TE banks (footnote 2)
+- 'off': -2
+  text: TPC unassociated TE banks
+- 'off': -3
+  text: TPC unassociated TE banks
+- 'off': -4
+  text: OD unassociated TE banks
+- 'off': -5
+  text: TOF unassociated TE banks (footnote 3)
+- 'off': -6
+  text: MUB unassociated TE banks
+- 'off': -7
+  text: FCA unassociated TE banks
+- 'off': -8
+  text: RIF unassociated TE banks
+- 'off': -9
+  text: FCB unassociated TE banks
+- 'off': -10
+  text: MUF unassociated TE banks
+- 'off': -11
+  text: HOF unassociated TE banks (footnote 3)
+- 'off': -12
+  text: MUS unassociated TE banks
+- 'off': -13
+  text: STRAW unassociated TE banks
+- 'off': -14
+  text: not used
+- 'off': -15
+  text: not used
+notes: 'LINKS footnote 1: At each link there is a linear chain of banks for one detector. Each bank contains information
+  from an active TER not associated with a TK. For the MU chambers only the deactive TER''s are kept as well.
+
+  Footnote 2: The format of the TE banks is identical for most of the detectors. The description of the ID unassociated
+  TE bank is given as an example. For the module identifiers of the other detectors concerned see page 35.
+
+  Footnote 3: The formats of TOF and HOF are different and therefore described individually.
+
+  The bank has no data words (Data: 0).'

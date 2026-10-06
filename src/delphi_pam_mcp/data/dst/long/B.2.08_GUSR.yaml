@@ -1,0 +1,22 @@
+format: long
+toc: B.2.08
+kind: bank
+name: GUSR
+title: GUSR BANK
+id: '-5'
+parent: GEN
+pages:
+- 198
+access: Link LGUSR = LQ(LGEN-5); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −F
+  length: N
+  link: Link LGUSR = LQ(LGEN-5)
+variants:
+- words: []
+notes: |
+  User generator model parameters (footnote 1). DATA CONTENT: Unknown (footnote 2).
+  Footnote 1: This bank is lifted and filled if IGENER = 99, i.e. in case of a generator model choosen by the user and different from the existing menu.
+  Footnote 2: The exact format and content of the bank is defined by the user and depend on its generation model.

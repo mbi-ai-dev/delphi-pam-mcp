@@ -1,0 +1,53 @@
+format: xshort
+toc: '3.09'
+kind: bank
+name: UNASSOCIATED_TE
+title: Unassociated TE BANK
+id: '-10'
+parent: DTOP
+pages:
+- 111
+access: Link LPTEM = LQ(LDTOP-10); word +n is Q(L+n)
+header:
+  structural_links: '15'
+  reference_links: '0'
+  length: '0'
+  link: Link LPTEM = LQ(LDTOP-10)
+links:
+- 'off': -1
+  text: 'ID unassociated TE banks (footnote 2: the format of the TE banks is identical for most of the detectors;
+    the ID unassociated TE bank is given as an example; for the module identifiers of the other detectors see page
+    30)'
+- 'off': -2
+  text: TPC unassociated TE banks
+- 'off': -3
+  text: RIB unassociated TE banks
+- 'off': -4
+  text: OD unassociated TE banks
+- 'off': -5
+  text: 'TOF unassociated TE banks (footnote 3: format different, described individually)'
+- 'off': -6
+  text: MUB unassociated TE banks
+- 'off': -7
+  text: FCA unassociated TE banks
+- 'off': -8
+  text: RIF unassociated TE banks
+- 'off': -9
+  text: FCB unassociated TE banks
+- 'off': -10
+  text: MUF unassociated TE banks
+- 'off': -11
+  text: 'HOF unassociated TE banks (footnote 3: format different, described individually)'
+- 'off': -12
+  text: MUS unassociated TE banks
+- 'off': -13
+  text: STRAW unassociated TE banks
+- 'off': -14
+  text: 'VFT unassociated TE banks (footnote 3: format different, described individually)'
+- 'off': -15
+  text: not used
+notes: |
+  Data: 0 words (the bank only carries the 15 structural links).
+  1. (LINKS) At each link there is a linear chain of banks for one detector. Each bank contains information from an active TER not associated with a TK. For the MU chambers only the deactive TER's are kept as well.
+  2. The format of the TE banks is identical for most of the detectors. The description of the ID unassociated TE bank is given as an example. For the module identifiers of the other detectors concerned see page 30.
+  3. The formats of TOF, HOF and VFT are different and therefore described individually.

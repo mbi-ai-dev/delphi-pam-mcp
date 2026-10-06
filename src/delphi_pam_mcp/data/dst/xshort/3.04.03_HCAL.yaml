@@ -1,0 +1,88 @@
+format: xshort
+toc: 3.04.03
+kind: pa_module
+name: HCAL
+title: PA extra-module HCAL(3)
+id: '3'
+parent: PA
+pages:
+- 57
+- 58
+access: L = LPHPA('HCAL', LPA, 0); word +n is Q(L+n)
+header:
+  length: variable
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Label of the module ( =3 )
+  - 'off': 2
+    text: Number of associated showers Nsho
+  - group: For each associated shower
+    count: Nsho
+    words:
+    - 'off': 1
+      text: Length of the shower information
+    - 'off': 2
+      text: Detector identifier
+      values:
+        13: HAB/HAF
+    - 'off': 3
+      text: Energy of the shower
+    - 'off': 4
+      text: X (coordinates of the shower)
+    - 'off': 5
+      text: Y (coordinates of the shower)
+    - 'off': 6
+      text: Z (coordinates of the shower)
+    - 'off': 7
+      text: Mass identification (from DELANA)
+    - 'off': 8
+      text: θ angle
+    - 'off': 9
+      text: φ angle
+    - 'off': 10
+      text: Number of layers hit in the shower Nlay
+    - 'off': 11
+      text: Layer hit pattern (bitted word) - each bit set indicates a layer hit
+    - group: For each layer hit
+      count: Nlay
+      words:
+      - 'off': 1
+        text: Energy deposited in the layer (GeV)
+      - 'off': 2
+        text: Number of channels active in the layer + 1000×Layer number
+    - group: TD information of the tower
+      words:
+      - 'off': 1
+        text: Number of towers hit Ntow
+      - group: For each tower
+        count: Ntow
+        words:
+        - 'off': 1
+          text: Energy deposited in the tower (GeV)
+        - 'off': 2
+          text: Tower coordinates - 10000 × layer number + 100 × cell number along θ + 1 × cell number along φ
+    - group: CRO clusters
+      words:
+      - 'off': 1
+        text: Number of CRO clusters in the shower Nclu
+      - group: For each cluster
+        count: Nclu
+        words:
+        - 'off': 1
+          text: Number of CRO tubes in the cluster Ntub
+        - group: For each tube
+          count: Ntub
+          words:
+          - 'off': 1
+            text: Tube identifier (bitted)
+            bits:
+            - bits: 1-7
+              text: module number
+            - bits: 8-12
+              text: plane number
+            - bits: 13-16
+              text: tube number
+            - bits: 17-32
+              text: not used

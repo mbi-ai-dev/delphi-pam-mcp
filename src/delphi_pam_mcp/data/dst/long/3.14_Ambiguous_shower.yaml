@@ -1,0 +1,37 @@
+format: long
+toc: "3.14"
+kind: bank
+name: AMBIGUOUS_SHOWER
+title: "Ambiguous shower BANK"
+id: "-13"
+parent: DTOP
+pages: [145]
+access: "Link LCAMB = LQ(LDTOP-13); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "N_L"
+  data_format: "−I"
+  length: "N_D"
+  link: "LCAMB = LQ(LDTOP-13)"
+links:
+  - {off: 0, text: "Next ambiguous shower bank"}
+  - {off: -1, text: "1st PA associated to the shower"}
+  - {off: -2, text: "2nd PA associated to the shower"}
+  - {expr: "LQ(LCAMB-N_L)", text: "Last PA associated to the shower"}
+variants:
+  - words:
+      - {off: 1, text: "Type of the ambiguous shower bank", values: {1: CCA, 2: HCAL}}
+      - {off: 2, text: "Number n_c of PA's connected to this shower"}
+      - {off: 3, text: "Internal count of PA processed"}
+      - {off: 4, text: "TANAGRA identifier of the CCA or HAC TER"}
+      - {off: 5, text: "TANAGRA identifier of the TK of the first PA"}
+      - {off: 6, text: "Pointer to the corresponding extra-module (CCA or HAC) in the first PA"}
+      - {off: 7, text: "Number n_e of electromagnetic TE's in the CCA"}
+      - {off: 8, text: "Number n_h of HAC TE's in the shower"}
+      - group: "For CCA (type 1)"
+        count: "n_e (word +7); words +8+1 … +8+n_e"
+        words:
+          - {off: 1, text: "TANAGRA identifier of the EM TE (+8+1: 1st EM TE … +8+n_e: last EM TE)"}
+notes: |
+  The links -1 … -N_L are the 1st … last PA associated to the shower.
+  The EM TE list starts after word +8 (words +8+1 … +8+n_e); nothing further is printed for type 2 (HCAL).

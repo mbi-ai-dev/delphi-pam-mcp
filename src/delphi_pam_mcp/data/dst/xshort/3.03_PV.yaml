@@ -1,0 +1,94 @@
+format: xshort
+toc: '3.03'
+kind: bank
+name: PV
+title: PV BANK
+id: '-1'
+parent: DTOP
+pages:
+- 45
+- 46
+- 47
+access: Link LPV = LQ(LDTOP-1); word +n is Q(L+n)
+header:
+  structural_links: '1'
+  reference_links: '1'
+  data_format: 3B −F
+  length: '16'
+  link: Link LPV = LQ(LDTOP-1)
+links:
+- 'off': 0
+  text: Next PV bank
+- 'off': -1
+  text: PA of the outgoing particles
+- 'off': -2
+  text: PA of the incoming particle
+status_bits:
+- bits: '1'
+  text: = 1 if a dummy vertex
+- bits: '2'
+  text: = 1 if a secondary vertex
+- bits: '3'
+  text: = 1 if a secondary hadronic vertex
+- bits: '4'
+  text: = 1 if a vertex with simulation data
+- bits: '5'
+  text: = 1 if a K from D0 is linked to this vertex
+  cond: If a D0 or D* is tagged
+- bits: '5'
+  text: = 1 if a K from Φ is linked to this vertex
+  cond: If a Ds is tagged
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: TANAGRA identifier of the TV bank
+  - 'off': 2
+    text: Number of the outgoing particles
+  - 'off': 3
+    text: Number of the degrees of freedom
+  - 'off': 4
+    text: 'Mass code of the origin particle. Special cases: 0. for primary vertex, 999. for dummy vertex'
+  - 'off': 5
+    text: X (vertex coordinates)
+  - 'off': 6
+    text: Y (vertex coordinates)
+  - 'off': 7
+    text: Z (vertex coordinates)
+  - 'off': 8
+    text: χ² of the vertex fit
+  - 'off': 9
+    text: xx (error matrix)
+  - 'off': 10
+    text: xy (error matrix)
+  - 'off': 11
+    text: yy (error matrix)
+  - 'off': 12
+    text: xz (error matrix)
+  - 'off': 13
+    text: yz (error matrix)
+  - 'off': 14
+    text: zz (error matrix)
+  - 'off': 15
+    text: (Kπ) mass of D0 candidate
+    cond: If tracks attached to this vertex are found to form a D0 or D* candidate
+  - 'off': 16
+    text: (Kππ − Kπ) mass difference of D* candidate
+    cond: If tracks attached to this vertex are found to form a D0 or D* candidate
+  - 'off': 15
+    text: (K+K−) mass of Φ candidate
+    cond: If tracks attached to this vertex are found to form a Ds candidate
+  - 'off': 16
+    text: (K+K−π) mass of D* candidate
+    cond: If tracks attached to this vertex are found to form a Ds candidate
+notes: |
+  Page 47 describes the SIMULATED PV BANK (Link LSPV = LQ(LDTOP-2)):
+  1 structural link, 1 reference link, 14 data words (format 3B −F).
+
+  LINKS: 0 Next PV bank; -1 PA of the outgoing particles; -2 PA of the incoming particles.
+
+  STATUS BITS: bits 1 = 1 if a dummy vertex; 2 = 1 if a secondary vertex; 3 = 1 if a secondary hadronic vertex; 4 = 1 if a vertex with simulation data.
+
+  DATA CONTENT: +1 … +14 identical to words +1 … +14 of the PV bank above (TANAGRA identifier of the TV bank, number of the outgoing particles, number of the degrees of freedom, mass code of the origin particle (0. for primary vertex, 999. for dummy vertex), X, Y, Z vertex coordinates, χ² of the vertex fit, error matrix xx, xy, yy, xz, yz, zz).
+
+  Footnote: The PV bank at LDTOP-2 exists for the simulated data only. It is supporting a chain of simulated vertices and tracks corresponding to those of the reconstructed chain at LDTOP-1. The status bit 4 of the simulated PV banks is set to 1.

@@ -1,0 +1,71 @@
+format: long
+toc: "3.33.03"
+kind: sub_bank
+name: RIBC
+title: "RIBC BANK"
+parent: RICH_PHOTON
+pages: [175]
+access: "Link LRIBC = LQ(LDTOP-41); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "−B"
+  length: "N"
+  link: "LRIBC = LQ(LDTOP-41)"
+variants:
+  - words:
+      - off: 1
+        text: "Individual photon information in RIBC subdetector"
+        bits:
+          - {bits: "1-2", text: "Subdetector identifier (=2)"}
+          - {bits: "3-12", text: "Number of tracks"}
+      - group: "For each track"
+        count: "Number of tracks (bits 3-12 of word +1)"
+        words:
+          - {off: 1, text: "Tanagra identifier of the i-th track (word +1+i)"}
+      - group: "For each track and radiator"
+        count: "follows the track identifiers; one block per track and radiator"
+        words:
+          - off: 1
+            text: "Track/radiator descriptor (bitted word)"
+            bits:
+              - {bits: "1", text: "Radiator identifier (liquid=0, gas=1)", values: {0: liquid, 1: gas}}
+              - {bits: "2-11", text: "Track index in the list of track identifiers"}
+              - {bits: "12-21", text: "Number of photons to follow"}
+              - {bits: "22-32", text: "Number of photons before background rejection"}
+          - off: 2
+            text: "Sector, radiator, quality, background (bitted word)"
+            bits:
+              - {bits: "1-6", text: "Sector number for liquid radiator/mirror"}
+              - {bits: "7-9", text: "Liquid radiator/mirror number"}
+              - {bits: "10-20", text: "Quality word"}
+              - {bits: "21-31", text: "Fitted background for the best hypothtesis"}
+          - group: "For the 5 best hypotheses"
+            count: "5 (words +2+j, j = 1 … 5)"
+            words:
+              - off: 1
+                text: "Hypothesis j (word +2+j)"
+                bits:
+                  - {bits: "1-15", text: "Expected number of photons (units 0.001)"}
+                  - {bits: "16-22", text: "Fitted probability (units 0.01)"}
+          - group: "For each photon"
+            count: "Number of photons to follow (bits 12-21 of word +1 of the track/radiator block)"
+            words:
+              - off: 1
+                text: "Cherenkov angles and conversion probability (bitted word)"
+                bits:
+                  - {bits: "1-12", text: "θ_C (units 0.25mrad in liquid, 0.025 mrad in gas)"}
+                  - {bits: "13-22", text: "φ_C (units π/512)"}
+                  - {bits: "23-32", text: "Conversion probability (units 0.00125)"}
+              - off: 2
+                text: "σ_C, photon identifier and quality (bitted word)"
+                bits:
+                  - {bits: "1-8", text: "σ_C (units 0.125mrad)"}
+                  - {bits: "9-22", text: "Photon identifier"}
+                  - {bits: "23-27", text: "Photon quality word"}
+              - off: 3
+                text: "Jacobian and derivatives (bitted word)"
+                bits:
+                  - {bits: "1-10", text: "log Jacobian"}
+                  - {bits: "11-21", text: "dθ/dx_loc derivative w.r.t. track (units mrad/mm)"}
+                  - {bits: "22-32", text: "dθ/dy_loc derivative w.r.t. track (units mrad/mm)"}

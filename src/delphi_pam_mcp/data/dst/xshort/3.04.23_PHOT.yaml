@@ -1,0 +1,87 @@
+format: xshort
+toc: 3.04.23
+kind: pa_module
+name: PHOT
+title: PA extra-module PHOT(30)
+id: '30'
+parent: PA
+pages:
+- 94
+- 95
+access: L = LPHPA('PHOT', LPA, 0); word +n is Q(L+n)
+header:
+  length: 6 or 33 words
+variants:
+- words:
+  - 'off': 1
+    text: Label of the module ( =30 )
+  - 'off': 2
+    text: Length of photon part + 100 × length of π⁰ part
+  - 'off': 3
+    text: 'Photon information: Energy weighted depth'
+  - 'off': 4
+    text: 'Photon information: 1000 × number of clusters + 100 × first layer number + 10 × number of layers + maximum number of consecutive layers'
+  - 'off': 5
+    text: 'Photon information: Transverse shower fluctuation measure'
+  - 'off': 6
+    text: 'Photon information: Longitudinal shower fit (reserved for)'
+  - 'off': 7
+    text: 'π⁰ information: Mass of HPCANA tensor fit'
+  - 'off': 8
+    text: 'π⁰ information: Rotation angle of HPCANA tensor fit'
+  - 'off': 9
+    text: 'π⁰ information: 1-st eigenvalue of HPCANA tensor'
+  - 'off': 10
+    text: 'π⁰ information: 2-nd eigenvalue of HPCANA tensor'
+  - 'off': 11
+    text: 'π⁰ information: Number of connected maxima in HPCANA'
+  - 'off': 12
+    text: 'π⁰ information: Number of accepted maxima in HPCANA'
+  - 'off': 13
+    text: 'π⁰ information: Realtive energy of the first Gaussian'
+  - 'off': 14
+    text: 'π⁰ information: Position of the first Gaussian'
+  - 'off': 15
+    text: 'π⁰ information: Width of the first Gaussian'
+  - 'off': 16
+    text: 'π⁰ information: Position of the second Gaussian'
+  - 'off': 17
+    text: 'π⁰ information: Width of the second Gaussian'
+  - 'off': 18
+    text: 'π⁰ information: Fitted mass'
+  - 'off': 19
+    text: 'π⁰ information: 1-st eigenvalue'
+  - 'off': 20
+    text: 'π⁰ information: 2-nd eigenvalue'
+  - 'off': 21
+    text: 'π⁰ information: Rotation angle'
+  - 'off': 22
+    text: 'π⁰ information: θ of the shower center'
+  - 'off': 23
+    text: 'π⁰ information: φ of the shower center'
+  - 'off': 24
+    text: 'π⁰ information: θ of the shower'
+  - 'off': 25
+    text: 'π⁰ information: φ of the shower'
+  - 'off': 26
+    text: 'π⁰ information: Number of OD links + 100 × number of stray showers'
+  - 'off': 27
+    text: 'π⁰/photon information: Number of weighted HPC hits in the main peak after the π⁰ mass constrained fit'
+  - 'off': 28
+    text: 'π⁰/photon information: Number of weighted HPC hits in the second peak after the π⁰ mass constrained fit'
+  - 'off': 29
+    text: 'π⁰/photon information: χ² of the π⁰ mass constrained fit'
+  - 'off': 30
+    text: 'π⁰/photon information: Number of fitted bins (degrees of freedom) of the π⁰ mass constrained fit'
+  - 'off': 31
+    text: 'π⁰/photon information: χ² of the photon constrained fit'
+  - 'off': 32
+    text: 'π⁰/photon information: Gaussian width of the photon shower shape in φ'
+  - 'off': 33
+    text: 'π⁰/photon information: Gaussian width of the photon shower shape in θ'
+notes: 'CONTENT: Photon and π⁰ identification in HPC.
+
+
+  Sub-headings: ''Photon information'' (+3 … +6), ''π⁰ information'' (+7 … +26), ''π⁰/photon information'' (+27 … +33).
+
+  '

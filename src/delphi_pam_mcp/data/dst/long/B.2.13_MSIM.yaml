@@ -1,0 +1,45 @@
+format: long
+toc: B.2.13
+kind: bank
+name: MSIM
+title: MSIM BANK
+id: '-3'
+parent: SIM
+pages:
+- 205
+access: Link LMSIM = LQ(LSIM-3); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −H
+  length: N_D
+  link: Link LMSIM = LQ(LSIM-3)
+variants:
+- words:
+  - group: Detector modules
+    count: N_D (data length of the bank)
+    words:
+    - 'off': 1
+      text: 'Name of detector module i (printed +1 … +N_D: Name of detector module 1 … Name of detector module N_D)'
+notes: |
+  Modules with detailed simulation.
+  Naming conventions for Detector modules :
+  Name  Detector module
+  VD    Vertex detector
+  ID    Inner detector
+  TPC   Time projection chamber
+  RIB   Barrel RICH
+  OD    Outer detector
+  HPC   Barrel electromagnetic calorimeter
+  TOF   Time of flight counter
+  HAB   Barrel hadron calorimeter
+  MUB   Barrel muon chamber
+  FCA   Forward chamber A
+  RIF   Forward RICH
+  SAT   Small angel tagger
+  LUM   Luminosity monitor (VSAT)
+  FCB   Forward chamber B
+  EMF   Forward electromagnetic calorimeter
+  HAF   Forward hadron calorimeter
+  MUF   Forward muon chamber
+  HOF   Forward hodoscope

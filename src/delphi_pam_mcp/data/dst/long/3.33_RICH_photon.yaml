@@ -1,0 +1,15 @@
+format: long
+toc: "3.33"
+kind: bank
+name: RICH_PHOTON
+title: "RICH photon BANKS"
+id: "-41"
+parent: DTOP
+pages: [173]
+access: "Link L = LQ(LDTOP-41); word +n is Q(L+n)"
+notes: |
+  The RICH photon banks have no page of their own: the TOC entry "RICH photon BANKS(41)" points to page 173,
+  where the first of the four banks starts. The note prints four banks, each with
+  "Link L<name> = LQ(LDTOP-41)", 0 structural links, 0 reference links, N data words (format −B)
+  and an identical layout; they differ by the subdetector identifier in bits 1-2 of word +1:
+  RIFA (=0, page 173), RIBA (=1, page 174), RIBC (=2, page 175), RIFC (=3, page 176).

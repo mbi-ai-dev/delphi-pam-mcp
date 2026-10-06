@@ -1,0 +1,58 @@
+format: long
+toc: '3.05'
+kind: bank
+name: SH
+title: SH BANK(3)
+id: '-3'
+parent: DTOP
+pages:
+- 128
+access: Link LSH = LQ(LDTOP-3); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '4'
+  data_format: −F
+  length: '14'
+  link: LSH = LQ(LDTOP-3)
+links:
+- 'off': 0
+  text: Next SH bank
+- 'off': -1
+  text: SH bank of daughter particle
+- 'off': -2
+  text: SH bank of mother particle
+- 'off': -3
+  text: SH bank of sister particle
+- 'off': -4
+  text: ST bank (simulated track)
+variants:
+- words:
+  - 'off': 1
+    text: Particle mass code (DELPHI convention)
+  - 'off': 2
+    text: Particle mass value
+  - 'off': 3
+    text: Px (in laboratory system)
+  - 'off': 4
+    text: Py (in laboratory system)
+  - 'off': 5
+    text: Pz (in laboratory system)
+  - 'off': 6
+    text: E (in laboratory system)
+  - 'off': 7
+    text: P (in laboratory system)
+  - 'off': 8
+    text: Charge from LUND
+  - 'off': 9
+    text: Index in LUND common
+  - 'off': 10
+    text: K(I,1) = 10000×KS + KH (LUND convention)
+  - 'off': 11
+    text: KF (LUND convention)
+  - 'off': 12
+    text: z of fragmentation
+  - 'off': 13
+    text: Type of continuum event generated with matrix element option (MSTJ(120) in LUND)
+  - 'off': 14
+    text: Decay mode in LUND
+notes: 'STATUS BITS not used. DATA CONTENT: Simulation history bank from the generation.'

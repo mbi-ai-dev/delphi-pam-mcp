@@ -1,0 +1,38 @@
+format: long
+toc: '3.08'
+kind: bank
+name: LLBAR_QQBAR
+title: INITIAL l l̄ / q q̄ BANK(6)
+id: '-6'
+parent: DTOP
+pages:
+- 131
+access: Link LPIQL = LQ(LDTOP-6); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −F
+  length: '9'
+  link: LPIQL = LQ(LDTOP-6)
+variants:
+- words:
+  - 'off': 1
+    text: Px (of the system)
+  - 'off': 2
+    text: Py (of the system)
+  - 'off': 3
+    text: Pz (of the system)
+  - 'off': 4
+    text: E
+  - 'off': 5
+    text: P
+  - 'off': 6
+    text: cos(ϑ)
+  - 'off': 7
+    text: φ
+  - 'off': 8
+    text: Code of particle 1 (DELPHI convention)
+  - 'off': 9
+    text: Code of particle 2 (DELPHI convention)
+notes: 'DATA CONTENT: Simulated initial state of the l l̄ or q q̄ system before gluon radiation. φ in word +7 is
+  printed as φ (varphi), θ in +6 as ϑ.'

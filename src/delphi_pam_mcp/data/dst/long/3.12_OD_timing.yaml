@@ -1,0 +1,39 @@
+format: long
+toc: "3.12"
+kind: bank
+name: OD_TIMING
+title: "OD timing BANK"
+id: "-11"
+parent: DTOP
+pages: [142]
+access: "Link LTIOD = LQ(LDTOP-11); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "−B"
+  length: "N"
+  link: "LTIOD = LQ(LDTOP-11)"
+variants:
+  - words:
+      - {off: 1, text: "Number of words N_w"}
+      - off: 2
+        text: "T0 and nominal BCO time (bitted word)"
+        bits:
+          - {bits: "1-16", text: "T0 to be used in the OD analysis"}
+          - {bits: "17-32", text: "Nominal time value of BCO signal expected in OD"}
+      - off: 3
+        text: "Actual BCO time (bitted word)"
+        bits:
+          - {bits: "1-16", text: "Actual time value of BCO signal in OD in this event"}
+          - {bits: "17-32", text: "Not used"}
+      - {off: 4, text: "Number of hits N_h"}
+      - group: "For each hit"
+        count: "N_h (word +4)"
+        words:
+          - off: 1
+            text: "Hit (bitted word)"
+            bits:
+              - {bits: "1-13", text: "10×(Drift time + 1450) after T0 and pedestal substraction"}
+              - {bits: "14-19", text: "Z value + 1"}
+              - {bits: "20", text: "Tag bit"}
+              - {bits: "21-32", text: "Plank + 24×(Cell + 32×Layer)"}

@@ -1,0 +1,32 @@
+format: long
+toc: "3.22"
+kind: bank
+name: VD_HITS
+title: "μVD Hits BANK"
+id: "-21"
+parent: DTOP
+pages: [156]
+access: "Link LMVDH = LQ(LDTOP-21); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "N_a"
+  data_format: "1I−F"
+  length: "N"
+  link: "LMVDH = LQ(LDTOP-21)"
+links:
+  - {off: 0, text: "Next μVD Hits bank"}
+  - {expr: "LQ(LMVDH-N_a)", text: "PA bank associated to the hit N_a. The number of the reference links is equal to the number of the associated VD hits only."}
+variants:
+  - words:
+      - {off: 1, text: "Number of hits N_h + 1000×number of words per hit"}
+      - group: "Then for each hit N_h"
+        count: "N_h (word +1 modulo 1000). The VD hits in the bank are ordered - all associated hits are coming first followed by the unassociated ones."
+        words:
+          - {off: 1, text: "Module number with the sign of Z"}
+          - {off: 2, text: "Local X or Z (since 94) coordinate − In case of multiplexed area local Z of the hits if associated, otherwise local Z corresponding to the smallest |Z| in DELPHI frame"}
+          - {off: 3, text: "R coordinate (from TE if associated) − the sign \"+\" indicates Rφ − the sign \"−\" indicates RZ"}
+          - {off: 4, text: "Rφ or Z (since 94) coordinate − the sign of Z from TE if associated, or estimated if not associated"}
+          - {off: 5, text: "Signal to noise ratio of the hit"}
+notes: |
+  The number of the reference links is equal to the number of the associated VD hits only.
+  The VD hits in the bank are ordered - all associated hits are coming first followed by the unassociated ones.

@@ -1,0 +1,37 @@
+format: short
+toc: "3.15"
+kind: bank
+name: V0TK
+title: "V0TK BANK(27)"
+id: "-27"
+parent: DTOP
+pages: [82]
+access: "Link LV0TK = LQ(LDTOP-27); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "1I -F"
+  length: "N"
+  link: "Link LV0TK = LQ(LDTOP-27)"
+variants:
+  - versions: all
+    words:
+      - {off: 1, text: "Number of reconstructed V0's"}
+      - {off: 2, text: "Number of words per V0 neutral track"}
+      - group: "For each reconstructed V0"
+        count: "word +1"
+        words:
+          - {off: 1, text: "ε impact parameter"}
+          - {off: 2, text: "z impact parameter"}
+          - {off: 3, text: "θ angle"}
+          - {off: 4, text: "φ angle"}
+          - {off: 5, text: "Weight matrix for these parameters: ε − ε"}
+          - {off: 6, text: "Weight matrix: z − ε"}
+          - {off: 7, text: "Weight matrix: z − z"}
+          - {off: 8, text: "Weight matrix: ε − θ"}
+          - {off: 9, text: "Weight matrix: z − θ"}
+          - {off: 10, text: "Weight matrix: θ − θ"}
+          - {off: 11, text: "Weight matrix: ε − φ"}
+          - {off: 12, text: "Weight matrix: z − φ"}
+          - {off: 13, text: "Weight matrix: θ − φ"}
+          - {off: 14, text: "Weight matrix: φ − φ"}

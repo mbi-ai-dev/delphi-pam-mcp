@@ -1,0 +1,71 @@
+format: xshort
+toc: 3.04.12
+kind: pa_module
+name: TDID
+title: PA extra-module TDID(17)
+id: '17'
+parent: PA
+pages:
+- 73
+access: L = LPHPA('TDID', LPA, 0); word +n is Q(L+n)
+header:
+  length: '26'
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Label of the module ( =17 )
+  - 'off': 2
+    text: 'ID jet sector number containing the track. Its sign is related to the drift direction: + for clockwise, − for counter-clockwise'
+  - 'off': 3
+    text: Raw drift time for wire 1
+  - 'off': 4
+    text: Raw drift time for wire 2
+  - 'off': 5
+    text: Raw drift time for wire 3
+  - 'off': 6
+    text: Raw drift time for wire 4
+  - 'off': 7
+    text: Raw drift time for wire 5
+  - 'off': 8
+    text: Raw drift time for wire 6
+  - 'off': 9
+    text: Raw drift time for wire 7
+  - 'off': 10
+    text: Raw drift time for wire 8
+  - 'off': 11
+    text: Raw drift time for wire 9
+  - 'off': 12
+    text: Raw drift time for wire 10
+  - 'off': 13
+    text: Raw drift time for wire 11
+  - 'off': 14
+    text: Raw drift time for wire 12
+  - 'off': 15
+    text: Raw drift time for wire 13
+  - 'off': 16
+    text: Raw drift time for wire 14
+  - 'off': 17
+    text: Raw drift time for wire 15
+  - 'off': 18
+    text: Raw drift time for wire 16
+  - 'off': 19
+    text: Raw drift time for wire 17
+  - 'off': 20
+    text: Raw drift time for wire 18
+  - 'off': 21
+    text: Raw drift time for wire 19
+  - 'off': 22
+    text: Raw drift time for wire 20
+  - 'off': 23
+    text: Raw drift time for wire 21
+  - 'off': 24
+    text: Raw drift time for wire 22
+  - 'off': 25
+    text: Raw drift time for wire 23
+  - 'off': 26
+    text: Raw drift time for wire 24
+notes: |
+  The module contains tracks for the Inner Detector calibaration with momentum above 2 GeV/c, TE in the TPC and ID jet part.
+
+  Words +3 … +26 ("For each wire"): if for some wires the drift time is not available in the TD, a "scaled" drift time is given with a sign "−".

@@ -1,0 +1,656 @@
+format: long
+toc: 3.04.07
+kind: pa_module
+name: MRIC
+title: PA extra-module MRIC(6)
+id: '6'
+parent: PA
+pages:
+- 66
+- 67
+- 68
+- 69
+- 70
+- 71
+- 72
+- 73
+- 74
+access: L = LPHPA('MRIC', LPA, 0); word +n is Q(L+n)
+header:
+  length: variable
+variants:
+- versions: <=1.04
+  words:
+  - 'off': 1
+    text: Label of the module ( =6 )
+  - 'off': 2
+    cond: Liquid radiator information
+    text: Radiator / sector identification (bitted word)
+    bits:
+    - bits: '1'
+      text: 0 for Barrel RICH, 1 for Forward RICH
+      values:
+        0: Barrel RICH
+        1: Forward RICH
+    - bits: '2'
+      text: 0 for liquid radiator, 1 for gas radiator
+      values:
+        0: liquid radiator
+        1: gas radiator
+    - bits: 3-8
+      text: Sector number - from 1 to 48 for BRICH (15⁰ sectors), from 1 to 24 for FRICH (30⁰ sectors)
+    - bits: 9-11
+      text: 0 for BRISH (not used); 1-3 for FRICH, liquid radiator number
+    - bits: 12-22
+      text: Qualification number
+  - 'off': 3
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: Sum of absolute probablities (before normalization)
+  - 'off': 4
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: (bitted word)
+    bits:
+    - bits: 1-11
+      text: Total number of photons between e and π rings (within ±3σ)
+    - bits: 12-22
+      text: Fitted background for the best hypothesis
+  - 'off': 5
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'electron hypothesis: Cerenkov angle (bitted word)'
+    bits:
+    - bits: 1-10
+      text: < θc > (mrad) for electron hypothesis
+    - bits: 11-20
+      text: σc (units 0.1 mrad)
+  - 'off': 6
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'electron hypothesis: photoelectrons (bitted word)'
+    bits:
+    - bits: 1-7
+      text: Number of photoelectrons within ±3σ (σ=.015)
+    - bits: 8-14
+      text: Number of expected photoelectrons
+    - bits: 15-22
+      text: Electron probablity (1.%)
+  - 'off': 7
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'electron hypothesis: derivatives (bitted word)'
+    bits:
+    - bits: 1-10
+      text: Deri. of the average Cerenkoff angle (in mrad/cm+1000)
+    - bits: 11-20
+      text: Deri. log probability (.1%) per cm (1000×DP/P/cm)+1000
+  - 'off': 8
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'μ hypothesis: Cerenkov angle (bitted word)'
+    bits:
+    - bits: 1-10
+      text: < θc > (mrad) for μ hypothesis
+    - bits: 11-20
+      text: σc (units 0.1 mrad)
+  - 'off': 9
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'μ hypothesis: photoelectrons (bitted word)'
+    bits:
+    - bits: 1-7
+      text: Number of photoelectrons within ±3σ (σ=.015)
+    - bits: 8-14
+      text: Number of expected photoelectrons
+    - bits: 15-22
+      text: Electron probablity (1.%)
+  - 'off': 10
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'μ hypothesis: derivatives (bitted word)'
+    bits:
+    - bits: 1-10
+      text: Deri. of the average Cerenkoff angle (in mrad/cm+1000)
+    - bits: 11-20
+      text: Deri. log probability (.1%) per cm (1000×DP/P/cm)+1000
+  - 'off': 11
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'π hypothesis: Cerenkov angle (bitted word)'
+    bits:
+    - bits: 1-10
+      text: < θc > (mrad) for π hypothesis
+    - bits: 11-20
+      text: σc (units 0.1 mrad)
+  - 'off': 12
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'π hypothesis: photoelectrons (bitted word)'
+    bits:
+    - bits: 1-7
+      text: Number of photoelectrons within ±3σ (σ=.015)
+    - bits: 8-14
+      text: Number of expected photoelectrons
+    - bits: 15-22
+      text: Electron probablity (1.%)
+  - 'off': 13
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'π hypothesis: derivatives (bitted word)'
+    bits:
+    - bits: 1-10
+      text: Deri. of the average Cerenkoff angle (in mrad/cm+1000)
+    - bits: 11-20
+      text: Deri. log probability (.1%) per cm (1000×DP/P/cm)+1000
+  - 'off': 14
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'K hypothesis: Cerenkov angle (bitted word)'
+    bits:
+    - bits: 1-10
+      text: < θc > (mrad) for K hypothesis
+    - bits: 11-20
+      text: σc (units 0.1 mrad)
+  - 'off': 15
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'K hypothesis: photoelectrons (bitted word)'
+    bits:
+    - bits: 1-7
+      text: Number of photoelectrons within ±3σ (σ=.015)
+    - bits: 8-14
+      text: Number of expected photoelectrons
+    - bits: 15-22
+      text: Electron probablity (1.%)
+  - 'off': 16
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'K hypothesis: derivatives (bitted word)'
+    bits:
+    - bits: 1-10
+      text: Deri. of the average Cerenkoff angle (in mrad/cm+1000)
+    - bits: 11-20
+      text: Deri. log probability (.1%) per cm (1000×DP/P/cm)+1000
+  - 'off': 17
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'p hypothesis: Cerenkov angle (bitted word)'
+    bits:
+    - bits: 1-10
+      text: < θc > (mrad) for p hypothesis
+    - bits: 11-20
+      text: σc (units 0.1 mrad)
+  - 'off': 18
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'p hypothesis: photoelectrons (bitted word)'
+    bits:
+    - bits: 1-7
+      text: Number of photoelectrons within ±3σ (σ=.015)
+    - bits: 8-14
+      text: Number of expected photoelectrons
+    - bits: 15-22
+      text: Electron probablity (1.%)
+  - 'off': 19
+    cond: Liquid radiator information — for the liquid radiator (if bit2=0)
+    text: 'p hypothesis: derivatives (bitted word)'
+    bits:
+    - bits: 1-10
+      text: Deri. of the average Cerenkoff angle (in mrad/cm+1000)
+    - bits: 11-20
+      text: Deri. log probability (.1%) per cm (1000×DP/P/cm)+1000
+  - 'off': 2
+    cond: Gas radiator information
+    text: Radiator / sector identification (bitted word)
+    bits:
+    - bits: '1'
+      text: 0 for Barrel RICH, 1 for Forward RICH
+      values:
+        0: Barrel RICH
+        1: Forward RICH
+    - bits: '2'
+      text: 0 for liquid radiator, 1 for gas radiator
+      values:
+        0: liquid radiator
+        1: gas radiator
+    - bits: 3-8
+      text: Sector number - from 1 to 48 for BRICH (15⁰ sectors), from 1 to 24 for FRICH (30⁰ sectors)
+    - bits: 9-11
+      text: first mirror number - from 1 to 6 for BRICH, from 1 to 5 for FRICH
+    - bits: 12-22
+      text: Qualification number
+  - 'off': 3
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: Sum of absolute probablities (before normalization)
+  - 'off': 4
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: (bitted word)
+    bits:
+    - bits: 1-11
+      text: Total number of photons between e and π rings (within ±3σ)
+    - bits: 12-22
+      text: Fitted background for the best hypothesis
+  - 'off': 5
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'electron hypothesis: Cerenkov angle (bitted word)'
+    bits:
+    - bits: 1-10
+      text: < θc > (mrad) for electron hypothesis
+    - bits: 11-20
+      text: σc (units 0.1 mrad)
+  - 'off': 6
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'electron hypothesis: photoelectrons (bitted word)'
+    bits:
+    - bits: 1-7
+      text: Number of photoelectrons within ±3σ (σ=.005)
+    - bits: 8-14
+      text: Number of expected photoelectrons
+    - bits: 15-22
+      text: Electron probablity (1.%)
+  - 'off': 7
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'electron hypothesis: derivatives (bitted word)'
+    bits:
+    - bits: 1-10
+      text: Deri. of the average Cerenkoff angle (in mrad/cm+1000)
+    - bits: 11-20
+      text: Deri. log probability (.1%) per cm (1000×DP/P/cm)+1000
+  - 'off': 8
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'μ hypothesis: Cerenkov angle (bitted word)'
+    bits:
+    - bits: 1-10
+      text: < θc > (mrad) for μ hypothesis
+    - bits: 11-20
+      text: σc (units 0.1 mrad)
+  - 'off': 9
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'μ hypothesis: photoelectrons (bitted word)'
+    bits:
+    - bits: 1-7
+      text: Number of photoelectrons within ±3σ (σ=.005)
+    - bits: 8-14
+      text: Number of expected photoelectrons
+    - bits: 15-22
+      text: Electron probablity (1.%)
+  - 'off': 10
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'μ hypothesis: derivatives (bitted word)'
+    bits:
+    - bits: 1-10
+      text: Deri. of the average Cerenkoff angle (in mrad/cm+1000)
+    - bits: 11-20
+      text: Deri. log probability (.1%) per cm (1000×DP/P/cm)+1000
+  - 'off': 11
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'π hypothesis: Cerenkov angle (bitted word)'
+    bits:
+    - bits: 1-10
+      text: < θc > (mrad) for π hypothesis
+    - bits: 11-20
+      text: σc (units 0.1 mrad)
+  - 'off': 12
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'π hypothesis: photoelectrons (bitted word)'
+    bits:
+    - bits: 1-7
+      text: Number of photoelectrons within ±3σ (σ=.005)
+    - bits: 8-14
+      text: Number of expected photoelectrons
+    - bits: 15-22
+      text: Electron probablity (1.%)
+  - 'off': 13
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'π hypothesis: derivatives (bitted word)'
+    bits:
+    - bits: 1-10
+      text: Deri. of the average Cerenkoff angle (in mrad/cm+1000)
+    - bits: 11-20
+      text: Deri. log probability (.1%) per cm (1000×DP/P/cm)+1000
+  - 'off': 14
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'K hypothesis: Cerenkov angle (bitted word)'
+    bits:
+    - bits: 1-10
+      text: < θc > (mrad) for K hypothesis
+    - bits: 11-20
+      text: σc (units 0.1 mrad)
+  - 'off': 15
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'K hypothesis: photoelectrons (bitted word)'
+    bits:
+    - bits: 1-7
+      text: Number of photoelectrons within ±3σ (σ=.005)
+    - bits: 8-14
+      text: Number of expected photoelectrons
+    - bits: 15-22
+      text: Electron probablity (1.%)
+  - 'off': 16
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'K hypothesis: derivatives (bitted word)'
+    bits:
+    - bits: 1-10
+      text: Deri. of the average Cerenkoff angle (in mrad/cm+1000)
+    - bits: 11-20
+      text: Deri. log probability (.1%) per cm (1000×DP/P/cm)+1000
+  - 'off': 17
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'p hypothesis: Cerenkov angle (bitted word)'
+    bits:
+    - bits: 1-10
+      text: < θc > (mrad) for p hypothesis
+    - bits: 11-20
+      text: σc (units 0.1 mrad)
+  - 'off': 18
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'p hypothesis: photoelectrons (bitted word)'
+    bits:
+    - bits: 1-7
+      text: Number of photoelectrons within ±3σ (σ=.005)
+    - bits: 8-14
+      text: Number of expected photoelectrons
+    - bits: 15-22
+      text: Electron probablity (1.%)
+  - 'off': 19
+    cond: Gas radiator information — for the gas radiator (if bit2=1)
+    text: 'p hypothesis: derivatives (bitted word)'
+    bits:
+    - bits: 1-10
+      text: Deri. of the average Cerenkoff angle (in mrad/cm+1000)
+    - bits: 11-20
+      text: Deri. log probability (.1%) per cm (1000×DP/P/cm)+1000
+  - group: Track parameters at RICH entry
+    count: '1'
+    words:
+    - 'off': 1
+      cond: For Barrel RICH
+      text: Rφ
+    - 'off': 2
+      cond: For Barrel RICH
+      text: Z
+    - 'off': 3
+      cond: For Barrel RICH
+      text: θ
+    - 'off': 4
+      cond: For Barrel RICH
+      text: φ
+    - 'off': 5
+      cond: For Barrel RICH
+      text: 1/P
+    - 'off': 6
+      cond: For Barrel RICH
+      text: σ²(Rφ) - squared error on Rφ
+    - 'off': 7
+      cond: For Barrel RICH
+      text: σ²(Z) - squared error on Z
+    - 'off': 8
+      cond: For Barrel RICH
+      text: σ²(θ) - squared error on θ
+    - 'off': 9
+      cond: For Barrel RICH
+      text: σ²(φ) - squared error on φ
+    - 'off': 10
+      cond: For Barrel RICH
+      text: σ²(1/P) - squared error on 1/P
+    - 'off': 11
+      cond: For Barrel RICH
+      text: X (coordinates from extrapolation)
+    - 'off': 12
+      cond: For Barrel RICH
+      text: Y (coordinates from extrapolation)
+    - 'off': 13
+      cond: For Barrel RICH
+      text: Z (coordinates from extrapolation)
+    - 'off': 14
+      cond: For Barrel RICH
+      text: X (coordinates from RICH dE/dx)
+    - 'off': 15
+      cond: For Barrel RICH
+      text: Y (coordinates from RICH dE/dx)
+    - 'off': 16
+      cond: For Barrel RICH
+      text: Z (coordinates from RICH dE/dx)
+    - 'off': 1
+      cond: For Forward RICH
+      text: X
+    - 'off': 2
+      cond: For Forward RICH
+      text: Y
+    - 'off': 3
+      cond: For Forward RICH
+      text: θ
+    - 'off': 4
+      cond: For Forward RICH
+      text: φ
+    - 'off': 5
+      cond: For Forward RICH
+      text: 1/P
+    - 'off': 6
+      cond: For Forward RICH
+      text: σ²(X) - squared error on X
+    - 'off': 7
+      cond: For Forward RICH
+      text: σ²(Y) - squared error on Y
+    - 'off': 8
+      cond: For Forward RICH
+      text: σ²(θ) - squared error on θ
+    - 'off': 9
+      cond: For Forward RICH
+      text: σ²(φ) - squared error on φ
+    - 'off': 10
+      cond: For Forward RICH
+      text: σ²(1/P) - squared error on 1/P
+    - 'off': 11
+      cond: For Forward RICH
+      text: X (coordinates when leaving the drift tube)
+    - 'off': 12
+      cond: For Forward RICH
+      text: Y (coordinates when leaving the drift tube)
+    - 'off': 13
+      cond: For Forward RICH
+      text: Z (coordinates when leaving the drift tube)
+    - 'off': 14
+      cond: For Forward RICH
+      text: not used
+    - 'off': 15
+      cond: For Forward RICH
+      text: not used
+    - 'off': 16
+      cond: For Forward RICH
+      text: not used
+  - group: DST extention, global part
+    count: '1'
+    words:
+    - 'off': 1
+      text: Refractive index for liquid or 0 if no liquid information
+      cond: Liquid radiator
+    - 'off': 2
+      text: Number of expected photons, e hypothesis
+      cond: Liquid radiator
+    - 'off': 3
+      text: Number of expected photons, μ hypothesis
+      cond: Liquid radiator
+    - 'off': 4
+      text: Number of expected photons, π hypothesis
+      cond: Liquid radiator
+    - 'off': 5
+      text: Number of expected photons, K hypothesis
+      cond: Liquid radiator
+    - 'off': 6
+      text: Number of expected photons, p hypothesis
+      cond: Liquid radiator
+    - 'off': 1
+      text: Refractive index for gas or 0 if no gas information
+      cond: Gas radiator
+    - 'off': 2
+      text: Number of expected photons, e hypothesis
+      cond: Gas radiator
+    - 'off': 3
+      text: Number of expected photons, μ hypothesis
+      cond: Gas radiator
+    - 'off': 4
+      text: Number of expected photons, π hypothesis
+      cond: Gas radiator
+    - 'off': 5
+      text: Number of expected photons, K hypothesis
+      cond: Gas radiator
+    - 'off': 6
+      text: Number of expected photons, p hypothesis
+      cond: Gas radiator
+    - 'off': 7
+      text: Number of points around the track in a cylinder with radius 2 cm.
+  - group: DST extention, photon part 1 — liquid
+    count: '1'
+    words:
+    - 'off': 1
+      text: Number of photons from the liquid radidator
+    - group: For each photon
+      count: Number of photons from the liquid radidator
+      words:
+      - 'off': 1
+        text: Photon Cerenkov angle (bitted word)
+        bits: &id001
+        - bits: 1-10
+          text: Cerenkov angle θC (mrad)
+        - bits: 11-16
+          text: 'Error on the Cerenkov angle: 2 × σθ'
+        - bits: 17-22
+          text: 'Position of the photon on the Cerenkov ring: 10 × φC'
+  - group: DST extention, photon part 1 — gas
+    count: '1'
+    words:
+    - 'off': 1
+      text: Number of photons from the gas radidator
+    - group: For each photon
+      count: Number of photons from the gas radidator
+      words:
+      - 'off': 1
+        text: Photon Cerenkov angle (bitted word)
+        bits: *id001
+  - group: DST extention, photon part 2 — For each photon from liquid
+    count: Number of photons from the liquid radidator (photon part 1)
+    words:
+    - 'off': 1
+      text: Photon identification (bitted word)
+      bits: &id002
+      - bits: 1-10
+        text: 'Photon identification : 5 × unique identifier in the 15⁰ sector + sector number relative to the track entry
+          point + 2'
+      - bits: 11-17
+        text: Conversion probability
+      - bits: '18'
+        text: 'For BRICH: member of a Rφ cluster'
+      - bits: '19'
+        text: 'For BRICH: at least two other close hits'
+  - group: DST extention, photon part 2 — For each photon from gas
+    count: Number of photons from the gas radidator (photon part 1)
+    words:
+    - 'off': 1
+      text: Photon identification (bitted word)
+      bits: *id002
+  - group: DST extention, selected volume in the detector
+    count: '1'
+    words:
+    - 'off': 1
+      text: Volume selected for the liquid analysis
+    - 'off': 2
+      text: Volume selected for the gas analysis
+- versions: '>=1.05'
+  words:
+  - group: Liquid radiator information
+    count: '1'
+    words:
+    - 'off': 1
+      text: Refractive index for liquid or 0 if no liquid information
+    - 'off': 2
+      cond: If liquid radiator (index ≠ 0)
+      text: Sum of absolute probabilities
+    - 'off': 3
+      cond: If liquid radiator (index ≠ 0)
+      text: Selected volume in the drift box
+    - 'off': 4
+      cond: If liquid radiator (index ≠ 0)
+      text: 'For BRICH: R of the emission point; For FRICH: Z of the emission point'
+  - group: Gas radiator information
+    count: '1'
+    words:
+    - 'off': 1
+      text: Refractive index for gas or 0 if no gas information
+    - 'off': 2
+      cond: If gas radiator (index ≠ 0)
+      text: Sum of absolute probabilities
+    - 'off': 3
+      cond: If gas radiator (index ≠ 0)
+      text: Selected volume in the drift box
+    - 'off': 4
+      cond: If gas radiator (index ≠ 0)
+      text: 'For BRICH: R of the emission point; For FRICH: Z of the emission point'
+  - group: Track parameters at RICH entry
+    count: '1'
+    words:
+    - 'off': 1
+      cond: For Barrel RICH
+      text: Rφ
+    - 'off': 2
+      cond: For Barrel RICH
+      text: Z
+    - 'off': 3
+      cond: For Barrel RICH
+      text: θ
+    - 'off': 4
+      cond: For Barrel RICH
+      text: φ
+    - 'off': 5
+      cond: For Barrel RICH
+      text: 1/P
+    - 'off': 6
+      cond: For Barrel RICH
+      text: σ²(Rφ) - squared error on Rφ
+    - 'off': 7
+      cond: For Barrel RICH
+      text: σ²(Z) - squared error on Z
+    - 'off': 8
+      cond: For Barrel RICH
+      text: σ²(θ) - squared error on θ
+    - 'off': 9
+      cond: For Barrel RICH
+      text: σ²(φ) - squared error on φ
+    - 'off': 10
+      cond: For Barrel RICH
+      text: σ²(1/P) - squared error on 1/P
+    - 'off': 1
+      cond: For Forward RICH
+      text: X
+    - 'off': 2
+      cond: For Forward RICH
+      text: Y
+    - 'off': 3
+      cond: For Forward RICH
+      text: θ
+    - 'off': 4
+      cond: For Forward RICH
+      text: φ
+    - 'off': 5
+      cond: For Forward RICH
+      text: 1/P
+    - 'off': 6
+      cond: For Forward RICH
+      text: σ²(X) - squared error on X
+    - 'off': 7
+      cond: For Forward RICH
+      text: σ²(Y) - squared error on Y
+    - 'off': 8
+      cond: For Forward RICH
+      text: σ²(θ) - squared error on θ
+    - 'off': 9
+      cond: For Forward RICH
+      text: σ²(φ) - squared error on φ
+    - 'off': 10
+      cond: For Forward RICH
+      text: σ²(1/P) - squared error on 1/P
+    - 'off': 11
+      text: 'Track coordinates at exit of the sensitive volume: X (coordinates from extrapolation)'
+    - 'off': 12
+      text: 'Track coordinates at exit of the sensitive volume: Y (coordinates from extrapolation)'
+    - 'off': 13
+      text: 'Track coordinates at exit of the sensitive volume: Z (coordinates from extrapolation)'
+    - 'off': 14
+      text: 'Track coordinates at exit of the sensitive volume: X (coordinates from RICH dE/dx)'
+    - 'off': 15
+      text: 'Track coordinates at exit of the sensitive volume: Y (coordinates from RICH dE/dx)'
+    - 'off': 16
+      text: 'Track coordinates at exit of the sensitive volume: Z (coordinates from RICH dE/dx)'
+notes: 'The note prints each information block with its own offsets: the liquid and the gas radiator blocks both use +2 ...
+  +19 (after the label +1); the liquid block uses σ=.015, the gas block σ=.005 in the photoelectron counts. The "Track parameters
+  at RICH entry" and the "DST extention" blocks restart at +1 (in the global part the liquid and the gas radiator sub-blocks
+  both use +1 ... +6, followed by +7). The note does not state explicitly how the blocks are concatenated in the module; they
+  are listed here in the printed order as groups. Since the version 1.05 the RICH photon information is moved to the RICH
+  photon bank (41) (page 173). The version 1.05 CONTENT (printed page 73) starts directly with the Liquid radiator information
+  block (+1 Refractive index); no label word is printed for this layout. In "Track parameters at RICH entry" the note writes
+  the azimuth as φ (varphi) in +4 and in σ²(φ).'

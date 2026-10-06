@@ -1,0 +1,25 @@
+format: long
+toc: B.2.01
+kind: bank
+name: TOP
+title: TOP BANK
+parent: none
+pages:
+- 183
+access: Link LTOP; word +n is Q(L+n)
+header:
+  structural_links: '3'
+  reference_links: '0'
+  length: '0'
+  link: Link LTOP
+links:
+- 'off': -1
+  text: RAW raw data header bank
+- 'off': -2
+  text: RUN start of simulation run record
+- 'off': -3
+  text: Not used
+variants:
+- words: []
+notes: |
+  Appendix B.2 "SOS Data Record". TOP bank for the Delphi ZEBRA structure (of the SOS data record). DATA CONTENT: None.

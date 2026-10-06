@@ -1,0 +1,14 @@
+{
+  // Patchy card files are fixed-form Fortran with +PATCH/+DECK/+CDE directives.
+  "files.associations": {
+    "*.car": "FortranFixedForm"
+  },
+  // gfortran cannot compile raw Patchy sources (directives, unexpanded +SEQ/+CDE),
+  // so the linter would only produce noise.
+  "fortran.linter.compiler": "Disabled",
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true
+  },
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python"
+}

@@ -1,0 +1,460 @@
+format: xshort
+toc: '3.15'
+kind: bank
+name: B_TAGGING
+title: B tagging BANK
+id: '-25'
+parent: DTOP
+pages:
+- 127
+- 128
+- 129
+- 130
+- 131
+access: Link LBTAG = LQ(LDTOP-25); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −F
+  length: '30'
+  link: Link LBTAG = LQ(LDTOP-25)
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: X coordinate of the Beam position
+  - 'off': 2
+    text: Y coordinate of the Beam position
+  - 'off': 3
+    text: Z coordinate of the Beam position
+  - 'off': 4
+    text: X size of the Beam spot (σ)
+  - 'off': 5
+    text: Y size of the Beam spot (σ)
+  - 'off': 6
+    text: Z size of the Beam spot (σ)
+  - 'off': 7
+    text: Primary vertex multiplicity and degrees of freedom
+    bits:
+    - bits: 1-8
+      text: Reconstructed primary vertex multiplicity
+    - bits: 9-16
+      text: Number of degrees of freedom of the vertex fit
+  - 'off': 8
+    text: X coordinate of the reconstructed primary vertex fit
+  - 'off': 9
+    text: Y coordinate of the reconstructed primary vertex fit
+  - 'off': 10
+    text: Z coordinate of the reconstructed primary vertex fit
+  - 'off': 11
+    text: χ² of the priamry vertex fit
+  - 'off': 12
+    text: xx element of the primary vertex covariance matrix
+  - 'off': 13
+    text: xy element of the primary vertex covariance matrix
+  - 'off': 14
+    text: yy element of the primary vertex covariance matrix
+  - 'off': 15
+    text: xz element of the primary vertex covariance matrix
+  - 'off': 16
+    text: yz element of the primary vertex covariance matrix
+  - 'off': 17
+    text: zz element of the primary vertex covariance matrix
+  - 'off': 18
+    text: B tag probability for tracks with neg. imp. parameter
+  - 'off': 19
+    text: B tag probability for tracks with pos. imp. parameter
+  - 'off': 20
+    text: B tag probability for all tracks
+  - 'off': 21
+    text: B tag hemisphere 1 probability for neg. imp. parameters
+  - 'off': 22
+    text: B tag hemisphere 2 probability for neg. imp. parameters
+  - 'off': 23
+    text: B tag hemisphere 1 probability for pos. imp. parameters
+  - 'off': 24
+    text: B tag hemisphere 2 probability for pos. imp. parameters
+  - 'off': 25
+    text: B tag hemisphere 1 probability for all tracks
+  - 'off': 26
+    text: B tag hemisphere 2 probability for all tracks
+  - 'off': 27
+    text: X component of thrust axis vector
+  - 'off': 28
+    text: Y component of thrust axis vector
+  - 'off': 29
+    text: Z component of thrust axis vector
+  - 'off': 30
+    text: Thrust value
+  - 'off': 31
+    text: Combined b-tag for the event clustered in 2 jets (given below), but using only the probability, the mass
+      of the secondary vertex and the track rapidity scaled to Sprime. For 2f physics at LEP2.
+    versions: '>=1.08'
+  - 'off': 32
+    text: '2-jet configuration (footnote 1: DURHAM jet finding algorithm): Minimum Y value for which there are 2
+      jets'
+    versions: '>=1.08'
+  - 'off': 33
+    text: Momentum P(x) for the 1st jet
+    versions: '>=1.08'
+  - 'off': 34
+    text: Momentum P(y) for the 1st jet
+    versions: '>=1.08'
+  - 'off': 35
+    text: Momentum P(z) for the 1st jet
+    versions: '>=1.08'
+  - 'off': 36
+    text: Energy for the 1st jet
+    versions: '>=1.08'
+  - 'off': 37
+    text: Momentum P(x) for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 38
+    text: Momentum P(y) for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 39
+    text: Momentum P(z) for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 40
+    text: Energy for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 41
+    text: Combined btag for the event computed as a sum on charm-like and uds-like (for Z0)
+    versions: '>=1.08'
+  - 'off': 42
+    text: Combined btag for the event computed on the 2 most b-tagged jets (for SM Higgs events)
+    versions: '>=1.08'
+  - 'off': 43
+    text: Combined btag for the event computed on all b-tagged jets (for MSSM hA events)
+    versions: '>=1.08'
+  - 'off': 44
+    text: Combined b-tag for jet 1
+    versions: '>=1.08'
+  - 'off': 45
+    text: Code identifying the variable used to b-tag jet 1
+    versions: '>=1.08'
+  - 'off': 46
+    text: Combined b-tag for jet 2
+    versions: '>=1.08'
+  - 'off': 47
+    text: Code identifying the variable used to b-tag jet 2
+    versions: '>=1.08'
+  - 'off': 48
+    text: '3-jet configuration: Minimum Y value for which there are 3 jets'
+    versions: '>=1.08'
+  - 'off': 49
+    text: Momentum P(x) for the 1st jet
+    versions: '>=1.08'
+  - 'off': 50
+    text: Momentum P(y) for the 1st jet
+    versions: '>=1.08'
+  - 'off': 51
+    text: Momentum P(z) for the 1st jet
+    versions: '>=1.08'
+  - 'off': 52
+    text: Energy for the 1st jet
+    versions: '>=1.08'
+  - 'off': 53
+    text: Momentum P(x) for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 54
+    text: Momentum P(y) for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 55
+    text: Momentum P(z) for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 56
+    text: Energy for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 57
+    text: Momentum P(x) for the 3rd jet
+    versions: '>=1.08'
+  - 'off': 58
+    text: Momentum P(y) for the 3rd jet
+    versions: '>=1.08'
+  - 'off': 59
+    text: Momentum P(z) for the 3rd jet
+    versions: '>=1.08'
+  - 'off': 60
+    text: Energy for the 3rd jet
+    versions: '>=1.08'
+  - 'off': 61
+    text: Combined btag for the event computed as a sum on charm-like and uds-like (for Z0)
+    versions: '>=1.08'
+    cond: first of the two words printed as +61
+  - 'off': 61
+    text: Combined btag for the event computed on the 2 most b-tagged jets (for SM Higgs events)
+    versions: '>=1.08'
+    cond: second of the two words printed as +61 (duplicate offset as printed)
+  - 'off': 62
+    text: Combined btag for the event computed on all b-tagged jets (for MSSM hA events)
+    versions: '>=1.08'
+  - 'off': 63
+    text: Combined b-tag for jet 1
+    versions: '>=1.08'
+  - 'off': 64
+    text: Code identifying the variable used to b-tag jet 1
+    versions: '>=1.08'
+  - 'off': 65
+    text: Combined b-tag for jet 2
+    versions: '>=1.08'
+  - 'off': 66
+    text: Code identifying the variable used to b-tag jet 2
+    versions: '>=1.08'
+  - 'off': 67
+    text: Combined b-tag for jet 3
+    versions: '>=1.08'
+  - 'off': 68
+    text: Code identifying the variable used to b-tag jet 3
+    versions: '>=1.08'
+  - 'off': 69
+    text: '4-jet configuration: Minimum Y value for which there are 4 jets'
+    versions: '>=1.08'
+  - 'off': 70
+    text: Momentum P(x) for the 1st jet
+    versions: '>=1.08'
+  - 'off': 71
+    text: Momentum P(y) for the 1st jet
+    versions: '>=1.08'
+  - 'off': 72
+    text: Momentum P(z) for the 1st jet
+    versions: '>=1.08'
+  - 'off': 73
+    text: Energy for the 1st jet
+    versions: '>=1.08'
+  - 'off': 74
+    text: Momentum P(x) for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 75
+    text: Momentum P(y) for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 76
+    text: Momentum P(z) for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 77
+    text: Energy for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 78
+    text: Momentum P(x) for the 3rd jet
+    versions: '>=1.08'
+  - 'off': 79
+    text: Momentum P(y) for the 3rd jet
+    versions: '>=1.08'
+  - 'off': 80
+    text: Momentum P(z) for the 3rd jet
+    versions: '>=1.08'
+  - 'off': 81
+    text: Energy for the 3rd jet
+    versions: '>=1.08'
+  - 'off': 82
+    text: Momentum P(x) for the 4th jet
+    versions: '>=1.08'
+  - 'off': 83
+    text: Momentum P(y) for the 4th jet
+    versions: '>=1.08'
+  - 'off': 84
+    text: Momentum P(z) for the 4th jet
+    versions: '>=1.08'
+  - 'off': 85
+    text: Energy for the 4th jet
+    versions: '>=1.08'
+  - 'off': 86
+    text: Combined btag for the event computed as a sum on charm-like and uds-like (for Z0)
+    versions: '>=1.08'
+  - 'off': 87
+    text: Combined btag for the event computed on the 2 most b-tagged jets (for SM Higgs events)
+    versions: '>=1.08'
+  - 'off': 88
+    text: Combined btag for the event computed on all b-tagged jets (for MSSM hA events)
+    versions: '>=1.08'
+  - 'off': 89
+    text: Combined b-tag for jet 1
+    versions: '>=1.08'
+  - 'off': 90
+    text: Code identifying the variable used to b-tag jet 1
+    versions: '>=1.08'
+  - 'off': 91
+    text: Combined b-tag for jet 2
+    versions: '>=1.08'
+  - 'off': 92
+    text: Code identifying the variable used to b-tag jet 2
+    versions: '>=1.08'
+  - 'off': 93
+    text: Combined b-tag for jet 3
+    versions: '>=1.08'
+  - 'off': 94
+    text: Code identifying the variable used to b-tag jet 3
+    versions: '>=1.08'
+  - 'off': 95
+    text: Combined b-tag for jet 4
+    versions: '>=1.08'
+  - 'off': 96
+    text: Code identifying the variable used to b-tag jet 4
+    versions: '>=1.08'
+  - 'off': 97
+    text: '5-jet configuration: Minimum Y value for which there are 4 jets (as printed)'
+    versions: '>=1.08'
+  - 'off': 98
+    text: Momentum P(x) for the 1st jet
+    versions: '>=1.08'
+  - 'off': 99
+    text: Momentum P(y) for the 1st jet
+    versions: '>=1.08'
+  - 'off': 100
+    text: Momentum P(z) for the 1st jet
+    versions: '>=1.08'
+  - 'off': 101
+    text: Energy for the 1st jet
+    versions: '>=1.08'
+  - 'off': 102
+    text: Momentum P(x) for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 103
+    text: Momentum P(y) for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 104
+    text: Momentum P(z) for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 105
+    text: Energy for the 2nd jet
+    versions: '>=1.08'
+  - 'off': 106
+    text: Momentum P(x) for the 3rd jet
+    versions: '>=1.08'
+  - 'off': 107
+    text: Momentum P(y) for the 3rd jet
+    versions: '>=1.08'
+  - 'off': 108
+    text: Momentum P(z) for the 3rd jet
+    versions: '>=1.08'
+  - 'off': 109
+    text: Energy for the 3rd jet
+    versions: '>=1.08'
+  - 'off': 110
+    text: Momentum P(x) for the 4th jet
+    versions: '>=1.08'
+  - 'off': 111
+    text: Momentum P(y) for the 4th jet
+    versions: '>=1.08'
+  - 'off': 112
+    text: Momentum P(z) for the 4th jet
+    versions: '>=1.08'
+  - 'off': 113
+    text: Energy for the 4th jet
+    versions: '>=1.08'
+  - 'off': 114
+    text: Momentum P(x) for the 5th jet
+    versions: '>=1.08'
+  - 'off': 115
+    text: Momentum P(y) for the 5th jet
+    versions: '>=1.08'
+  - 'off': 116
+    text: Momentum P(z) for the 5th jet
+    versions: '>=1.08'
+  - 'off': 117
+    text: Energy for the 5th jet
+    versions: '>=1.08'
+  - 'off': 118
+    text: Combined btag for the event computed as a sum on charm-like and uds-like (for Z0)
+    versions: '>=1.08'
+  - 'off': 119
+    text: Combined btag for the event computed on the 2 most b-tagged jets (for SM Higgs events)
+    versions: '>=1.08'
+  - 'off': 120
+    text: Combined btag for the event computed on all b-tagged jets (for MSSM hA events)
+    versions: '>=1.08'
+  - 'off': 121
+    text: Combined b-tag for jet 1
+    versions: '>=1.08'
+  - 'off': 122
+    text: Code identifying the variable used to b-tag jet 1
+    versions: '>=1.08'
+  - 'off': 123
+    text: Combined b-tag for jet 2
+    versions: '>=1.08'
+  - 'off': 124
+    text: Code identifying the variable used to b-tag jet 2
+    versions: '>=1.08'
+  - 'off': 125
+    text: Combined b-tag for jet 3
+    versions: '>=1.08'
+  - 'off': 126
+    text: Code identifying the variable used to b-tag jet 3
+    versions: '>=1.08'
+  - 'off': 127
+    text: Combined b-tag for jet 4
+    versions: '>=1.08'
+  - 'off': 128
+    text: Code identifying the variable used to b-tag jet 4
+    versions: '>=1.08'
+  - 'off': 129
+    text: Combined b-tag for jet 5
+    versions: '>=1.08'
+  - 'off': 130
+    text: Code identifying the variable used to b-tag jet 5
+    versions: '>=1.08'
+  - group: For the 2-jet configuration (follows word +130 and the preceding configuration blocks)
+    count: '1'
+    versions: '>=1.08'
+    words:
+    - 'off': 1
+      text: Number of secondary verteces in the configuration
+    - group: For each secondary vertex (if any)
+      count: word +1 of this block
+      words:
+      - 'off': 1
+        text: Index of the jet in which the vertex is found
+      - 'off': 2
+        text: Number of tracks fitted to the secondary vertex
+      - 'off': 3
+        text: Mass of the secondary vertex
+  - group: For the 3-jet configuration (follows word +130 and the preceding configuration blocks)
+    count: '1'
+    versions: '>=1.08'
+    words:
+    - 'off': 1
+      text: Number of secondary verteces in the configuration
+    - group: For each secondary vertex (if any)
+      count: word +1 of this block
+      words:
+      - 'off': 1
+        text: Index of the jet in which the vertex is found
+      - 'off': 2
+        text: Number of tracks fitted to the secondary vertex
+      - 'off': 3
+        text: Mass of the secondary vertex
+  - group: For the 4-jet configuration (follows word +130 and the preceding configuration blocks)
+    count: '1'
+    versions: '>=1.08'
+    words:
+    - 'off': 1
+      text: Number of secondary verteces in the configuration
+    - group: For each secondary vertex (if any)
+      count: word +1 of this block
+      words:
+      - 'off': 1
+        text: Index of the jet in which the vertex is found
+      - 'off': 2
+        text: Number of tracks fitted to the secondary vertex
+      - 'off': 3
+        text: Mass of the secondary vertex
+  - group: For the 5-jet configuration (follows word +130 and the preceding configuration blocks)
+    count: '1'
+    versions: '>=1.08'
+    words:
+    - 'off': 1
+      text: Number of secondary verteces in the configuration
+    - group: For each secondary vertex (if any)
+      count: word +1 of this block
+      words:
+      - 'off': 1
+        text: Index of the jet in which the vertex is found
+      - 'off': 2
+        text: Number of tracks fitted to the secondary vertex
+      - 'off': 3
+        text: Mass of the secondary vertex
+notes: |
+  Words +31 … +130 and the secondary-vertex blocks are printed under "Since the version 1.08"; the header (length 30) describes words +1 … +30.
+  1. (2-jet configuration) The DURHAM jet finding algorithm scheme is applied for all jet configurations.
+  The note prints +61 twice in the 3-jet configuration (first: sum on charm-like and uds-like; second: 2 most b-tagged jets), then +62 … +68; the 4-jet configuration then starts at +69. Transcribed as printed.
+  Word +97 (5-jet configuration) is printed as "Minimum Y value for which there are 4 jets" (as printed).

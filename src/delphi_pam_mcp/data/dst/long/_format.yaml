@@ -1,0 +1,485 @@
+format: long
+title: DELPHI LongDST Content
+note: DELPHI 97-148 PROG-223
+version: '1.05'
+date: '1997-08-21'
+author: Tz.Spassoff
+data: LEP1 leptonic and early LEP2 data analysis
+url: https://opendata.cern.ch/record/80507/files/longdes.pdf
+sha256: 3e4838af0b9cfc3f42aba314148c9151029612b2cc6cdbe0177d452af295cdaa
+pdf_pages: 211
+page_offset: 2
+page_offset_note: pages are printed page numbers; PDF page index = printed + 2
+toc:
+- toc: '1'
+  title: INTRODUCTION
+  page: 5
+  file: 1_INTRODUCTION.yaml
+- toc: '2'
+  title: PILOT RECORD
+  page: 15
+- toc: '2.01'
+  title: Blocklet DAS (0.0)
+  page: 15
+  file: 2.01_DAS.yaml
+- toc: '2.02'
+  title: Blocklet VERS (1.0)
+  page: 16
+  file: 2.02_VERS.yaml
+- toc: '2.03'
+  title: Blocklet NTRI (2.0)
+  page: 17
+  file: 2.03_NTRI.yaml
+- toc: '2.04'
+  title: Blocklet IDEN (7.0)
+  page: 18
+  file: 2.04_IDEN.yaml
+- toc: '2.05'
+  title: Blocklet DANA (8.0)
+  page: 21
+  file: 2.05_DANA.yaml
+- toc: '2.06'
+  title: Blocklet DANI (8.1)
+  page: 26
+  file: 2.06_DANI.yaml
+- toc: '2.07'
+  title: Blocklet DPHA (9.0)
+  page: 27
+  file: 2.07_DPHA.yaml
+- toc: '2.08'
+  title: Blocklet SAT (11.1)
+  page: 30
+  file: 2.08_SAT.yaml
+- toc: '2.09'
+  title: Blocklet VSAT (11.2)
+  page: 31
+  file: 2.09_VSAT.yaml
+- toc: '2.10'
+  title: Blocklet TRIG (12.0)
+  page: 32
+  file: 2.10_TRIG.yaml
+- toc: '2.11'
+  title: Blocklet TRGR (12.1)
+  page: 34
+  file: 2.11_TRGR.yaml
+- toc: '2.12'
+  title: Blocklet DETV (13.4)
+  page: 35
+  file: 2.12_DETV.yaml
+- toc: '2.13'
+  title: Blocklet DETI (13.4000)
+  page: 36
+  file: 2.13_DETI.yaml
+- toc: '2.14'
+  title: Blocklet DETP (13.5000)
+  page: 39
+  file: 2.14_DETP.yaml
+- toc: '2.15'
+  title: Blocklet LEP (14.0)
+  page: 40
+  file: 2.15_LEP.yaml
+- toc: '2.16'
+  title: Blocklet TAG (15.0)
+  page: 42
+  file: 2.16_TAG.yaml
+- toc: '3'
+  title: DATA RECORD
+  page: 43
+- toc: '3.01'
+  title: DTOP BANK
+  page: 43
+  file: 3.01_DTOP.yaml
+- toc: '3.02'
+  title: DFIX BANK
+  page: 47
+  file: 3.02_DFIX.yaml
+- toc: '3.03'
+  title: PV BANK
+  page: 48
+  file: 3.03_PV.yaml
+- toc: '3.04'
+  title: PA BANK
+  page: 51
+  file: 3.04_PA.yaml
+- toc: 3.04.01
+  title: PA extra-module MAIN(0)
+  page: 56
+  file: 3.04.01_MAIN.yaml
+- toc: 3.04.02
+  title: PA extra-module CCAL(1)
+  page: 59
+  file: 3.04.02_CCAL.yaml
+- toc: 3.04.03
+  title: PA extra-module EMCA(2)
+  page: 60
+  file: 3.04.03_EMCA.yaml
+- toc: 3.04.04
+  title: PA extra-module HCAL(3)
+  page: 61
+  file: 3.04.04_HCAL.yaml
+- toc: 3.04.05
+  title: PA extra-module MU(4)
+  page: 62
+  file: 3.04.05_MU.yaml
+- toc: 3.04.06
+  title: PA extra-module EL(5)
+  page: 64
+  file: 3.04.06_EL.yaml
+- toc: 3.04.07
+  title: PA extra-module MRIC(6)
+  page: 66
+  file: 3.04.07_MRIC.yaml
+- toc: 3.04.08
+  title: PA extra-module MTPC(7)
+  page: 75
+  file: 3.04.08_MTPC.yaml
+- toc: 3.04.09
+  title: PA extra-module TRAC(8)
+  page: 78
+  file: 3.04.09_TRAC.yaml
+- toc: 3.04.10
+  title: PA extra-module TOF(9)
+  page: 79
+  file: 3.04.10_TOF.yaml
+- toc: 3.04.11
+  title: PA extra-module TDHA(11)
+  page: 80
+  file: 3.04.11_TDHA.yaml
+- toc: 3.04.12
+  title: PA extra-module TEID(12)
+  page: 81
+  file: 3.04.12_TEID.yaml
+- toc: 3.04.13
+  title: PA extra-module TETP(13)
+  page: 83
+  file: 3.04.13_TETP.yaml
+- toc: 3.04.14
+  title: PA extra-module TEOD(14)
+  page: 85
+  file: 3.04.14_TEOD.yaml
+- toc: 3.04.15
+  title: PA extra-module TEFA(15)
+  page: 87
+  file: 3.04.15_TEFA.yaml
+- toc: 3.04.16
+  title: PA extra-module TEFB(16)
+  page: 89
+  file: 3.04.16_TEFB.yaml
+- toc: 3.04.17
+  title: PA extra-module TDID(17)
+  page: 91
+  file: 3.04.17_TDID.yaml
+- toc: 3.04.18
+  title: PA extra-module SAT(18)
+  page: 92
+  file: 3.04.18_SAT.yaml
+- toc: 3.04.19
+  title: PA extra-module STIC(19)
+  page: 93
+  file: 3.04.19_STIC.yaml
+- toc: 3.04.20
+  title: PA extra-module TRAX(20)
+  page: 96
+  file: 3.04.20_TRAX.yaml
+- toc: 3.04.21
+  title: PA extra-module TERF(21)
+  page: 97
+  file: 3.04.21_TERF.yaml
+- toc: 3.04.22
+  title: PA extra-module EMNC(22)
+  page: 99
+  file: 3.04.22_EMNC.yaml
+- toc: 3.04.23
+  title: PA extra-module HCNC(23)
+  page: 101
+  file: 3.04.23_HCNC.yaml
+- toc: 3.04.24
+  title: PA extra-module MUID(24)
+  page: 102
+  file: 3.04.24_MUID.yaml
+- toc: 3.04.25
+  title: PA extra-module ELID(25)
+  page: 106
+  file: 3.04.25_ELID.yaml
+- toc: 3.04.26
+  title: PA extra-module HAID(26)
+  page: 108
+  file: 3.04.26_HAID.yaml
+- toc: 3.04.27
+  title: PA extra-module MUFI(27)
+  page: 112
+  file: 3.04.27_MUFI.yaml
+- toc: 3.04.28
+  title: PA extra-module ELTR(28)
+  page: 114
+  file: 3.04.28_ELTR.yaml
+- toc: 3.04.29
+  title: PA extra-module ODHI(29)
+  page: 115
+  file: 3.04.29_ODHI.yaml
+- toc: 3.04.30
+  title: PA extra-module PHOT(30)
+  page: 116
+  file: 3.04.30_PHOT.yaml
+- toc: 3.04.31
+  title: PA extra-module OTRK(31)
+  page: 118
+  file: 3.04.31_OTRK.yaml
+- toc: 3.04.32
+  title: PA extra-module NMUS(32)
+  page: 120
+  file: 3.04.32_NMUS.yaml
+- toc: 3.04.33
+  title: PA extra-module SSTC(33)
+  page: 122
+  file: 3.04.33_SSTC.yaml
+- toc: 3.04.34
+  title: PA extra-module HCRO(34)
+  page: 123
+  file: 3.04.34_HCRO.yaml
+- toc: 3.04.35
+  title: PA extra-module TEST(41)
+  page: 124
+  file: 3.04.35_TEST.yaml
+- toc: 3.04.36
+  title: PA extra-module TEVF(42)
+  page: 126
+  file: 3.04.36_TEVF.yaml
+- toc: '3.05'
+  title: SH BANK(3)
+  page: 128
+  file: 3.05_SH.yaml
+- toc: '3.06'
+  title: INITIAL e+e− BANK(4)
+  page: 129
+  file: 3.06_INITIAL_EE.yaml
+- toc: '3.07'
+  title: FINAL e+e− BANK(5)
+  page: 130
+  file: 3.07_FINAL_EE.yaml
+- toc: '3.08'
+  title: l l̄ / q q̄ BANK(6)
+  page: 131
+  file: 3.08_LLBAR_QQBAR.yaml
+- toc: '3.09'
+  title: TE BANK(7)
+  page: 132
+  file: 3.09_TE.yaml
+- toc: '3.10'
+  title: VD ponts BANK(9)
+  page: 133
+  file: 3.10_VD_ponts.yaml
+- toc: '3.11'
+  title: Unassociated TE BANK(10)
+  page: 135
+  file: 3.11_Unassociated_TE.yaml
+- toc: 3.11.01
+  title: ID unassociated TE BANK
+  page: 136
+  file: 3.11.01_ID_unassociated_TE.yaml
+- toc: 3.11.02
+  title: TOF unassociated TE BANK
+  page: 138
+  file: 3.11.02_TOF_unassociated_TE.yaml
+- toc: 3.11.03
+  title: HOF unassociated TE BANK
+  page: 140
+  file: 3.11.03_HOF_unassociated_TE.yaml
+- toc: '3.12'
+  title: OD timing BANK(11)
+  page: 142
+  file: 3.12_OD_timing.yaml
+- toc: '3.13'
+  title: VSAT results BANK(12)
+  page: 143
+  file: 3.13_VSAT_results.yaml
+- toc: '3.14'
+  title: Ambiguous shower BANK(13)
+  page: 145
+  file: 3.14_Ambiguous_shower.yaml
+- toc: '3.15'
+  title: HPC trigger BANK(14)
+  page: 146
+  file: 3.15_HPC_trigger.yaml
+- toc: '3.16'
+  title: CCA BANK(15)
+  page: 147
+  file: 3.16_CCA.yaml
+- toc: '3.17'
+  title: HPC clusters BANK(16)
+  page: 149
+  file: 3.17_HPC_clusters.yaml
+- toc: '3.18'
+  title: JET BANK(17)
+  page: 150
+  file: 3.18_JET.yaml
+- toc: '3.19'
+  title: HCAL cathode readout BANK(18)
+  page: 152
+  file: 3.19_HCAL_cathode_readout.yaml
+- toc: '3.20'
+  title: STRAW timing BANK(19)
+  page: 153
+  file: 3.20_STRAW_timing.yaml
+- toc: '3.21'
+  title: STIC trigger BANK(20)
+  page: 154
+  file: 3.21_STIC_trigger.yaml
+- toc: '3.22'
+  title: μVD HITS BANK(21)
+  page: 156
+  file: 3.22_VD_HITS.yaml
+- toc: '3.23'
+  title: V0ID BANK(22)
+  page: 157
+  file: 3.23_V0ID.yaml
+- toc: '3.24'
+  title: Unassociated TE BANK(23)
+  page: 159
+  file: 3.24_Unassociated_TE.yaml
+- toc: '3.25'
+  title: PXPC BANK(24)
+  page: 160
+  file: 3.25_PXPC.yaml
+- toc: '3.26'
+  title: B TAGGING BANK(25)
+  page: 161
+  file: 3.26_B_TAGGING.yaml
+- toc: '3.27'
+  title: NTRK BANK(26)
+  page: 162
+  file: 3.27_NTRK.yaml
+- toc: '3.28'
+  title: V0TK BANK(27)
+  page: 164
+  file: 3.28_V0TK.yaml
+- toc: '3.29'
+  title: PVS BANK(28)
+  page: 165
+  file: 3.29_PVS.yaml
+- toc: '3.30'
+  title: STSH BANK(29)
+  page: 166
+  file: 3.30_STSH.yaml
+- toc: '3.31'
+  title: EFLO BANK(30)
+  page: 169
+  file: 3.31_EFLO.yaml
+- toc: '3.32'
+  title: DSTR BANK(31)
+  page: 171
+  file: 3.32_DSTR.yaml
+- toc: '3.33'
+  title: RICH photon BANKS(41)
+  page: 173
+  file: 3.33_RICH_photon.yaml
+- toc: 3.33.01
+  title: RIFA BANK
+  page: 173
+  file: 3.33.01_RIFA.yaml
+- toc: 3.33.02
+  title: RIBA BANK
+  page: 174
+  file: 3.33.02_RIBA.yaml
+- toc: 3.33.03
+  title: RIBC BANK
+  page: 175
+  file: 3.33.03_RIBC.yaml
+- toc: 3.33.04
+  title: RIFC BANK
+  page: 176
+  file: 3.33.04_RIFC.yaml
+- toc: '3.34'
+  title: PXTD BANK(42)
+  page: 177
+  file: 3.34_PXTD.yaml
+- toc: '3.35'
+  title: STTD BANK(43)
+  page: 178
+  file: 3.35_STTD.yaml
+- toc: A
+  title: SOR and BOF STATUS
+  page: 179
+- toc: A.1
+  title: SOR and BOF Pilot Record
+  page: 179
+- toc: A.1.01
+  title: Blocklet DAS(0.0)
+  page: 179
+  file: A.1.01_DAS.yaml
+- toc: B
+  title: SOS STATUS
+  page: 181
+- toc: B.1
+  title: SOS Pilot Record
+  page: 182
+- toc: B.1.01
+  title: Blocklet DAS(0.0)
+  page: 182
+  file: B.1.01_DAS.yaml
+- toc: B.2
+  title: SOS Data Record
+  page: 183
+- toc: B.2.01
+  title: TOP BANK
+  page: 183
+  file: B.2.01_TOP.yaml
+- toc: B.2.02
+  title: RUN BANK
+  page: 184
+  file: B.2.02_RUN.yaml
+- toc: B.2.03
+  title: GEN BANK
+  page: 187
+  file: B.2.03_GEN.yaml
+- toc: B.2.04
+  title: GMOD BANK
+  page: 188
+  file: B.2.04_GMOD.yaml
+- toc: B.2.05
+  title: BEAM BANK
+  page: 194
+  file: B.2.05_BEAM.yaml
+- toc: B.2.06
+  title: FRAG BANK
+  page: 195
+  file: B.2.06_FRAG.yaml
+- toc: B.2.07
+  title: SHOR BANK
+  page: 197
+  file: B.2.07_SHOR.yaml
+- toc: B.2.08
+  title: GUSR BANK
+  page: 198
+  file: B.2.08_GUSR.yaml
+- toc: B.2.09
+  title: SIM BANK
+  page: 199
+  file: B.2.09_SIM.yaml
+- toc: B.2.10
+  title: TRK BANK
+  page: 200
+  file: B.2.10_TRK.yaml
+- toc: B.2.11
+  title: DETG BANK
+  page: 201
+  file: B.2.11_DETG.yaml
+- toc: B.2.12
+  title: DETC BANK
+  page: 203
+  file: B.2.12_DETC.yaml
+- toc: B.2.13
+  title: MSIM BANK
+  page: 205
+  file: B.2.13_MSIM.yaml
+- toc: B.2.14
+  title: MSTP BANK
+  page: 206
+  file: B.2.14_MSTP.yaml
+- toc: B.3
+  title: EOS Pilot Record (no TOC entry in the note)
+  page: 207
+- toc: B.3.01
+  title: Blocklet DAS(0.0)
+  page: 207
+  file: B.3.01_DAS.yaml

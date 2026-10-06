@@ -1,0 +1,51 @@
+format: long
+toc: "3.19"
+kind: bank
+name: HCAL_CATHODE_READOUT
+title: "HCAL cathode readout BANK"
+id: "-18"
+parent: DTOP
+pages: [152]
+access: "Link LKTUB = LQ(LDTOP-18); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "1I −B"
+  length: "N"
+  link: "LKTUB = LQ(LDTOP-18)"
+variants:
+  - words:
+      - {off: 1, text: "Number of tube hits N_h in the event (Packed information of HCAL tube cathode readout)"}
+      - group: "For each tube hit"
+        count: "N_h (word +1)"
+        words:
+          - off: 1
+            text: "Tube identifier"
+            bits:
+              - {bits: "1-7", text: "Module number"}
+              - {bits: "8-12", text: "Plane number"}
+              - {bits: "13-16", text: "Tube number"}
+              - {bits: "17-20", text: "Cluster number"}
+          - off: 2
+            text: "Coordinates of tube center (in Delphi frame)"
+            bits:
+              - {bits: "1-16", text: "R(cm)×100 in the barrel; D(cm)×100 in the end caps (D is the distance with sign from the module axis)"}
+              - {bits: "17-32", text: "φ×10000"}
+      - group: "Packed information of HCAL anode readout"
+        count: "1; follows the tube hits: off n here is word +2N_h+1+n"
+        words:
+          - {off: 1, text: "Number of words N_a with anode read-out information (word +2N_h+2)"}
+          - group: "For each two modules"
+            count: "N_a; first word is word +2N_h+3"
+            words:
+              - off: 1
+                text: "Anode read-out timing"
+                bits:
+                  - {bits: "1-8", text: "Module number"}
+                  - {bits: "9-16", text: "Time in ADC units"}
+                  - {bits: "17-24", text: "Module number"}
+                  - {bits: "25-32", text: "Time in ADC units"}
+      - group: "Word +2N_h+N_a+3"
+        count: "1; off 1 here is word +2N_h+N_a+3"
+        words:
+          - {off: 1, text: "Length of the next information module (if any) or 0"}

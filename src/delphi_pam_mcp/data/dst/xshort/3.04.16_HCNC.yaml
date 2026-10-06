@@ -1,0 +1,42 @@
+format: xshort
+toc: 3.04.16
+kind: pa_module
+name: HCNC
+title: PA extra-module HCNC(23)
+id: '23'
+parent: PA
+pages:
+- 81
+access: L = LPHPA('HCNC', LPA, 0); word +n is Q(L+n)
+header:
+  length: variable
+variants:
+- versions: <=1.06
+  words:
+  - 'off': 1
+    text: Label of the module ( =23 )
+  - 'off': 2
+    text: Number of associated shower
+  - group: For each shower
+    count: word +2 (Number of associated shower)
+    words:
+    - 'off': 1
+      text: Energy of the shower
+    - 'off': 2
+      text: X coordinate of the shower
+    - 'off': 3
+      text: Y coordinate of the shower
+    - 'off': 4
+      text: Z coordinate of the shower
+    - 'off': 5
+      text: Number of layers hit in this shower
+    - group: For each layer
+      count: word +5 of the shower (Number of layers hit in this shower)
+      words:
+      - 'off': 1
+        text: Energy deposited in the layer
+      - 'off': 2
+        text: Number of active channels in the layer + 1000 × layer number
+notes: 'The page is headed ''Up to the version 1.06''.
+
+  '

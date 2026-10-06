@@ -1,0 +1,37 @@
+format: long
+toc: "3.17"
+kind: bank
+name: HPC_CLUSTERS
+title: "HPC clusters BANK"
+id: "-16"
+parent: DTOP
+pages: [149]
+access: "Link LTUB = LQ(LDTOP-16); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "2I −B"
+  length: "3N_c+2"
+  link: "LTUB = LQ(LDTOP-16)"
+variants:
+  - words:
+      - {off: 1, text: "Clobal word count (Unassociated HPC cluster information)"}
+      - {off: 2, text: "Number of unassociated HPC clusters N_c in the event"}
+      - group: "For each cluster"
+        count: "N_c (word +2)"
+        words:
+          - off: 1
+            text: "Layer and energy (bitted word)"
+            bits:
+              - {bits: "1-6", text: "Layer number"}
+              - {bits: "8-12", text: "Energy (GeV)×1000"}
+          - off: 2
+            text: "φ and radius (bitted word)"
+            bits:
+              - {bits: "1-12", text: "φ (rad) of the cluster"}
+              - {bits: "13-20", text: "Cluster radius R (cm)"}
+          - off: 3
+            text: "σz and Z (bitted word)"
+            bits:
+              - {bits: "1-8", text: "σ_z of the cluster"}
+              - {bits: "9-32", text: "Z coordinate of the cluster"}

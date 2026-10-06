@@ -1,0 +1,64 @@
+format: long
+toc: "3.18"
+kind: bank
+name: JET
+title: "JET BANK"
+id: "-17"
+parent: DTOP
+pages: [150, 151]
+access: "Link LDJET = LQ(LDTOP-17); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "−I"
+  length: "N^w_jet"
+  link: "LDJET = LQ(LDTOP-17)"
+variants:
+  - words:
+      - {off: 1, text: "Wordcount N^w_jet (variable)"}
+      - off: 2
+        text: "Identifier and error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (1)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (0)"}
+      - {off: 4, text: "Number N_jet of reconstructed jets"}
+      - {off: 5, text: "Number N_e of e± with energy > 2 GeV"}
+      - {off: 6, text: "Number N_μ of μ± with energy > 3 GeV"}
+      - {off: 7, text: "Number N_γ of γ's with energy > 8 GeV"}
+      - {off: 8, text: "Number N_π of π± with energy > 8 GeV"}
+      - {off: 9, text: "Number N_K of K± with energy > 5 GeV"}
+      - {off: 10, text: "Number N_p of p/p̄ with energy > 5 GeV"}
+      - {off: 11, text: "Number N_KS of K0_S with energy > 5 GeV"}
+      - {off: 12, text: "Number N_KL of n/n̄ or K0_L with energy > 10 GeV"}
+      - {off: 13, text: "Number N^S_PV of secondary vertices"}
+      - {off: 14, text: "Pointer to the JET area"}
+      - {off: 15, text: "Pointer to the TRACK area"}
+      - {off: 16, text: "Pointer to the VERTEX area"}
+      - group: "For each reconstructed jet"
+        count: "N_jet (word +4)"
+        words:
+          - {off: 1, text: "Effective mass of the jet (in MeV/c²)"}
+          - {off: 2, text: "Px of the jet (in MeV/c)"}
+          - {off: 3, text: "Py of the jet (in MeV/c)"}
+          - {off: 4, text: "Pz of the jet (in MeV/c)"}
+      - group: "For each track"
+        count: "N_e + N_μ + N_γ + N_π + N_K + N_p + N_KS + N_KL"
+        words:
+          - {off: 1, text: "Mass code of the track"}
+          - {off: 2, text: "Px of the track"}
+          - {off: 3, text: "Py of the track"}
+          - {off: 4, text: "Pz of the track"}
+          - {off: 5, text: "Parent jet number"}
+          - {off: 6, text: "Mass identification code (1 byte per mass assignement)"}
+      - group: "For each secondary vertex"
+        count: "N^S_PV (word +13)"
+        words:
+          - {off: 1, text: "Mass code of the origin track"}
+          - {off: 2, text: "X of the vertex"}
+          - {off: 3, text: "Y of the vertex"}
+          - {off: 4, text: "Z of the vertex"}
+          - {off: 5, text: "Distance to the primary vertex"}
+          - {off: 6, text: "Error on the distance"}
+notes: |
+  The last word of the bank, word +N^w_jet, repeats the wordcount N^w_jet (variable).

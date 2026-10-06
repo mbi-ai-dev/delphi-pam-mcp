@@ -1,0 +1,68 @@
+format: short
+toc: "3.18"
+kind: bank
+name: EFLO
+title: "EFLO BANK(30)"
+id: "-30"
+parent: DTOP
+pages: [87, 88]
+access: "Link LEFLO = LQ(LDTOP-30); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "-F"
+  length: "N"
+  link: "Link LEFLO = LQ(LDTOP-30)"
+variants:
+  - versions: all
+    words:
+      - group: "Global variables for the event"
+        words:
+          - {off: 1, text: "Number of global event words"}
+          - {off: 2, text: "Normally computed total energy"}
+          - {off: 3, text: "Total energy where jet energies are forced to E_beam"}
+          - {off: 4, text: "Total energy at less than 40° to the beam pipe"}
+          - {off: 5, text: "Missing energy"}
+          - {off: 6, text: "Angle wrt the beam of thrust (in degrees)"}
+          - {off: 7, text: "Total unassociated elm. energy in the event"}
+          - {off: 8, text: "Total unassociated had. energy in the event"}
+          - {off: 9, text: "Had. energy excess in charged showers"}
+          - {off: 10, text: "Elm. energy excess in charged showers"}
+          - {off: 11, text: "Total energy excess in charged showers"}
+          - {off: 12, text: "Estimate of energy in FCA/FCB"}
+          - {off: 13, text: "Total charged energy"}
+          - {off: 14, text: "M²_missing restricted to select \"good\" events"}
+          - {off: 15, text: "Thrust"}
+      - group: "Jet analysis"
+        words:
+          - {off: 1, text: "Number of jets found + 100 × number of words per jet"}
+          - group: "For each jet"
+            count: "number of jets (word +1 of Jet analysis)"
+            words:
+              - {off: 1, text: "Multiplicity (including neutrals)"}
+              - {off: 2, text: "Momentum in x direction, in GeV/c"}
+              - {off: 3, text: "Momentum in y direction, in GeV/c"}
+              - {off: 4, text: "Momentum in z direction, in GeV/c"}
+              - {off: 5, text: "Energy, in GeV"}
+              - {off: 6, text: "Invariant mass, in GeV/c²"}
+              - {off: 7, text: "Elm. shower energy, in GeV"}
+              - {off: 8, text: "Had. shower energy, in GeV"}
+      - group: "JETSET-like track information"
+        words:
+          - {off: 1, text: "Number of charged tracks + 1000 × number of showers + 1000000 × number of Elephant neutral tracks"}
+          - {off: 2, text: "Number of words per track"}
+          - group: "For each track"
+            count: "number of tracks (word +1 of JETSET-like track information)"
+            words:
+              - {off: 1, text: "Px, momentum in the x direction, in GeV/c"}
+              - {off: 2, text: "Py, momentum in the y direction, in GeV/c"}
+              - {off: 3, text: "Pz, momentum in the z direction, in GeV/c"}
+              - {off: 4, text: "E, energy, in GeV"}
+              - {off: 5, text: "m, mass, in GeV/c²"}
+              - {off: 6, text: "Electromagnetic energy of the track"}
+              - {off: 7, text: "Hadronic energy of the track"}
+              - {off: 8, text: "charge (Delphi convention)"}
+notes: |
+  DATA CONTENT: Energy flow information. The three sections (global variables, jet analysis,
+  JETSET-like track information) each restart their numbering at +1 and follow one another.
+  The JETSET-like word +1 is printed with a trailing "+" after the last term.

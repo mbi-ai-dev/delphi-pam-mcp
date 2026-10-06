@@ -1,0 +1,39 @@
+format: long
+toc: "3.20"
+kind: bank
+name: STRAW_TIMING
+title: "STRAW timing BANK"
+id: "-19"
+parent: DTOP
+pages: [153]
+access: "Link LTIST = LQ(LDTOP-19); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "−B"
+  length: "N"
+  link: "LTIST = LQ(LDTOP-19)"
+variants:
+  - words:
+      - {off: 1, text: "Number of words N_w"}
+      - off: 2
+        text: "T0 and nominal BCO time (bitted word)"
+        bits:
+          - {bits: "1-16", text: "T0 to be used in the STRAW analysis"}
+          - {bits: "17-32", text: "Nominal time value of BCO signal expected in STRAW"}
+      - off: 3
+        text: "Actual BCO time (bitted word)"
+        bits:
+          - {bits: "1-16", text: "Actual time value of BCO signal in STRAW in this event"}
+          - {bits: "17-32", text: "Not used"}
+      - {off: 4, text: "Number of hits N_h"}
+      - group: "For each hit"
+        count: "N_h (word +4)"
+        words:
+          - off: 1
+            text: "Hit (bitted word)"
+            bits:
+              - {bits: "1-13", text: "10×(Drift time + 1450) after T0 and pedestal substraction"}
+              - {bits: "14-19", text: "Not used"}
+              - {bits: "20", text: "Tag bit"}
+              - {bits: "21-32", text: "Sector + 20×(Cell + 32×Layer)"}

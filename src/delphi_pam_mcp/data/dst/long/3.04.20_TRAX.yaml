@@ -1,0 +1,38 @@
+format: long
+toc: "3.04.20"
+kind: pa_module
+name: TRAX
+title: "PA extra-module TRAX(20)"
+id: "20"
+parent: PA
+pages: [96]
+access: "L = LPHPA('TRAX', LPA, 0); word +n is Q(L+n)"
+header:
+  length: "variable"
+variants:
+  - words:
+      - {off: 1, text: "Label of the module (=20)"}
+      - {off: 2, text: "Total number of extrapolation points"}
+      - group: "For each extrapolation point"
+        count: "Total number of extrapolation points (word +2)"
+        words:
+          - {off: 1, text: "Number of words for the point"}
+          - {off: 2, text: "Detector identifier"}
+          - off: 3
+            text: "Track measurement code"
+            values: {0: "plane reference surface", 1: "cylinder reference surface"}
+          - {off: 4, text: "Coordinate 1: Rref or X (of the extrapolation point)"}
+          - {off: 5, text: "Coordinate 2: RΦ or Y (of the extrapolation point)"}
+          - {off: 6, text: "Coordinate 3: Z or Zref (of the extrapolation point)"}
+          - {off: 7, text: "θ angle (of the track)"}
+          - {off: 8, text: "φ angle (of the track)"}
+          - {off: 9, text: "1/p (of the track). This quantity has the sign of the geometric curvature measured from inside to outside the detector."}
+          - {off: 10, to: 24, text: "Covariance matrix element 1 … 15"}
+notes: |
+  The covariance matrix contains 15 elements corresponding to the 5 parameters of the track.
+  The order is (in case of plane ref. surface read x,y instead of RΦ,z):
+    D(RΦ, RΦ)
+    C(RΦ, z)    D(z, z)
+    C(RΦ, θ)    C(z, θ)    D(θ, θ)
+    C(RΦ, φ)    C(z, φ)    C(θ, φ)    D(φ, φ)
+    C(RΦ, 1/p)  C(z, 1/p)  C(θ, 1/p)  C(φ, 1/p)  D(1/p, 1/p)

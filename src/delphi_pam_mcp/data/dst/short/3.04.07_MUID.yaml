@@ -1,0 +1,198 @@
+format: short
+toc: 3.04.07
+kind: pa_module
+name: MUID
+title: PA extra-module MUID(24)
+id: '24'
+parent: PA
+pages:
+- 48
+- 49
+- 50
+- 51
+access: L = LPHPA('MUID', LPA, 0); word +n is Q(L+n)
+header:
+  length: variable
+variants:
+- versions: <=1.04
+  words:
+  - 'off': 1
+    text: Label of the module ( =24 )
+  - 'off': 2
+    text: Global tag (bitted word)
+    bits:
+    - bits: '1'
+      text: = 1 if very loose refit
+    - bits: '2'
+      text: = 1 if loose and standard refit
+    - bits: '3'
+      text: = 1 if tight refit
+    - bits: '4'
+      text: = 1 if very loose tag
+    - bits: '5'
+      text: = 1 if loose tag
+    - bits: '6'
+      text: = 1 if standard tag
+    - bits: '7'
+      text: = 1 if tight tag
+  - group: Very loose refit information (always present)
+    count: always present
+    words:
+    - 'off': 1
+      text: Hit pattern (bit 8 set if MUB, unset if MUF)
+    - 'off': 2
+      text: Global χ²
+    - 'off': 3
+      text: Hit pattern with inefficiencies (different from 1. for Monte Carlo)
+    - 'off': 4
+      text: Hit pattern with ambiguities
+    - 'off': 5
+      text: R / x (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+    - 'off': 6
+      text: Rφ / y (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+    - 'off': 7
+      text: z (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+    - 'off': 8
+      text: θ (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+    - 'off': 9
+      text: φ (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+  - group: Loose and standard refit information (if bit 2 set)
+    count: if bit 2 of word +2 set
+    words:
+    - 'off': 1
+      text: Hit pattern (bit 8 set if MUB, unset if MUF)
+    - 'off': 2
+      text: Global χ²
+    - 'off': 3
+      text: Extrapolation χ²
+    - 'off': 4
+      text: Global azimuthal χ²
+    - 'off': 5
+      text: Extrapolation azimuthal χ²
+    - 'off': 6
+      text: Extrapolation polar χ²
+    - 'off': 7
+      text: R / x (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+    - 'off': 8
+      text: Rφ / y (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+    - 'off': 9
+      text: z (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+    - 'off': 10
+      text: θ (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+    - 'off': 11
+      text: φ (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+  - group: Tight refit information (if bit 3 set)
+    count: if bit 3 of word +2 set
+    words:
+    - 'off': 1
+      text: Hit pattern (bit 8 set if MUB, unset if MUF)
+    - 'off': 2
+      text: Global χ²
+    - 'off': 3
+      text: Extrapolation χ²
+    - 'off': 4
+      text: R / x (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+    - 'off': 5
+      text: Rφ / y (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+    - 'off': 6
+      text: z (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+    - 'off': 7
+      text: θ (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+    - 'off': 8
+      text: φ (Position and direction of the fitted track in MUB/MUF at the inner MUC layer)
+- versions: '>=1.05'
+  words:
+  - 'off': 1
+    text: Label of the module ( =24 )
+  - 'off': 2
+    text: Global tag (bitted word)
+    bits:
+    - bits: '1'
+      text: = 1 if very loose refit
+    - bits: '2'
+      text: = 1 if loose and standard refit
+    - bits: '3'
+      text: = 1 if tight refit
+    - bits: '4'
+      text: = 1 if very loose tag
+    - bits: '5'
+      text: = 1 if loose tag
+    - bits: '6'
+      text: = 1 if standard tag
+    - bits: '7'
+      text: = 1 if tight tag
+  - group: Very loose refit information (always present)
+    count: always present
+    words:
+    - 'off': 1
+      text: Hit pattern (bit 9 set if MUB, bit 10 set if MUF, neither if SMC)
+    - 'off': 2
+      text: Global χ²
+    - 'off': 3
+      text: Hit pattern with inefficiencies (different from 1. for Monte Carlo)
+    - 'off': 4
+      text: Hit pattern with ambiguities
+    - 'off': 5
+      text: R / x (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+    - 'off': 6
+      text: Rφ / y (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+    - 'off': 7
+      text: z (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+    - 'off': 8
+      text: θ (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+    - 'off': 9
+      text: φ (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+  - group: Loose and standard refit information (if bit 2 set)
+    count: if bit 2 of word +2 set
+    words:
+    - 'off': 1
+      text: Hit pattern (bit 9 set if MUB, bit 10 set if MUF, neither if SMC)
+    - 'off': 2
+      text: Global χ²
+    - 'off': 3
+      text: Extrapolation χ²
+    - 'off': 4
+      text: Global azimuthal χ²
+    - 'off': 5
+      text: Extrapolation azimuthal χ²
+    - 'off': 6
+      text: Extrapolation polar χ²
+    - 'off': 7
+      text: R / x (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+    - 'off': 8
+      text: Rφ / y (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+    - 'off': 9
+      text: z (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+    - 'off': 10
+      text: θ (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+    - 'off': 11
+      text: φ (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+  - group: Tight refit information (if bit 3 set)
+    count: if bit 3 of word +2 set
+    words:
+    - 'off': 1
+      text: Hit pattern (bit 9 set if MUB, bit 10 set if MUF, neither if SMC)
+    - 'off': 2
+      text: Global χ²
+    - 'off': 3
+      text: Extrapolation χ²
+    - 'off': 4
+      text: R / x (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+    - 'off': 5
+      text: Rφ / y (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+    - 'off': 6
+      text: z (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+    - 'off': 7
+      text: θ (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+    - 'off': 8
+      text: φ (Position and direction of the fitted track in MUB/MUF/SMC at the inner MUC layer)
+  - group: Unassociated TE information
+    count: Unassociated TE information
+    words:
+    - 'off': 1
+      text: Unassociated TE word
+notes: 'Pages 48-49 are headed "Up to the version 1.04", pages 50-51 "Since the version 1.05".
+
+  The refit blocks follow word +2 in the order printed; offsets restart at +1 in each block.
+
+  '

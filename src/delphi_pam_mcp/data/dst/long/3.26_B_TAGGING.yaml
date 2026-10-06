@@ -1,0 +1,51 @@
+format: long
+toc: "3.26"
+kind: bank
+name: B_TAGGING
+title: "B tagging BANK"
+id: "-25"
+parent: DTOP
+pages: [161]
+access: "Link LBTAG = LQ(LDTOP-25); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "−F"
+  length: "30"
+  link: "LBTAG = LQ(LDTOP-25)"
+variants:
+  - words:
+      - {off: 1, text: "X coordinate of the Beam position"}
+      - {off: 2, text: "Y coordinate of the Beam position"}
+      - {off: 3, text: "Z coordinate of the Beam position"}
+      - {off: 4, text: "X size of the the Beam spot (σ)"}
+      - {off: 5, text: "Y size of the the Beam spot (σ)"}
+      - {off: 6, text: "Z size of the the Beam spot (σ)"}
+      - off: 7
+        text: "Primary vertex multiplicity and degrees of freedom (bitted word)"
+        bits:
+          - {bits: "1-8", text: "Reconstructed primary vertex multiplicity"}
+          - {bits: "9-16", text: "Number of degrees of freedom of the vertex fit"}
+      - {off: 8, text: "X coordinate of the reconstructed primary vertex fit"}
+      - {off: 9, text: "Y coordinate of the reconstructed primary vertex fit"}
+      - {off: 10, text: "Z coordinate of the reconstructed primary vertex fit"}
+      - {off: 11, text: "χ² of the priamry vertex fit"}
+      - {off: 12, text: "xx element of primary vertex covariance matrix"}
+      - {off: 13, text: "xy element of primary vertex covariance matrix"}
+      - {off: 14, text: "yy element of primary vertex covariance matrix"}
+      - {off: 15, text: "xz element of primary vertex covariance matrix"}
+      - {off: 16, text: "yz element of primary vertex covariance matrix"}
+      - {off: 17, text: "zz element of primary vertex covariance matrix"}
+      - {off: 18, text: "B tag probability for tracks with neg. imp. parameter"}
+      - {off: 19, text: "B tag probability for tracks with pos. imp. parameter"}
+      - {off: 20, text: "B tag probability for all tracks"}
+      - {off: 21, text: "B tag hemisphere 1 probability for neg. imp. parameters"}
+      - {off: 22, text: "B tag hemisphere 2 probability for neg. imp. parameters"}
+      - {off: 23, text: "B tag hemisphere 1 probability for pos. imp. parameters"}
+      - {off: 24, text: "B tag hemisphere 2 probability for pos. imp. parameters"}
+      - {off: 25, text: "B tag hemisphere 1 probability for all tracks"}
+      - {off: 26, text: "B tag hemisphere 2 probability for all tracks"}
+      - {off: 27, text: "X component of thrust axis vector"}
+      - {off: 28, text: "Y component of thrust axis vector"}
+      - {off: 29, text: "Z component of thrust axis vector"}
+      - {off: 30, text: "Thrust value"}

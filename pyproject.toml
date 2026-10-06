@@ -1,0 +1,32 @@
+[project]
+name = "delphi-pam-mcp"
+version = "0.1.0"
+description = "MCP server and SQLite index for navigating DELPHI Patchy/Fortran sources"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.2", "pyyaml>=5.1"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+delphi-pam-index = "delphi_pam_mcp.indexer:main"
+delphi-pam-summarize = "delphi_pam_mcp.summarize:main"
+delphi-pam-mcp = "delphi_pam_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+delphi_pam_mcp = ["data/*.csv", "data/dst/README.md", "data/dst/*/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120

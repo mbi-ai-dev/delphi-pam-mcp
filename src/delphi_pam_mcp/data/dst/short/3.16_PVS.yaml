@@ -1,0 +1,46 @@
+format: short
+toc: "3.16"
+kind: bank
+name: PVS
+title: "PVS BANK(28)"
+id: "-28"
+parent: DTOP
+pages: [83]
+access: "Link LPVS = LQ(LDTOP-28); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "*I / 2I 4F"
+  length: "N"
+  link: "Link LPVS = LQ(LDTOP-28)"
+variants:
+  - versions: all
+    words:
+      - {off: 1, text: "Number of simulated vertices"}
+      - group: "For each simulated vertex (first block)"
+        count: "word +1"
+        words:
+          - off: 1
+            text: "Bitted word"
+            bits:
+              - {bits: "1-8", text: "Index of outgoing PA"}
+              - {bits: "9-16", text: "Index of incoming PA"}
+      - group: "For each simulated vertex (second block)"
+        count: "word +1"
+        words:
+          - {off: 1, text: "TANAGRA identifier of the TV bank"}
+          - off: 2
+            text: "Bitted word"
+            bits:
+              - {bits: "1-9", text: "Number of outgoing particles"}
+              - {bits: "10", text: "Status bits − dummy vertex"}
+              - {bits: "11", text: "Status bits − secondary vertex"}
+              - {bits: "12", text: "Status bits − secondary hadronic vertex"}
+              - {bits: "13", text: "Status bits − vertex with simulation data"}
+          - {off: 3, text: "Mass code of the origin particle. Special cases: 0. for primary vertex, 999. for dummy vertex", values: {0: "primary vertex", 999: "dummy vertex"}}
+          - {off: 4, text: "X coordinate of the vertex"}
+          - {off: 5, text: "Y coordinate of the vertex"}
+          - {off: 6, text: "Z coordinate of the vertex"}
+notes: |
+  Two consecutive "For each simulated vertex" blocks are printed: first one bitted word per vertex,
+  then six words per vertex.

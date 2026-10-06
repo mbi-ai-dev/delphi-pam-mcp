@@ -1,0 +1,8 @@
+#!/bin/bash
+# Start the DELPHI PAM MCP server inside the Key4hep environment.
+# stdout is the MCP channel: everything the setup prints must go to stderr.
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+KEY4HEP_SETUP="${KEY4HEP_SETUP:-/cvmfs/sw.hsf.org/key4hep/setup.sh}"
+# KEY4HEP_RELEASE (e.g. 2026-04-08) pins the stack the venv was built with.
+source "$KEY4HEP_SETUP" ${KEY4HEP_RELEASE:+-r "$KEY4HEP_RELEASE"} >&2
+exec "$HERE/.venv/bin/python" -m delphi_pam_mcp.server "$@"

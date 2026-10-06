@@ -1,0 +1,62 @@
+format: short
+toc: "3.04.15"
+kind: pa_module
+name: NMUS
+title: "PA extra-module NMUS(32)"
+id: "32"
+parent: PA
+pages: [66, 67]
+access: "L = LPHPA('NMUS', LPA, 0); word +n is Q(L+n)"
+header:
+  length: "variable"
+variants:
+  - versions: all
+    words:
+      - {off: 1, text: "Label of the module ( =32 )"}
+      - {off: 2, text: "Detector identifier ( =17 )"}
+      - {off: 3, text: "Number of associated layers"}
+      - {off: 4, text: "Number of degrees of freedom"}
+      - {off: 5, text: "Global χ²"}
+      - {off: 6, text: "X coordinate in the first layer"}
+      - {off: 7, text: "Y coordinate in the first layer"}
+      - {off: 8, text: "Expected number of missing layers"}
+      - {off: 9, text: "χ² fir the MU chambers alone"}
+      - {off: 10, text: "X (extrapolated − fitted)"}
+      - {off: 11, text: "Y (extrapolated − fitted)"}
+      - {off: 12, text: "θ (extrapolated − fitted)"}
+      - {off: 13, text: "φ (extrapolated − fitted)"}
+      - {off: 14, text: "Error on X (extrapolated − fitted)"}
+      - {off: 15, text: "Error on Y (extrapolated − fitted)"}
+      - {off: 16, text: "Error on θ (extrapolated − fitted)"}
+      - {off: 17, text: "Error on φ (extrapolated − fitted)"}
+      - {off: 18, text: "Layer hit pattern (bitted word) − each bit set indicates a layer hit"}
+      - group: "For each layer"
+        words:
+          - {off: 1, text: "Submodule identifier"}
+          - {off: 2, text: "χ² of the layer"}
+          - {off: 3, text: "R measured"}
+          - {off: 4, text: "Rφ(fitted) − Rφ(measured)"}
+          - {off: 5, text: "Z (fitted) − Z (measured)"}
+          - {off: 6, text: "Error on Rφ"}
+          - {off: 7, text: "Error on Z"}
+          - {off: 8, text: "Rφ measured"}
+          - {off: 9, text: "Z measured"}
+          - {off: 10, text: "Status of the TER bank after EMMASS", values: {0: deactive, 1: active}}
+      - group: "Information for refit"
+        words:
+          - {off: 1, text: "T3 fit"}
+          - {off: 2, text: "dRφ − dRφ (covariance matrix of TKX at the closest reference surface to the interaction point)"}
+          - {off: 3, text: "dRφ − dZ (covariance matrix of TKX at the closest reference surface to the interaction point)"}
+          - {off: 4, text: "dZ − dZ (covariance matrix of TKX at the closest reference surface to the interaction point)"}
+          - {off: 5, text: "dRφ − dθ (covariance matrix of TKX at the closest reference surface to the interaction point)"}
+          - {off: 6, text: "dZ − dθ (covariance matrix of TKX at the closest reference surface to the interaction point)"}
+          - {off: 7, text: "dθ − dθ (covariance matrix of TKX at the closest reference surface to the interaction point)"}
+          - {off: 8, text: "dRφ − dφ (covariance matrix of TKX at the closest reference surface to the interaction point)"}
+          - {off: 9, text: "dZ − dφ (covariance matrix of TKX at the closest reference surface to the interaction point)"}
+          - {off: 10, text: "dθ − dφ (covariance matrix of TKX at the closest reference surface to the interaction point)"}
+          - {off: 11, text: "dφ − dφ (covariance matrix of TKX at the closest reference surface to the interaction point)"}
+notes: |
+  CONTENT: Surounding Muon Chamber information.
+  The "For each layer" block is printed without an explicit repetition count.
+  In the refit block the note brackets words +1 … +11 together with the label "Covariance matrix of TKX
+  at the closest reference surface to the interaction point".

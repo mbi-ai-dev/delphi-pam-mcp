@@ -1,0 +1,35 @@
+format: long
+toc: "3.35"
+kind: bank
+name: STTD
+title: "STTD BANK"
+id: "-43"
+parent: DTOP
+pages: [178]
+access: "Link LSTTD = LQ(LDTOP-43); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "−I"
+  length: "N"
+  link: "LSTTD = LQ(LDTOP-43)"
+variants:
+  - words:
+      - {off: 1, text: "Number of hits in the event (VFT Ministrip data)"}
+      - group: "For each hit"
+        count: "word +1"
+        words:
+          - {off: 1, text: "Module number"}
+          - {off: 2, text: "Cluster local coordinate × 10000"}
+          - {off: 3, text: "Error of cluster local coordinate × 10000"}
+          - {off: 4, text: "Tanagra identifier of the track"}
+          - {off: 5, text: "Number of strips in the cluster + 100 × number of simulated strips"}
+          - {off: 6, text: "First strip in the cluster"}
+          - group: "For each strip"
+            count: "number of strips in the cluster (word +5 modulo 100)"
+            words:
+              - off: 1
+                text: "Strip noise and signal (bitted word)"
+                bits:
+                  - {bits: "1-10", text: "noise in the strip"}
+                  - {bits: "11-20", text: "signal in the strip"}

@@ -1,0 +1,77 @@
+format: short
+toc: "3.14"
+kind: bank
+name: NTRK
+title: "NTRK BANK(26)"
+id: "-26"
+parent: DTOP
+pages: [80, 81]
+access: "Link LNTRK = LQ(LDTOP-26); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "1I -F"
+  length: "N"
+  link: "Link LNTRK = LQ(LDTOP-26)"
+variants:
+  - versions: "<=1.02"
+    words:
+      - {off: 1, text: "Number of new tracks from ID-VD pattern recognition"}
+      - group: "For each new track"
+        count: "word +1"
+        words:
+          - group: "PA module MAIN"
+            words:
+              - {off: 1, text: "Particle mass"}
+              - {off: 2, text: "Px (at the closest distance approach to the vertex)"}
+              - {off: 3, text: "Py (at the closest distance approach to the vertex)"}
+              - {off: 4, text: "Pz (at the closest distance approach to the vertex)"}
+              - {off: 5, text: "E, energy"}
+              - {off: 6, text: "P, momentum (absolute value)"}
+              - {off: 7, text: "Charge", values: {0: neutral, 1: positive, 2: negative, 3: undefined}}
+              - {off: 8, text: "Track length (negative if incoming particle)"}
+              - {off: 9, text: "Mass code"}
+              - {off: 10, text: "Impact parameter (with sign): if VC is the distance of the vertex to the curvature center and R the curvature radius with sign opposite to the charge sign, then rp = sign(R)*(|R|-VC)"}
+              - {off: 11, text: "Error on the impact parameter"}
+              - {off: 12, text: "not used ( =-1. )"}
+              - {off: 13, text: "not used ( = 0. )"}
+              - {off: 14, text: "not used ( =-1. )"}
+              - {off: 15, text: "χ² of the fit of the TK without VD hits"}
+              - {off: 16, text: "Number of degrees of freedom without VD hits"}
+              - {off: 17, text: "χ² of the VD hits associated with the track"}
+              - {off: 18, text: "Error on E"}
+              - {off: 19, text: "Z impact parameter = ZP - ZV, where ZP is the z coordinate of the track extrapolation at the closest distance approach to the vertex in R-Rφ plane"}
+              - {off: 20, text: "Error on ZP"}
+              - {off: 21, text: "Polar angle of the point of closest approach to the vertex"}
+              - {off: 22, text: "X (coordinates of the first measured point of the track)"}
+              - {off: 23, text: "Y (coordinates of the first measured point of the track)"}
+              - {off: 24, text: "Z (coordinates of the first measured point of the track)"}
+              - {off: 25, text: "χ² of the fit of the TK"}
+              - {off: 26, text: "Number of degrees of freedom"}
+          - group: "PA module TRAC"
+            words:
+              - {off: 1, text: "ε impact parameter"}
+              - {off: 2, text: "z impact parameter"}
+              - {off: 3, text: "θ angle"}
+              - {off: 4, text: "φ angle"}
+              - {off: 5, text: "1./R (R - radius of the curvature)"}
+              - {off: 6, text: "Weight matrix for these parameters: ε − ε"}
+              - {off: 7, text: "Weight matrix: z − ε"}
+              - {off: 8, text: "Weight matrix: z − z"}
+              - {off: 9, text: "Weight matrix: ε − θ"}
+              - {off: 10, text: "Weight matrix: z − θ"}
+              - {off: 11, text: "Weight matrix: θ − θ"}
+              - {off: 12, text: "Weight matrix: ε − φ"}
+              - {off: 13, text: "Weight matrix: z − φ"}
+              - {off: 14, text: "Weight matrix: θ − φ"}
+              - {off: 15, text: "Weight matrix: φ − φ"}
+              - {off: 16, text: "Weight matrix: ε − 1/R"}
+              - {off: 17, text: "Weight matrix: z − 1/R"}
+              - {off: 18, text: "Weight matrix: θ − 1/R"}
+              - {off: 19, text: "Weight matrix: φ − 1/R"}
+              - {off: 20, text: "Weight matrix: 1/R − 1/R"}
+notes: |
+  The whole bank is printed under the heading "Up to the version 1.02".
+  For each new track the note prints a "PA module MAIN" block (+1 … +26) followed by a "PA module TRAC"
+  block (+1 … +20), each with its own numbering. Note that MAIN +8/+9 here are Track length / Mass code
+  (order as printed; differs from OTRK where Mass code precedes Track length).

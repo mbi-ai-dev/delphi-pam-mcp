@@ -1,0 +1,164 @@
+format: xshort
+toc: 3.04.13
+kind: pa_module
+name: STIC
+title: PA extra-module STIC(19)
+id: '19'
+parent: PA
+pages:
+- 74
+- 75
+- 76
+access: L = LPHPA('STIC', LPA, 0); word +n is Q(L+n)
+header:
+  length: variable
+variants:
+- versions: all
+  words:
+  - 'off': 1
+    text: Label of the module ( =19 )
+  - 'off': 2
+    text: Number of detected showers Ns
+  - 'off': 3
+    text: STIC trigger (bitted word)
+    bits:
+    - bits: 1-2
+      text: = 1 bhabha event
+    - bits: 3-4
+      text: = 1 single arm forward
+    - bits: 5-6
+      text: = 1 single arm backward
+    - bits: 7-8
+      text: = 1 multiplicity bits forward
+    - bits: 9-10
+      text: = 1 multiplicity bits baclward
+    - bits: 11-32
+      text: = 0 free
+  - group: For each shower
+    count: Ns
+    words:
+    - 'off': 1
+      text: Length of the shower information
+    - 'off': 2
+      text: Subdetector identifier
+      values:
+        1: calorimeter part for positive Z
+        2: calorimeter part for negative Z
+        3: first silicon layer for positive Z
+        4: second silicon layer for positive Z
+        5: first silicon layer for negative Z
+        6: second silicon layer for negative Z
+        7: veto detector for positive Z
+        8: veto detector for negative Z
+    - 'off': 3
+      text: Shower identifier (from 1 to 999) + 1000×Number of hits in the shower Nh
+    - 'off': 4
+      text: Quality flag for the shower (0 = good (separated) shower, 1 = cluster, 2 = bad shower) + 1000×Number of showers
+        Nass from other sub-detectors associated with the current one
+      values:
+        0: good (separated) shower
+        1: cluster
+        2: bad shower
+    - 'off': 5
+      text: Energy of the shower (GeV)
+    - 'off': 6
+      text: R (cm)
+    - 'off': 7
+      text: Rφ (cm×radian)
+    - 'off': 8
+      text: Z (cm)
+    - 'off': 9
+      text: Mass identifier (from DELANA)
+    - 'off': 10
+      text: Charged tag from the veto counters (bitted word)
+      bits:
+      - bits: 1-3
+        text: Large veto
+        values:
+          0: no information available
+          1: tight photon
+          2: soft photon
+          3: electron
+      - bits: 4-6
+        text: Combined (small+large) veto
+        values:
+          0: no information available
+          1: tight photon
+          2: soft photon
+          3: very soft photon
+          4: electron
+      - bits: 7-12
+        text: Veto multiplicity side A
+      - bits: 13-18
+        text: Veto multiplicity side C
+      - bits: 19-24
+        text: not used
+    - group: List of showers from other sub-detectors assocaited with the current one (printed +10+1 … +10+n; offsets relative
+        to +10)
+      count: n = (Nass − 1)/2 words
+      words:
+      - 'off': 1
+        text: 'Shower 1 identifier + 1000×Shower 2 identifier; … ; last word (+10+n): Shower (n-1) identifier + 1000×Shower
+          n identifier'
+    - group: For each calorimeter hit Nh of this shower
+      count: Nh
+      words:
+      - 'off': 1
+        text: Energy deposited by the hit (GeV)
+      - 'off': 2
+        text: θ number + 100×φ number of the hit (tower units)
+    - group: Veto counter information
+      words:
+      - 'off': 1
+        text: 'Numbers of the three counters in the 1st Veto plane (central and two neighbours) associated with the shower:
+          Nleft + 100×Ncenter + 10000×Nright'
+      - 'off': 2
+        text: Veto counter signals 1000×S¹left + S¹center (after pedestal substraction and 3σ cut for three sectors in the
+          1st and 2nd plane)
+      - 'off': 3
+        text: Veto counter signals 1000×S¹right + S²left
+      - 'off': 4
+        text: Veto counter signals 1000×S²center + S²right
+      - 'off': 5
+        text: Small counter signals 1000×S¹small + S²small (Small Veto counter signals and second ADC's)
+      - 'off': 6
+        text: 2nd Veto ADC signals 1000×S¹left + S¹center
+      - 'off': 7
+        text: 2nd Veto ADC signals 1000×S¹right + S²left
+      - 'off': 8
+        text: 2nd Veto ADC signals 1000×S²center + S²right
+      - 'off': 9
+        text: 2nd Veto ADC signals 1000×S¹small + S²small
+    - group: Silicon strip data for two clusters associated with the calorimeter shower
+      words:
+      - 'off': 1
+        text: Total number of clusters in the 1st silicon plane associated with the current calorimeter shower + 100 × the
+          same number in the 2nd silicon plane
+      - 'off': 2
+        text: θ angle reconstructed by the 1st silicon plane (most energetic silicon cluster associated with the calorimeter
+          shower, if any)
+      - 'off': 3
+        text: φ angle reconstructed by the 1st silicon plane (most energetic cluster)
+      - 'off': 4
+        text: Maximum signal in the 1st silicon plane cluster (most energetic cluster)
+      - 'off': 5
+        text: θ angle reconstructed by the 2nd silicon plane (most energetic cluster)
+      - 'off': 6
+        text: φ angle reconstructed by the 2nd silicon plane (most energetic cluster)
+      - 'off': 7
+        text: Maximum signal in the 2nd silicon plane cluster (most energetic cluster)
+      - 'off': 8
+        text: θ angle reconstructed by the 1st silicon plane (second energetic silicon cluster associated with the calorimeter
+          shower, if any)
+      - 'off': 9
+        text: φ angle reconstructed by the 1st silicon plane (second energetic cluster)
+      - 'off': 10
+        text: Maximum signal in the 1st silicon plane cluster (second energetic cluster)
+      - 'off': 11
+        text: θ angle reconstructed by the 2nd silicon plane (second energetic cluster)
+      - 'off': 12
+        text: φ angle reconstructed by the 2nd silicon plane (second energetic cluster)
+      - 'off': 13
+        text: Maximum signal in the 2nd silicon plane cluster (second energetic cluster)
+notes: |
+  Within each shower the blocks follow one another: words +1 … +10, the list of associated showers (n words), the calorimeter hits (2 words each), the veto counter block (+1 … +9) and the silicon strip block (+1 … +13); offsets restart at +1 in each block as printed. The φ angle of the silicon planes is printed as ϕ.

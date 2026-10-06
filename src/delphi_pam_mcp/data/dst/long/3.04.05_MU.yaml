@@ -1,0 +1,76 @@
+format: long
+toc: "3.04.05"
+kind: pa_module
+name: MU
+title: "PA extra-module MU(4)"
+id: "4"
+parent: PA
+pages: [62, 63]
+access: "L = LPHPA('MU', LPA, 0); word +n is Q(L+n)"
+header:
+  length: "variable"
+variants:
+  - versions: all
+    words:
+      - {off: 1, text: "Label of the module ( =4 )"}
+      - {off: 2, text: "Detector identifier : 14 = MUB, 17 = MUS, 30 = MUF", values: {14: MUB, 17: MUS, 30: MUF}}
+      - {off: 3, text: "Number of associated layers Nl"}
+      - {off: 4, text: "Number of degrees of freedom"}
+      - {off: 5, text: "Global χ²"}
+      - {off: 6, text: "X coordinate in the first layer"}
+      - {off: 7, text: "Y coordinate in the first layer"}
+      - {off: 8, text: "Expected hit pattern (MUB only)"}
+      - {off: 9, text: "χ² for the MU chambers alone"}
+      - {off: 10, text: "X (extrapolated − fitted)"}
+      - {off: 11, text: "Y (extrapolated − fitted)"}
+      - {off: 12, text: "θ (extrapolated − fitted)"}
+      - {off: 13, text: "φ (extrapolated − fitted)"}
+      - {off: 14, text: "Error on X (extrapolated − fitted)"}
+      - {off: 15, text: "Error on Y (extrapolated − fitted)"}
+      - {off: 16, text: "Error on θ (extrapolated − fitted)"}
+      - {off: 17, text: "Error on φ (extrapolated − fitted)"}
+      - {off: 18, text: "Layer hit pattern (bitted word) − each bit set indicates a layer hit"}
+      - group: "For each layer in MUB and MUS"
+        count: "Nl (word +3), if detector identifier is 14 (MUB) or 17 (MUS)"
+        words:
+          - {off: 1, text: "Submodule identifier"}
+          - {off: 2, text: "χ² of the layer"}
+          - {off: 3, text: "R measured"}
+          - {off: 4, text: "Rφ(fitted) − Rφ(measured)"}
+          - {off: 5, text: "Z (fitted) − Z (measured)"}
+          - {off: 6, text: "Error on Rφ"}
+          - {off: 7, text: "Error on Z"}
+          - {off: 8, text: "Rφ measured"}
+          - {off: 9, text: "Z measured"}
+          - {off: 10, text: "Status of the TER bank after EMMASS : 0. − deactive, 1. − active", values: {"0.": deactive, "1.": active}}
+      - group: "For each layer in MUF"
+        count: "Nl (word +3), if detector identifier is 30 (MUF)"
+        words:
+          - {off: 1, text: "Submodule identifier"}
+          - {off: 2, text: "χ² of the layer"}
+          - {off: 3, text: "X (fitted) − X (measured)"}
+          - {off: 4, text: "Y (fitted) − Y (measured)"}
+          - {off: 5, text: "Z measured"}
+          - {off: 6, text: "Error on X"}
+          - {off: 7, text: "Error on Y"}
+          - {off: 8, text: "X measured"}
+          - {off: 9, text: "Y measured"}
+          - {off: 10, text: "Status of the TER bank after EMMASS : 0. − deactive, 1. − active", values: {"0.": deactive, "1.": active}}
+      - group: "Information for refit : (T1/T2 stands for Rφ/Z (MUB/MUS) or X/Y (MUF))"
+        count: "1"
+        words:
+          - {off: 1, text: "T3 fit"}
+          - {off: 2, text: "dT1 − dT1 (covariance matrix of the TKX at the reference surface closest to the interaction point)"}
+          - {off: 3, text: "dT1 − dT2 (covariance matrix of the TKX at the reference surface closest to the interaction point)"}
+          - {off: 4, text: "dT2 − dT2 (covariance matrix of the TKX at the reference surface closest to the interaction point)"}
+          - {off: 5, text: "dT1 − dθ (covariance matrix of the TKX at the reference surface closest to the interaction point)"}
+          - {off: 6, text: "dT2 − dθ (covariance matrix of the TKX at the reference surface closest to the interaction point)"}
+          - {off: 7, text: "dθ − dθ (covariance matrix of the TKX at the reference surface closest to the interaction point)"}
+          - {off: 8, text: "dT1 − dφ (covariance matrix of the TKX at the reference surface closest to the interaction point)"}
+          - {off: 9, text: "dT2 − dφ (covariance matrix of the TKX at the reference surface closest to the interaction point)"}
+          - {off: 10, text: "dθ − dφ (covariance matrix of the TKX at the reference surface closest to the interaction point)"}
+          - {off: 11, text: "dφ − dφ (covariance matrix of the TKX at the reference surface closest to the interaction point)"}
+notes: |
+  CONTENT: Muon Chambers information.
+  The bracket "Covariance matrix of the TKX at the reference surface closest to the interaction point"
+  in the refit block spans +1 ... +11 as printed (including "T3 fit").

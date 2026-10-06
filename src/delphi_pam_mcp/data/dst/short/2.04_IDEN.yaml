@@ -1,0 +1,104 @@
+format: short
+toc: "2.04"
+kind: blocklet
+name: IDEN
+title: "PILOT RECORD IDEN blocklet(7.0)"
+id: "7.0"
+parent: PILOT
+pages: [14, 15, 16]
+access: "IADDR = IPHPIC('IDEN', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - words:
+      - {off: 1, text: "Wordcount (19)"}
+      - off: 2
+        text: "Identifier and error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (7)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (0)"}
+      - {off: 4, text: "Short DST version number + 1000×date of production ('yymmdd')"}
+      - off: 5
+        text: "Processing status bits (set to 1 or 0)"
+        bits:
+          - {bits: "1", text: "DSTFIX fixing code run"}
+          - {bits: "2", text: "Muon identification code run"}
+          - {bits: "3", text: "Electron identification code run"}
+          - {bits: "4", text: "Hadron identification cod run"}
+          - {bits: "5", text: "B tagging code run"}
+          - {bits: "6-32", text: "free"}
+      - off: 6
+        text: "Hadron selection bits (set to 0 or 1)"
+        bits:
+          - {bits: "1", text: "team 4 selection, number of charged tracks ≥ 5"}
+          - {bits: "2", text: "team 4 selection, charged energy ≥ 0.12 E(LEP)"}
+          - {bits: "3", text: "free"}
+          - {bits: "4", text: "free"}
+          - {bits: "5", text: "open selection, number of charged tracks ≥ 5"}
+          - {bits: "6", text: "open selection, charged energy ≥ 0.10 E(LEP)"}
+          - {bits: "7", text: "open selection, event thrust axes ≤ 0.95"}
+          - {bits: "8", text: "free"}
+          - {bits: "9", text: "Pch ≥0.2 GeV, number of charged tracks ≥ 7"}
+          - {bits: "10", text: "Pch ≥0.2 GeV, charged energy ≥ 0.15 E(LEP)"}
+          - {bits: "11", text: "Pch ≥0.2 GeV, Ech + Eneut ≥ 0.30 E(LEP)"}
+          - {bits: "12", text: "Pch ≥0.2 GeV, Efor, Eback ≥ 0.03 E(LEP)"}
+          - {bits: "13", text: "Pch ≥0.4 GeV, number of charged tracks ≥ 7"}
+          - {bits: "14", text: "Pch ≥0.4 GeV, charged energy ≥ 0.15 E(LEP)"}
+          - {bits: "15", text: "Pch ≥0.4 GeV, Ech + Eneut ≥ 0.30 E(LEP)"}
+          - {bits: "16", text: "Pch ≥0.4 GeV, Efor, Eback ≥ 0.03 E(LEP)"}
+          - {bits: "7-32", text: "free (printed as '7-32'; presumably 17-32)"}
+      - off: 7
+        text: "Muon identification (bitted word)"
+        bits:
+          - {bits: "1-3", text: "number of muons (OR of all types, P > 2 GeV)"}
+          - {bits: "4-6", text: "number of muons loose, standard and tight"}
+          - {bits: "7-9", text: "number of muons loose"}
+          - {bits: "10-12", text: "number of muons standard"}
+          - {bits: "13-15", text: "number of muons tight"}
+          - {bits: "16-18", text: "number of muons hadronic"}
+          - {bits: "19-25", text: "most energetic muon momentum × 10, all types"}
+          - {bits: "25-32", text: "most energetic muon momentum × 10, standard (printed as '25-32'; presumably 26-32)"}
+      - off: 8
+        text: "Electron identification (bitted word)"
+        bits:
+          - {bits: "1-3", text: "number of electrons (OR of all types, P > 1 GeV)"}
+          - {bits: "4-6", text: "number of electrons loose"}
+          - {bits: "7-9", text: "number of electrons standard"}
+          - {bits: "10-12", text: "number of electrons tight"}
+          - {bits: "13-15", text: "number of electrons loose, standard and tight"}
+          - {bits: "19-25", text: "most energetic electron momentum × 10, all types"}
+          - {bits: "26-32", text: "most energetic electron momentum × 10, all types"}
+      - off: 9
+        text: "Hadron identification (bitted word)"
+        bits:
+          - {bits: "1-3", text: "number of kaons loose"}
+          - {bits: "4-6", text: "number of kaons standard"}
+          - {bits: "7-9", text: "number of kaons tight"}
+          - {bits: "10-12", text: "number of protons loose"}
+          - {bits: "13-15", text: "number of protons standard"}
+          - {bits: "16-18", text: "number of protons tight"}
+          - {bits: "19-25", text: "most energetic Kaon momentum × 10, all types"}
+          - {bits: "26-32", text: "most energetic Proton momentum × 10, standard"}
+      - off: 10
+        text: "V⁰ reconstruction bits"
+        bits:
+          - {bits: "1-4", text: "number of V⁰ tight"}
+          - {bits: "5-9", text: "number of V⁰ loose"}
+          - {bits: "10-32", text: "free"}
+      - off: 11
+        text: "Charged multiplicity in hemispheres"
+        bits:
+          - {bits: "1-6", text: "multiplicity in hemisphere 1"}
+          - {bits: "7-23", text: "multiplicity in hemisphere 2 (printed as '7-23'; presumably 7-12)"}
+          - {bits: "13-32", text: "free"}
+      - {off: 12, text: "Energy in hemisphere 1, method 1 (Calorimeters) × 10⁵"}
+      - {off: 13, text: "Energy in hemisphere 1, method 2 (Ch.tr.,neut.sh.) × 10⁵"}
+      - {off: 14, text: "Energy in hemisphere 2, method 1 (Calorimeters) × 10⁵"}
+      - {off: 15, text: "Energy in hemisphere 2, method 2 (Ch.tr.,neut.sh.) × 10⁵"}
+      - {off: 16, text: "X component of the missing P"}
+      - {off: 17, text: "Y component of the missing P"}
+      - {off: 18, text: "Z component of the missing P"}
+      - {off: 19, text: "Wordcount (19)"}
+notes: |
+  Printed bit ranges that look like misprints are kept as printed: word +6 "7-32 : free" (after bit 16),
+  word +7 "25-32" overlapping "19-25", word +11 "7-23" overlapping "13-32". Word +8 lists no bits 16-18.
+  Words +16..+18 are printed as "X ) Y ) ⇒ components of the missing P Z )".

@@ -1,0 +1,38 @@
+format: long
+toc: B.3.01
+kind: blocklet
+name: DAS
+title: EOS PILOT RECORD DAS blocklet(0.0)
+id: '0.0'
+parent: PILOT(EOS)
+pages: [207]
+access: IADDR = IPHPIC('DAS', 0); word +n is IPILOT(IADDR+n)
+variants:
+- words:
+  - {off: 1, text: Wordcount (20)}
+  - off: 2
+    text: Identifier / error code (bitted word)
+    bits:
+    - {bits: 1-4, text: Identifier (0)}
+    - {bits: 5-32, text: Error code (FF10)}
+  - {off: 3, text: Sub-identifier (0)}
+  - {off: 4, text: Record type, values: {56: EOS (End Of Simulation)}}
+  - {off: 5, text: Experiment number}
+  - {off: 6, text: Run number}
+  - {off: 7, text: File sequence number}
+  - {off: 8, text: Event number}
+  - {off: 9, text: Event number, notes: "printed twice, as +8 and +9"}
+  - {off: 10, text: "Event date (format 'yymmdd')"}
+  - {off: 11, text: "Event time (format 'hhmmss')"}
+  - {off: 12, text: Total number of events in the run}
+  - {off: 13, text: Sequence for generation (ISSEDG(1))}
+  - {off: 14, text: Counter 1 for generation (ISSEDG(2))}
+  - {off: 15, text: Counter 2 for generation (ISSEDG(3))}
+  - {off: 16, text: Sequence for simulation (ISSEDG(1))}
+  - {off: 17, text: Counter 1 for simulation (ISSEDG(2))}
+  - {off: 18, text: Counter 2 for simulation (ISSEDG(3))}
+  - {off: 19, text: Integrated luminosity of the run}
+  - {off: 20, text: Wordcount (20)}
+notes: |
+  The EOS (End Of Simulation) status record is not in the note's table of contents; it is
+  printed on page 207 after the SOS data record banks.

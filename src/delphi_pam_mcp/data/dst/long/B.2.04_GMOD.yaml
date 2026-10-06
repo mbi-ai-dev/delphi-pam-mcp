@@ -1,0 +1,466 @@
+format: long
+toc: B.2.04
+kind: bank
+name: GMOD
+title: GMOD BANK
+id: '-1'
+parent: GEN
+pages:
+- 188
+- 189
+- 190
+- 191
+- 192
+- 193
+access: Link LGMOD = LQ(LGEN-1); word +n is Q(L+n)
+header:
+  structural_links: '0'
+  reference_links: '0'
+  data_format: −F
+  length: L
+  link: Link LGMOD = LQ(LGEN-1)
+variants:
+- words:
+  - 'off': 1
+    text: Number of parton families
+    cond: IGENER = 1
+  - 'off': 2
+    text: Flag for the GSW parameters calculation
+    cond: IGENER = 1
+  - 'off': 3
+    text: Sin(θ)² in SU(2)×U(1)
+    cond: IGENER = 1, GSW flag = 0 (Born level)
+  - 'off': 4
+    text: Constant for calculation of Z0 mass
+    cond: IGENER = 1, GSW flag = 0 (Born level)
+  - 'off': 5
+    text: Not used ( =0. )
+    cond: IGENER = 1, GSW flag = 0 (Born level)
+  - 'off': 3
+    text: Z0 mass used to calculate GSW parameters
+    cond: IGENER = 1, GSW flag = 1 (1 loop correction)
+  - 'off': 4
+    text: qt mass used to calculate GSW parameters
+    cond: IGENER = 1, GSW flag = 1 (1 loop correction)
+  - 'off': 5
+    text: H0 mass used to calculate GSW parameters
+    cond: IGENER = 1, GSW flag = 1 (1 loop correction)
+  - 'off': 6
+    text: Flag for energy generation
+    cond: IGENER = 1
+    values:
+      0: no fixed energy
+      1: fixed energy and no radiative corrections
+  - 'off': 7
+    text: Flag for γ generation from the initial state electrons
+    cond: IGENER = 1
+    values:
+      0: no generation
+      1: γ generation
+  - 'off': 8
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): νe ν̄e'
+    cond: IGENER = 1
+  - 'off': 9
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): e+ e−'
+    cond: IGENER = 1
+  - 'off': 10
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qu q̄u'
+    cond: IGENER = 1
+  - 'off': 11
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qd q̄d'
+    cond: IGENER = 1
+  - 'off': 12
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): νμ ν̄μ'
+    cond: IGENER = 1
+  - 'off': 13
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): μ+ μ−'
+    cond: IGENER = 1
+  - 'off': 14
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qc q̄c'
+    cond: IGENER = 1
+  - 'off': 15
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qs q̄s'
+    cond: IGENER = 1
+  - 'off': 16
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): ντ ν̄τ'
+    cond: IGENER = 1
+  - 'off': 17
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): τ+ τ−'
+    cond: IGENER = 1
+  - 'off': 18
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qt q̄t'
+    cond: IGENER = 1
+  - 'off': 19
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qb q̄b'
+    cond: IGENER = 1
+  - 'off': 20
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): χ+ χ−'
+    cond: IGENER = 1
+  - 'off': 21
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): νχ ν̄χ'
+    cond: IGENER = 1
+  - 'off': 22
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qh q̄h'
+    cond: IGENER = 1
+  - 'off': 23
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): ql q̄l'
+    cond: IGENER = 1
+  - 'off': 1
+    text: Number of parton families
+    cond: IGENER = 2
+  - 'off': 2
+    text: Flag for the GSW parameters calculation
+    cond: IGENER = 2
+  - 'off': 3
+    text: Sin(θ)² in SU(2)×U(1)
+    cond: IGENER = 2, GSW flag = 0 (Born level)
+  - 'off': 4
+    text: Constant for calculation of Z0 mass
+    cond: IGENER = 2, GSW flag = 0 (Born level)
+  - 'off': 5
+    text: Not used ( =0. )
+    cond: IGENER = 2, GSW flag = 0 (Born level)
+  - 'off': 3
+    text: Z0 mass used to calculate GSW parameters
+    cond: IGENER = 2, GSW flag = 1 (1 loop correction)
+  - 'off': 4
+    text: qt mass used to calculate GSW parameters
+    cond: IGENER = 2, GSW flag = 1 (1 loop correction)
+  - 'off': 5
+    text: H0 mass used to calculate GSW parameters
+    cond: IGENER = 2, GSW flag = 1 (1 loop correction)
+  - 'off': 6
+    text: Flag for energy generation
+    cond: IGENER = 2
+    values:
+      0: no fixed energy
+      1: fixed energy and no radiative corrections
+  - 'off': 7
+    text: Flag for γ generation from the initial state electrons
+    cond: IGENER = 2
+    values:
+      0: no generation
+      1: γ generation
+  - 'off': 8
+    text: H0 mass
+    cond: IGENER = 2
+  - 'off': 9
+    text: 'Lepton/quark selection for H0 decay (0 or 1): νe ν̄e'
+    cond: IGENER = 2
+  - 'off': 10
+    text: 'Lepton/quark selection for H0 decay (0 or 1): e+ e−'
+    cond: IGENER = 2
+  - 'off': 11
+    text: 'Lepton/quark selection for H0 decay (0 or 1): qu q̄u'
+    cond: IGENER = 2
+  - 'off': 12
+    text: 'Lepton/quark selection for H0 decay (0 or 1): qd q̄d'
+    cond: IGENER = 2
+  - 'off': 13
+    text: 'Lepton/quark selection for H0 decay (0 or 1): νμ ν̄μ'
+    cond: IGENER = 2
+  - 'off': 14
+    text: 'Lepton/quark selection for H0 decay (0 or 1): μ+ μ−'
+    cond: IGENER = 2
+  - 'off': 15
+    text: 'Lepton/quark selection for H0 decay (0 or 1): qc q̄c'
+    cond: IGENER = 2
+  - 'off': 16
+    text: 'Lepton/quark selection for H0 decay (0 or 1): qs q̄s'
+    cond: IGENER = 2
+  - 'off': 17
+    text: 'Lepton/quark selection for H0 decay (0 or 1): ντ ν̄τ'
+    cond: IGENER = 2
+  - 'off': 18
+    text: 'Lepton/quark selection for H0 decay (0 or 1): τ+ τ−'
+    cond: IGENER = 2
+  - 'off': 19
+    text: 'Lepton/quark selection for H0 decay (0 or 1): qt q̄t'
+    cond: IGENER = 2
+  - 'off': 20
+    text: 'Lepton/quark selection for H0 decay (0 or 1): qb q̄b'
+    cond: IGENER = 2
+  - 'off': 20
+    text: 'Lepton/quark selection for H0 decay (0 or 1): χ+ χ−'
+    cond: IGENER = 2 (second word printed as +20)
+  - 'off': 21
+    text: 'Lepton/quark selection for H0 decay (0 or 1): νχ ν̄χ'
+    cond: IGENER = 2
+  - 'off': 22
+    text: 'Lepton/quark selection for H0 decay (0 or 1): qh q̄h'
+    cond: IGENER = 2
+  - 'off': 23
+    text: 'Lepton/quark selection for H0 decay (0 or 1): ql q̄l'
+    cond: IGENER = 2
+  - 'off': 25
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): νe ν̄e'
+    cond: IGENER = 2
+  - 'off': 26
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): e+ e−'
+    cond: IGENER = 2
+  - 'off': 27
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qu q̄u'
+    cond: IGENER = 2
+  - 'off': 28
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qd q̄d'
+    cond: IGENER = 2
+  - 'off': 29
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): νμ ν̄μ'
+    cond: IGENER = 2
+  - 'off': 30
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): μ+ μ−'
+    cond: IGENER = 2
+  - 'off': 31
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qc q̄c'
+    cond: IGENER = 2
+  - 'off': 32
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qs q̄s'
+    cond: IGENER = 2
+  - 'off': 33
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): ντ ν̄τ'
+    cond: IGENER = 2
+  - 'off': 34
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): τ+ τ−'
+    cond: IGENER = 2
+  - 'off': 35
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qt q̄t'
+    cond: IGENER = 2
+  - 'off': 36
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qb q̄b'
+    cond: IGENER = 2
+  - 'off': 37
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): χ+ χ−'
+    cond: IGENER = 2
+  - 'off': 38
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): νχ ν̄χ'
+    cond: IGENER = 2
+  - 'off': 39
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): qh q̄h'
+    cond: IGENER = 2
+  - 'off': 40
+    text: 'Lepton/quark selection for Z0 decay (0 or 1): ql q̄l'
+    cond: IGENER = 2
+  - 'off': 1
+    text: Number of parton families
+    cond: IGENER = 3
+  - 'off': 2
+    text: Flag for the GSW parameters calculation
+    cond: IGENER = 3
+  - 'off': 3
+    text: Sin(θ)² in SU(2)×U(1)
+    cond: IGENER = 3, GSW flag = 0 (Born level)
+  - 'off': 4
+    text: Constant for calculation of Z0 mass
+    cond: IGENER = 3, GSW flag = 0 (Born level)
+  - 'off': 5
+    text: Not used ( =0. )
+    cond: IGENER = 3, GSW flag = 0 (Born level)
+  - 'off': 3
+    text: Z0 mass used to calculate GSW parameters
+    cond: IGENER = 3, GSW flag = 1 (1 loop correction)
+  - 'off': 4
+    text: qt mass used to calculate GSW parameters
+    cond: IGENER = 3, GSW flag = 1 (1 loop correction)
+  - 'off': 5
+    text: H0 mass used to calculate GSW parameters
+    cond: IGENER = 3, GSW flag = 1 (1 loop correction)
+  - 'off': 6
+    text: Flag for energy generation
+    cond: IGENER = 3
+    values:
+      0: no fixed energy
+      1: fixed energy and no radiative corrections
+  - 'off': 7
+    text: Flag for γ generation from the initial state electrons
+    cond: IGENER = 3
+    values:
+      0: no generation
+      1: γ generation
+  - 'off': 8
+    text: H0 mass
+    cond: IGENER = 3
+  - 'off': 9
+    text: 'Lepton/quark selection for H+ decay (all 1): νe ν̄e'
+    cond: IGENER = 3
+  - 'off': 10
+    text: 'Lepton/quark selection for H+ decay (all 1): e+ e−'
+    cond: IGENER = 3
+  - 'off': 11
+    text: 'Lepton/quark selection for H+ decay (all 1): qu q̄u'
+    cond: IGENER = 3
+  - 'off': 12
+    text: 'Lepton/quark selection for H+ decay (all 1): qd q̄d'
+    cond: IGENER = 3
+  - 'off': 13
+    text: 'Lepton/quark selection for H+ decay (all 1): νμ ν̄μ'
+    cond: IGENER = 3
+  - 'off': 14
+    text: 'Lepton/quark selection for H+ decay (all 1): μ+ μ−'
+    cond: IGENER = 3
+  - 'off': 15
+    text: 'Lepton/quark selection for H+ decay (all 1): qc q̄c'
+    cond: IGENER = 3
+  - 'off': 16
+    text: 'Lepton/quark selection for H+ decay (all 1): qs q̄s'
+    cond: IGENER = 3
+  - 'off': 17
+    text: 'Lepton/quark selection for H+ decay (all 1): ντ ν̄τ'
+    cond: IGENER = 3
+  - 'off': 18
+    text: 'Lepton/quark selection for H+ decay (all 1): τ+ τ−'
+    cond: IGENER = 3
+  - 'off': 19
+    text: 'Lepton/quark selection for H+ decay (all 1): qt q̄t'
+    cond: IGENER = 3
+  - 'off': 20
+    text: 'Lepton/quark selection for H+ decay (all 1): qb q̄b'
+    cond: IGENER = 3
+  - 'off': 21
+    text: 'Lepton/quark selection for H+ decay (all 1): χ+ χ−'
+    cond: IGENER = 3
+  - 'off': 22
+    text: 'Lepton/quark selection for H+ decay (all 1): νχ ν̄χ'
+    cond: IGENER = 3
+  - 'off': 23
+    text: 'Lepton/quark selection for H+ decay (all 1): qh q̄h'
+    cond: IGENER = 3
+  - 'off': 24
+    text: 'Lepton/quark selection for H+ decay (all 1): ql q̄l'
+    cond: IGENER = 3
+  - 'off': 25
+    text: 'Lepton/quark selection for H− decay (all 1): νe ν̄e'
+    cond: IGENER = 3
+  - 'off': 26
+    text: 'Lepton/quark selection for H− decay (all 1): e+ e−'
+    cond: IGENER = 3
+  - 'off': 27
+    text: 'Lepton/quark selection for H− decay (all 1): qu q̄u'
+    cond: IGENER = 3
+  - 'off': 28
+    text: 'Lepton/quark selection for H− decay (all 1): qd q̄d'
+    cond: IGENER = 3
+  - 'off': 29
+    text: 'Lepton/quark selection for H− decay (all 1): νμ ν̄μ'
+    cond: IGENER = 3
+  - 'off': 30
+    text: 'Lepton/quark selection for H− decay (all 1): μ+ μ−'
+    cond: IGENER = 3
+  - 'off': 31
+    text: 'Lepton/quark selection for H− decay (all 1): qc q̄c'
+    cond: IGENER = 3
+  - 'off': 32
+    text: 'Lepton/quark selection for H− decay (all 1): qs q̄s'
+    cond: IGENER = 3
+  - 'off': 33
+    text: 'Lepton/quark selection for H− decay (all 1): ντ ν̄τ'
+    cond: IGENER = 3
+  - 'off': 34
+    text: 'Lepton/quark selection for H− decay (all 1): τ+ τ−'
+    cond: IGENER = 3
+  - 'off': 35
+    text: 'Lepton/quark selection for H− decay (all 1): qt q̄t'
+    cond: IGENER = 3
+  - 'off': 36
+    text: 'Lepton/quark selection for H− decay (all 1): qb q̄b'
+    cond: IGENER = 3
+  - 'off': 37
+    text: 'Lepton/quark selection for H− decay (all 1): χ+ χ−'
+    cond: IGENER = 3
+  - 'off': 38
+    text: 'Lepton/quark selection for H− decay (all 1): νχ ν̄χ'
+    cond: IGENER = 3
+  - 'off': 39
+    text: 'Lepton/quark selection for H− decay (all 1): qh q̄h'
+    cond: IGENER = 3
+  - 'off': 40
+    text: 'Lepton/quark selection for H− decay (all 1): ql q̄l'
+    cond: IGENER = 3
+  - 'off': 1
+    text: Number of parton families
+    cond: IGENER = 4
+  - 'off': 2
+    text: Flag for the GSW parameters calculation
+    cond: IGENER = 4
+  - 'off': 3
+    text: Sin(θ)² in SU(2)×U(1)
+    cond: IGENER = 4, GSW flag = 0 (Born level)
+  - 'off': 4
+    text: Constant for calculation of Z0 mass
+    cond: IGENER = 4, GSW flag = 0 (Born level)
+  - 'off': 5
+    text: Not used ( =0. )
+    cond: IGENER = 4, GSW flag = 0 (Born level)
+  - 'off': 3
+    text: Z0 mass used to calculate GSW parameters
+    cond: IGENER = 4, GSW flag = 1 (1 loop correction)
+  - 'off': 4
+    text: qt mass used to calculate GSW parameters
+    cond: IGENER = 4, GSW flag = 1 (1 loop correction)
+  - 'off': 5
+    text: H0 mass used to calculate GSW parameters
+    cond: IGENER = 4, GSW flag = 1 (1 loop correction)
+  - 'off': 6
+    text: Flag for energy generation
+    cond: IGENER = 4
+    values:
+      0: no fixed energy
+      1: fixed energy and no radiative corrections
+  - 'off': 7
+    text: Flag for γ generation from the initial state electrons
+    cond: IGENER = 4
+    values:
+      0: no generation
+      1: γ generation
+  - 'off': 8
+    text: Selected modifications
+    cond: IGENER = 4
+    values:
+      0: vertex modification
+      1: exchange of an hypothetical heavy electron
+  - 'off': 9
+    text: QED cut-off parameter
+    cond: IGENER = 4
+  - 'off': 10
+    text: Minimum value of Cos(θ)
+    cond: IGENER = 4
+  - 'off': 11
+    text: Maximum value of Cos(θ)
+    cond: IGENER = 4
+  - group: 'For generator IGENER = 5 (single/few particle generation): for each particle'
+    count: number of generated particles (not specified in the note)
+    words:
+    - 'off': 1
+      text: Particle code
+    - 'off': 2
+      text: Minimum particle momentum (GeV/c)
+    - 'off': 3
+      text: Maximum particle momentum (GeV/c)
+    - 'off': 4
+      text: Minimum value of θ (degrees)
+    - 'off': 5
+      text: Maximum value of θ (degrees)
+    - 'off': 6
+      text: Minimum value of φ (degrees)
+    - 'off': 7
+      text: Maximum value of φ (degrees)
+    - 'off': 8
+      text: Minimum value of X coordinate (cm)
+    - 'off': 9
+      text: Maximum value of X coordinate (cm)
+    - 'off': 10
+      text: Minimum value of Y coordinate (cm)
+    - 'off': 11
+      text: Maximum value of Y coordinate (cm)
+    - 'off': 12
+      text: Minimum value of Z coordinate (cm)
+    - 'off': 13
+      text: Maximum value of Z coordinate (cm)
+notes: |
+  Generator model parameters. The layout depends on the generator mode IGENER (word +1 of the RUN bank); `cond` gives the generator and, for words +3..+5, the GSW flag (word +2).
+  Processes as printed:
+  - IGENER = 1: e+e− → Z0 / γ → qq̄ / l+l−
+  - IGENER = 2: e+e− → Z0 → Z0 H0 → qq̄ / l+l−
+  - IGENER = 3: e+e− → Z0 / γ → H+H− → qq̄ / l+l−
+  - IGENER = 4: e+e− → γ + γ → qq̄ / l+l−
+  - IGENER = 5: single/few particle generation
+  For IGENER = 2 the H0-decay selection list is printed with +20 twice (qb q̄b and χ+ χ−) followed by +21, +22, +23 and no +24, while the Z0-decay list starts at +25; the printed numbering is kept (the χ+ χ− … ql q̄l entries are presumably +21 … +24).

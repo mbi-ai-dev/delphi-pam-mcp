@@ -1,0 +1,40 @@
+format: short
+toc: "3.02"
+kind: bank
+name: DFIX
+title: "DFIX BANK"
+id: "0"
+parent: DTOP
+pages: [30]
+access: "Link LDFIX = LQ(LDTOP); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "4I -1B"
+  length: "5"
+  link: "Link LDFIX = LQ(LDTOP)"
+variants:
+  - words:
+      - {"off": 1, text: "Date of processing (format 'yymmdd')"}
+      - {"off": 2, text: "Time of processing (format 'hhmmss')"}
+      - {"off": 3, text: "Version numer of DSTFIX × 100"}
+      - {"off": 4, text: "Laboratory identifier of DSTFIX processing (as in DTOP bank)"}
+      - "off": 5
+        text: "List of activated Fixing processors (bitted word)"
+        bits:
+          - {bits: "1", text: "VD"}
+          - {bits: "2", text: "ID"}
+          - {bits: "3", text: "TPC"}
+          - {bits: "4", text: "OD"}
+          - {bits: "5", text: "FCA"}
+          - {bits: "6", text: "FCB"}
+          - {bits: "7", text: "RIB"}
+          - {bits: "8", text: "RIF"}
+          - {bits: "9", text: "HPCC"}
+          - {bits: "10", text: "HPCN"}
+          - {bits: "11", text: "EMFC"}
+          - {bits: "12", text: "EMFN"}
+          - {bits: "13", text: "HACB"}
+          - {bits: "14", text: "HACF"}
+          - {bits: "15", text: "MUB"}
+          - {bits: "16", text: "MUF"}

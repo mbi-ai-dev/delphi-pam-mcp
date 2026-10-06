@@ -1,0 +1,61 @@
+format: xshort
+toc: "2.05"
+kind: blocklet
+name: DANF
+title: "PILOT RECORD DANF blocklet(8.2)"
+id: "8.2"
+parent: PILOT
+pages: [23, 24]
+access: "IADDR = IPHPIC('DANF', 0); word +n is IPILOT(IADDR+n)"
+variants:
+  - words:
+      - {off: 1, text: "Wordcount (23)"}
+      - off: 2
+        text: "Identifier / error code"
+        bits:
+          - {bits: "1-4", text: "Identifier (8)"}
+          - {bits: "5-32", text: "Error code (usualy FF10)"}
+      - {off: 3, text: "Sub-identifier (2)"}
+      - {off: 4, text: "Number of tracks passing the Super Team 1 cuts"}
+      - {off: 5, text: "Sum of |P| for tracks passing the Super Team 1 cuts"}
+      - {off: 6, text: "Number of tracks passing the γγ team selection"}
+      - {off: 7, text: "Maximum momentum P for γγ selected tracks"}
+      - {off: 8, text: "Maximum momentum Pt for γγ selected tracks"}
+      - {off: 9, text: "Maximum energy of any STIC or VSAT TE"}
+      - {off: 10, text: "Maximum energy of any HPC TE"}
+      - {off: 11, text: "Maximum energy of any EMF TE"}
+      - {off: 12, text: "Not yet used"}
+      - {off: 13, text: "Not yet used"}
+      - {off: 14, text: "Not yet used"}
+      - {off: 15, text: "Not yet used"}
+      - {off: 16, text: "Not yet used"}
+      - {off: 17, text: "Not yet used"}
+      - {off: 18, text: "Not yet used"}
+      - {off: 19, text: "Not yet used"}
+      - {off: 20, text: "Not yet used"}
+      - off: 21
+        text: "DELANA event pre-filter bits"
+        bits:
+          - {bits: "1", text: "= 1 if Event passes Super Team 1 selection"}
+          - {bits: "2", text: "= 1 if Single tagged γγ event"}
+          - {bits: "3", text: "= 1 if Anti-tagged γγ event"}
+          - {bits: "4", text: "= 1 if Shower in HPC/FEMC with E > 5 GeV"}
+          - {bits: "5", text: "= 1 if Calibration event flagged by DELANA"}
+          - {bits: "6", text: "= 1 if Soft event for degenerate searches"}
+          - {bits: "7", text: "= 1 if Single lepton event"}
+          - {bits: "8-12", text: "= 1 if 'Hadronic' event selection"}
+          - {bits: "13", text: "= 1 if Soft event for τ̃ (S tau) searches"}
+          - {bits: "14-32", text: "= 0 free"}
+      - off: 22
+        text: "DELANA event pre-filter bits for calibration"
+        bits:
+          - {bits: "1", text: "= 1 if Back to back high energy tracks or showers (e⁺e⁻ → μ⁺μ⁻ or e⁺e⁻)"}
+          - {bits: "2", text: "= 1 if Back to back low multiplicity jets (τ selection)"}
+          - {bits: "3", text: "= 1 if γγ → lepton lepton event"}
+          - {bits: "4", text: "= 1 if Single electron (ignored when filtering events)"}
+          - {bits: "5", text: "= 1 if Old Compton tag (ignored when filtering events)"}
+          - {bits: "6", text: "= 1 if New Compton tag (barrel)"}
+          - {bits: "7", text: "= 1 if New Compton tag (barrel) (alternative algorithm)"}
+          - {bits: "8", text: "= 1 if New Compton tag (forward)"}
+          - {bits: "9-32", text: "= 0 free"}
+      - {off: 23, text: "Wordcount (23)"}

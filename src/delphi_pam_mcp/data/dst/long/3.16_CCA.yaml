@@ -1,0 +1,71 @@
+format: long
+toc: "3.16"
+kind: bank
+name: CCA
+title: "CCA BANK"
+id: "-15"
+parent: DTOP
+pages: [147, 148]
+access: "Link LNCCA = LQ(LDTOP-15); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "N_L"
+  data_format: "2I −F"
+  length: "N_D"
+  link: "LNCCA = LQ(LDTOP-15)"
+links:
+  - {off: -1, text: "1st origin PA associated to the CCA shower"}
+  - {off: -2, text: "2nd origin PA associated to the CCA shower"}
+  - {expr: "LQ(LNCCA-N_L)", text: "Last origin PA associated to the CCA shower"}
+variants:
+  - words:
+      - {off: 1, text: "TANAGRA identifier of the CCA bank"}
+      - {off: 2, text: "Reserved ( =0 )"}
+      - {off: 3, text: "Number of CCA modules N"}
+      - {off: 4, text: "Pointer to the 1st CCA module"}
+      - {off: 5, text: "Pointer to the 2nd CCA module"}
+      - group: "CCA results module"
+        count: "1 per CCA results module (located by the pointers)"
+        words:
+          - {off: 1, text: "CCA result code : 1000×N_EMF + 100×N_HPC + 10×N_HAC + N_CH"}
+          - {off: 2, text: "Energy"}
+          - {off: 3, text: "X"}
+          - {off: 4, text: "Y"}
+          - {off: 5, text: "Z"}
+          - {off: 6, text: "θ"}
+          - {off: 7, text: "φ"}
+      - group: "Carged tracks extrapolation module"
+        count: "1 per module (located by the pointers)"
+        words:
+          - {off: 1, text: "ID = 8"}
+          - {off: 2, text: "Number of extrapolations given in the module"}
+          - group: "For each extrapolation"
+            count: "word +2 of the module"
+            words:
+              - {off: 1, text: "Sequential number of the charged track (according to the CCA bank links)"}
+              - {off: 2, text: "X"}
+              - {off: 3, text: "Y"}
+              - {off: 4, text: "Z"}
+              - {off: 5, text: "θ"}
+              - {off: 6, text: "φ"}
+              - {off: 7, text: "P"}
+      - group: "TOF hits module"
+        count: "1 per module (located by the pointers)"
+        words:
+          - {off: 1, text: "ID = 9"}
+          - {off: 2, text: "Number of TOF hits given in the module"}
+          - group: "For each TOF hit"
+            count: "word +2 of the module"
+            words:
+              - {off: 1, text: "X"}
+              - {off: 2, text: "Y"}
+              - {off: 3, text: "Z"}
+              - {off: 4, text: "External TDC + 256×(external ADC)"}
+              - {off: 5, text: "Internal TDC + 256×(internal ADC)"}
+notes: |
+  LINKS: The link area contains references to the tracks contributing to the CCA structure. The bunch
+  of tracks is associated to a bunch of calorimeter showers.
+  DATA CONTENT: The data content of the bank is organized in several modules (CCA results, Charged track
+  extrapolation and TOF hits) in order to allow reassociation or better energy measurement. Each
+  module is identified by its first word.
+  Words +4 … +3+N are the pointers to the 1st … Nth CCA module (+3+N: pointer to the Nth CCA module).

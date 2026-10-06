@@ -1,0 +1,74 @@
+format: long
+toc: "3.27"
+kind: bank
+name: NTRK
+title: "NTRK BANK"
+id: "-26"
+parent: DTOP
+pages: [162, 163]
+access: "Link LNTRK = LQ(LDTOP-26); word +n is Q(L+n)"
+header:
+  structural_links: "0"
+  reference_links: "0"
+  data_format: "1I −F"
+  length: "N"
+  link: "LNTRK = LQ(LDTOP-26)"
+variants:
+  - versions: "<=1.02"
+    words:
+      - {off: 1, text: "Number of new tracks from ID-VD pattern recognition"}
+      - group: "For each new track : PA module MAIN"
+        count: "word +1 (one MAIN and one TRAC block per new track)"
+        words:
+          - {off: 1, text: "Particle mass"}
+          - {off: 2, text: "Px at the closest distance approach to the vertex"}
+          - {off: 3, text: "Py at the closest distance approach to the vertex"}
+          - {off: 4, text: "Pz at the closest distance approach to the vertex"}
+          - {off: 5, text: "E, energy"}
+          - {off: 6, text: "P, momentum (absolute value)"}
+          - {off: 7, text: "Charge", values: {0: neutral, 1: positive, 2: negative, 3: undefined}}
+          - {off: 8, text: "Track length (negative if incoming particle)"}
+          - {off: 9, text: "Mass code"}
+          - {off: 10, text: "Impact parameter (with sign): If VC is the distance of the vertex to the curvature center and R the curvature radius with sign opposite to the charge sign, then rp = sign(R)*(|R|-VC)"}
+          - {off: 11, text: "Error on the impact parameter"}
+          - {off: 12, text: "not used ( =-1. )"}
+          - {off: 13, text: "not used ( = 0. )"}
+          - {off: 14, text: "not used ( =-1. )"}
+          - {off: 15, text: "χ² of the fit of the TK without VD hits"}
+          - {off: 16, text: "Number of degrees of freedom without VD hits"}
+          - {off: 17, text: "χ² of the VD hits associated with the track"}
+          - {off: 18, text: "Error on E"}
+          - {off: 19, text: "Z impact parameter = ZP - ZV, where ZP is the z coordinate of the track extrapolation at the closest distance approach to the vertex in R-Rφ plane"}
+          - {off: 20, text: "Error on ZP"}
+          - {off: 21, text: "Polar angle of the point of closest approach to the vertex"}
+          - {off: 22, text: "X coordinate of the first measured point of the track"}
+          - {off: 23, text: "Y coordinate of the first measured point of the track"}
+          - {off: 24, text: "Z coordinate of the first measured point of the track"}
+          - {off: 25, text: "χ² of the fit of the TK"}
+          - {off: 26, text: "Number of degrees of freedom"}
+      - group: "For each new track : PA module TRAC"
+        count: "word +1 (follows the MAIN block of the same track)"
+        words:
+          - {off: 1, text: "ε impact parameter"}
+          - {off: 2, text: "z impact parameter"}
+          - {off: 3, text: "θ angle"}
+          - {off: 4, text: "φ angle"}
+          - {off: 5, text: "1./R (R - radius of the curvature)"}
+          - {off: 6, text: "Weight matrix for these parameters : ε − ε"}
+          - {off: 7, text: "Weight matrix for these parameters : z − ε"}
+          - {off: 8, text: "Weight matrix for these parameters : z − z"}
+          - {off: 9, text: "Weight matrix for these parameters : ε − θ"}
+          - {off: 10, text: "Weight matrix for these parameters : z − θ"}
+          - {off: 11, text: "Weight matrix for these parameters : θ − θ"}
+          - {off: 12, text: "Weight matrix for these parameters : ε − φ"}
+          - {off: 13, text: "Weight matrix for these parameters : z − φ"}
+          - {off: 14, text: "Weight matrix for these parameters : θ − φ"}
+          - {off: 15, text: "Weight matrix for these parameters : φ − φ"}
+          - {off: 16, text: "Weight matrix for these parameters : ε − 1/R"}
+          - {off: 17, text: "Weight matrix for these parameters : z − 1/R"}
+          - {off: 18, text: "Weight matrix for these parameters : θ − 1/R"}
+          - {off: 19, text: "Weight matrix for these parameters : φ − 1/R"}
+          - {off: 20, text: "Weight matrix for these parameters : 1/R − 1/R"}
+notes: |
+  The bank is headed "Up to the version 1.02"; no later layout is printed.
+  For each new track the PA module MAIN block (+1 … +26) is followed by the PA module TRAC block (+1 … +20).
