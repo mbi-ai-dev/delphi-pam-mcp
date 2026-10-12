@@ -11,11 +11,18 @@
 #   upload        wheel and sdist to the project's Generic Package Registry
 #   release       a GitLab release linking them, with the tag's release notes
 #
+# On every push, once the checks passed, also (image:cleanup is manual):
+#   image:src     copy the DELPHI sources ($DELPHI_PAM, CVMFS) into the build context
+#   image         build the container (Dockerfile: this package + those sources + a
+#                 prebuilt index, serving MCP over streamable HTTP on :8000/mcp) with
+#                 buildah; only on a version tag it is pushed to the
+#                 project's container registry (:X.Y.Z and :latest)
+#
 # key4hep (Python, pytest, ruff) and the DELPHI sources ($DELPHI_PAM, from the
 # DELPHI setup) come from CVMFS, so those jobs run on CERN's CVMFS-enabled shared
 # runners (`k8s-cvmfs` tag). mcp and its dependencies come from PyPI.
 
-stages: [check, build, test, upload, release]
+stages: [check, build, test, image, upload, release]
 
 variables:
   K4H_RELEASE: "2026-04-08"
@@ -82,6 +89,68 @@ test:install:
     when: always
     reports:
       junit: pytest-install.xml
+
+image:src:
+  extends: .key4hep
+  stage: image
+  needs: [lint, test, test:install]
+  script:
+    - source /cvmfs/delphi.cern.ch/setup.sh
+    - mkdir delphi-src
+    - cp -rL "${DELPHI_PAM}"/. delphi-src/
+    - PYTHONPATH=src python3 -c "import os; from pathlib import Path; from delphi_pam_mcp.cache import source_label; print(source_label(Path(os.environ['DELPHI_PAM'])))" | tee delphi-label.txt
+  artifacts:
+    paths: [delphi-src/, delphi-label.txt]
+    expire_in: 1 day
+
+image:
+  stage: image
+  needs: [image:src]
+  image: quay.io/buildah/stable:latest
+  variables:
+    STORAGE_DRIVER: vfs  # no fuse/overlay needed in an unprivileged runner
+    BUILDAH_ISOLATION: chroot
+    # Set to "debug" (pipeline variable) while debugging the build.
+    BUILDAH_LOG_LEVEL: warn
+  script:
+    - buildah version
+    - buildah info --format '{{.store.GraphDriverName}} {{.host.os}}/{{.host.arch}}'
+    - du -sh delphi-src
+    - |
+      buildah --log-level "${BUILDAH_LOG_LEVEL}" build --build-arg "DELPHI_LABEL=$(cat delphi-label.txt)" \
+        -f Dockerfile -t "${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}" .
+    - buildah images
+    # Only a version tag leaves anything in the registry; other pushes just check
+    # that the image builds.
+    - |
+      if [ -n "${CI_COMMIT_TAG}" ]; then
+        echo "${CI_REGISTRY_PASSWORD}" | buildah login --username "${CI_REGISTRY_USER}" --password-stdin "${CI_REGISTRY}"
+        buildah tag "${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}" "${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG#v}" "${CI_REGISTRY_IMAGE}:latest"
+        buildah push "${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG#v}"
+        buildah push "${CI_REGISTRY_IMAGE}:latest"
+      fi
+
+# Removes every image tag that isn't a version number (or latest), e.g. the ones
+# earlier pipelines left behind. Manual; needs a project access token with the
+# api scope (Maintainer) in the masked CI variable REGISTRY_CLEANUP_TOKEN.
+image:cleanup:
+  stage: image
+  needs: []
+  image:
+    name: registry.cern.ch/docker.io/curlimages/curl:latest
+    entrypoint: [""]
+  rules:
+    - when: manual
+      allow_failure: true
+  script:
+    - |
+      repos=$(curl --fail-with-body -s --header "PRIVATE-TOKEN: ${REGISTRY_CLEANUP_TOKEN}" \
+        "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/registry/repositories" | grep -o '"id":[0-9]*' | cut -d: -f2)
+      for id in ${repos}; do
+        curl --fail-with-body -s -X DELETE --header "PRIVATE-TOKEN: ${REGISTRY_CLEANUP_TOKEN}" \
+          --data-urlencode 'name_regex_delete=^(?!(latest|[0-9]+\.[0-9]+\.[0-9]+)$).*' \
+          "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/registry/repositories/${id}/tags"
+      done
 
 upload:
   stage: upload

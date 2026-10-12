@@ -52,6 +52,21 @@ Without any DELPHI sources, copy an index (see `delphi-pam-index --list` on lxpl
 start the server on it: `delphi-pam-mcp --db delphi.sqlite`. The index holds the full text
 of every file, so all tools, including `get_deck`, `grep` and `read_file`, work from it.
 
+## Container (MCP over HTTP)
+
+CI builds an image with the package, the DELPHI sources and a prebuilt index, and pushes it to
+this project's container registry (`:X.Y.Z` and `:latest` from version tags; other pushes only check that it builds):
+
+```bash
+docker run --rm -p 8000:8000 gitlab-registry.cern.ch/liko/delphi-pam-mcp:latest
+claude mcp add --transport http delphi-pam http://localhost:8000/mcp
+```
+
+Outside the container, `delphi-pam-mcp --transport streamable-http [--host H] [--port N]`
+(or `DELPHI_PAM_TRANSPORT/HOST/PORT`) does the same; the default stays stdio. The server has no
+authentication: keep it on a trusted network or behind a proxy. Mount a volume on `/data` to keep
+agent notes (`annotate`) across restarts.
+
 ## Index and state
 
 The SQLite indexes are a cache in `$XDG_CACHE_HOME/delphi-pam`, falling back to

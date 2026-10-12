@@ -1,0 +1,6 @@
+*
+!pyproject.toml
+!README.md
+!src
+!delphi-src
+**/__pycache__

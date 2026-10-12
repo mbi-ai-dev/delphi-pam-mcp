@@ -10,3 +10,5 @@ __pycache__/
 # the index is a cache (see cache.py); never commit one
 *.sqlite
 *.sqlite.*
+/delphi-src/
+/delphi-label.txt

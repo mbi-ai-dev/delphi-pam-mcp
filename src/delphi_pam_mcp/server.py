@@ -1,6 +1,7 @@
 """MCP server exposing the DELPHI Patchy/Fortran source index.
 
-Usage: delphi-pam-mcp [--src $DELPHI_PAM] [--db PATH] [--label VERSION]   (stdio transport)
+Usage: delphi-pam-mcp [--src $DELPHI_PAM] [--db PATH] [--label VERSION]
+                      [--transport stdio|streamable-http] [--host H] [--port N]
 
 The server answers the MCP handshake at once; the index is checked (and rebuilt if the
 sources changed) in a background thread, and tool calls wait for it.
@@ -267,11 +268,16 @@ class PendingIndex:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="DELPHI PAM MCP server (stdio)")
+    ap = argparse.ArgumentParser(description="DELPHI PAM MCP server")
     ap.add_argument("--src", default=os.environ.get("DELPHI_PAM"), help="source dir (default $DELPHI_PAM)")
     ap.add_argument("--db", default=None,
                     help="index database (default $DELPHI_PAM_DB, else one per source version in $XDG_CACHE_HOME/delphi-pam)")
     ap.add_argument("--label", default=None, help="version label of the sources (default from the path or $DELPHI_PAM_LABEL)")
+    ap.add_argument("--transport", choices=["stdio", "streamable-http"],
+                    default=os.environ.get("DELPHI_PAM_TRANSPORT", "stdio"),
+                    help="stdio (default) or streamable-http, served at http://HOST:PORT/mcp")
+    ap.add_argument("--host", default=os.environ.get("DELPHI_PAM_HOST", "127.0.0.1"), help="HTTP bind address")
+    ap.add_argument("--port", type=int, default=int(os.environ.get("DELPHI_PAM_PORT", "8000")), help="HTTP port")
     a = ap.parse_args(argv)
     db = Path(a.db) if a.db else None
     store = Store()
@@ -282,7 +288,11 @@ def main(argv=None):
         path = ensure_db(Path(a.src), db, store, label=a.label)[0] if a.src else (db or cache_db())
         return Index(path, store)
 
-    build_server(PendingIndex(open_index)).run("stdio")
+    server = build_server(PendingIndex(open_index))
+    if a.transport == "stdio":
+        server.run("stdio")
+    else:
+        server.run("streamable-http", host=a.host, port=a.port)
 
 
 if __name__ == "__main__":
