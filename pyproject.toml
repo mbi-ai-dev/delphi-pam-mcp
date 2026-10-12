@@ -1,6 +1,6 @@
 [project]
 name = "delphi-pam-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server and SQLite index for navigating DELPHI Patchy/Fortran sources"
 readme = "README.md"
 requires-python = ">=3.11"
