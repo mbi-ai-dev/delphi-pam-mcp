@@ -13,7 +13,7 @@
 #
 # On every push, once the checks passed, also (image:cleanup is manual):
 #   image:src     copy the DELPHI sources ($DELPHI_PAM, CVMFS) into the build context
-#   image         build the container (Dockerfile: this package + those sources + a
+#   image:build   build the container (Dockerfile: this package + those sources + a
 #                 prebuilt index, serving MCP over streamable HTTP on :8000/mcp) with
 #                 buildah; only on a version tag it is pushed to the
 #                 project's container registry (:X.Y.Z and :latest)
@@ -103,7 +103,7 @@ image:src:
     paths: [delphi-src/, delphi-label.txt]
     expire_in: 1 day
 
-image:
+image:build:
   stage: image
   needs: [image:src]
   image: quay.io/buildah/stable:latest
