@@ -24,7 +24,6 @@ import getpass
 import hashlib
 import json
 import os
-import re
 import sqlite3
 import sys
 import time
@@ -32,6 +31,7 @@ from importlib import resources
 from pathlib import Path
 
 from . import dstdoc, indexer
+from .labels import source_label
 
 _INDEXER_CODE = ("indexer.py", "patchy.py", "fortran.py", "docs.py", "dstdoc.py", "dstrefs.py")
 SUMMARY_FIELDS = ("key", "model", "prompt_version", "source_sha1", "summary", "details", "created")
@@ -81,16 +81,6 @@ def source_key(src: Path) -> str:
     except OSError:
         pass
     return key
-
-
-def source_label(src: Path) -> str:
-    """Version label of a source directory: $DELPHI_PAM_LABEL, else the release and dstana
-    version found in the resolved path (CVMFS layout), else the resolved path itself."""
-    if os.environ.get("DELPHI_PAM_LABEL"):
-        return os.environ["DELPHI_PAM_LABEL"]
-    path = str(src.resolve())
-    bits = re.findall(r"/(v\d{8}(?:-\d+)?)(?=/)", path) + [f"dstana/{v}" for v in re.findall(r"/dstana/([^/]+)/", path)]
-    return " ".join(bits) or path
 
 
 def _log(*a):

@@ -98,7 +98,7 @@ image:src:
     - source /cvmfs/delphi.cern.ch/setup.sh
     - mkdir delphi-src
     - cp -rL "${DELPHI_PAM}"/. delphi-src/
-    - PYTHONPATH=src python3 -c "import os; from pathlib import Path; from delphi_pam_mcp.cache import source_label; print(source_label(Path(os.environ['DELPHI_PAM'])))" | tee delphi-label.txt
+    - PYTHONPATH=src python3 -c "import os; from pathlib import Path; from delphi_pam_mcp.labels import source_label; print(source_label(Path(os.environ['DELPHI_PAM'])))" | tee delphi-label.txt
   artifacts:
     paths: [delphi-src/, delphi-label.txt]
     expire_in: 1 day
