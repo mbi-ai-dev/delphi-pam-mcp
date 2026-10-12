@@ -17,9 +17,13 @@ from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
 
-from .cache import Store, cache_db, ensure_db
+from starlette.requests import Request
+from starlette.responses import JSONResponse
+
+from .cache import Store, cache_db, ensure_db, ensure_parent
 from .db import Index
 from .indexer import require_fts5
+from .labels import source_label
 
 INSTRUCTIONS = """\
 Navigate the DELPHI experiment's Fortran 77 sources, organised with Patchy:
@@ -57,9 +61,12 @@ Word +n is Q(L+n)/IQ(L+n) of the bank or module at L, IPILOT(IADDR+n) of a block
 links are inferred from the access idioms (LPHPA, IPHPIC, LQ(LDTOP-n)...) and marked so.
 """
 
+# without the annotate tool the instructions must not point to it
+READ_ONLY_INSTRUCTIONS = INSTRUCTIONS.replace("stored with annotate()", "stored by earlier agents")
 
-def build_server(index: Index) -> MCPServer:
-    mcp = MCPServer(name="delphi-pam", instructions=INSTRUCTIONS)
+
+def build_server(index: Index, read_only: bool = False) -> MCPServer:
+    mcp = MCPServer(name="delphi-pam", instructions=READ_ONLY_INSTRUCTIONS if read_only else INSTRUCTIONS)
     ro = {"structured_output": False}
 
     @mcp.tool(**ro)
@@ -233,13 +240,31 @@ def build_server(index: Index) -> MCPServer:
         with the word's meaning in each DST format. Inferred from the code."""
         return index.dst_refs(name, file)
 
-    @mcp.tool(structured_output=False)
-    def annotate(name: str, text: str, file: str | None = None, kind: str = "deck") -> str:
-        """Store a note about a deck or keep (e.g. what you learned it does) for future
-        agents. Notes are shown by describe() labelled as agent notes and survive re-indexing."""
-        return index.annotate(name, text, file, kind)
+    if not read_only:
+        @mcp.tool(structured_output=False)
+        def annotate(name: str, text: str, file: str | None = None, kind: str = "deck") -> str:
+            """Store a note about a deck or keep (e.g. what you learned it does) for future
+            agents. Notes are shown by describe() labelled as agent notes and survive re-indexing."""
+            return index.annotate(name, text, file, kind)
 
     return mcp
+
+
+def add_health_routes(mcp: MCPServer, pending: PendingIndex) -> None:
+    """/health (liveness) and /ready (index open); neither blocks on the index."""
+
+    @mcp.custom_route("/health", methods=["GET"])
+    async def health(request: Request) -> JSONResponse:
+        return JSONResponse({"status": "ok"})
+
+    @mcp.custom_route("/ready", methods=["GET"])
+    async def ready(request: Request) -> JSONResponse:
+        if not pending.is_ready():
+            return JSONResponse({"status": "indexing"}, status_code=503)
+        err = pending.error()
+        if err is not None:
+            return JSONResponse({"status": "error", "error": str(err)}, status_code=503)
+        return JSONResponse({"status": "ready"})
 
 
 class PendingIndex:
@@ -256,15 +281,26 @@ class PendingIndex:
             self._index = open_index()
         except BaseException as e:  # reported on every tool call
             self._error = e
-            print(f"delphi-pam: {e}", file=sys.stderr, flush=True)
+            print(f"delphi-pam: index not available: {e}", file=sys.stderr, flush=True)
         finally:
             self._ready.set()
+
+    def is_ready(self) -> bool:
+        """True once opening has finished, successfully or not."""
+        return self._ready.is_set()
+
+    def error(self) -> BaseException | None:
+        return self._error
 
     def __getattr__(self, name):
         self._ready.wait()
         if self._error is not None:
             raise RuntimeError(f"index not available: {self._error}")
         return getattr(self._index, name)
+
+
+def _env_flag(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes")
 
 
 def main(argv=None):
@@ -278,6 +314,8 @@ def main(argv=None):
                     help="stdio (default) or streamable-http, served at http://HOST:PORT/mcp")
     ap.add_argument("--host", default=os.environ.get("DELPHI_PAM_HOST", "127.0.0.1"), help="HTTP bind address")
     ap.add_argument("--port", type=int, default=int(os.environ.get("DELPHI_PAM_PORT", "8000")), help="HTTP port")
+    ap.add_argument("--read-only", action=argparse.BooleanOptionalAction, default=_env_flag("DELPHI_PAM_READ_ONLY"),
+                    help="do not offer the annotate tool (default $DELPHI_PAM_READ_ONLY)")
     a = ap.parse_args(argv)
     db = Path(a.db) if a.db else None
     store = Store()
@@ -285,13 +323,22 @@ def main(argv=None):
     def open_index():
         require_fts5()
         # without sources an existing index is used as it is (by default the last one used)
-        path = ensure_db(Path(a.src), db, store, label=a.label)[0] if a.src else (db or cache_db())
-        return Index(path, store)
+        if a.src:
+            path = ensure_db(Path(a.src), db, store, label=a.label)[0]
+        else:
+            path = db or cache_db()
+            ensure_parent(path)
+        index = Index(path, store)
+        label = a.label or (source_label(Path(a.src)) if a.src else "unknown")
+        print(f"delphi-pam: index ready: {path} (sources: {label})", file=sys.stderr, flush=True)
+        return index
 
-    server = build_server(PendingIndex(open_index))
+    pending = PendingIndex(open_index)
+    server = build_server(pending, read_only=a.read_only)
     if a.transport == "stdio":
         server.run("stdio")
     else:
+        add_health_routes(server, pending)
         server.run("streamable-http", host=a.host, port=a.port)
 
 

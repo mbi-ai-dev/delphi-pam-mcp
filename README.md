@@ -52,20 +52,42 @@ Without any DELPHI sources, copy an index (see `delphi-pam-index --list` on lxpl
 start the server on it: `delphi-pam-mcp --db delphi.sqlite`. The index holds the full text
 of every file, so all tools, including `get_deck`, `grep` and `read_file`, work from it.
 
-## Container (MCP over HTTP)
+## Running as a container / on OpenShift
 
-CI builds an image with the package, the DELPHI sources and a prebuilt index, and pushes it to
-this project's container registry (`:X.Y.Z` and `:latest` from version tags; other pushes only check that it builds):
+CI builds an image with the package and the DELPHI sources and pushes it to this project's
+container registry as `:<short sha>` (pin this one in deployments), plus `:X.Y.Z` and `:latest`
+on version tags. The index is rebuilt at startup (a few seconds); until then `/ready` answers 503.
 
 ```bash
-docker run --rm -p 8000:8000 gitlab-registry.cern.ch/liko/delphi-pam-mcp:latest
+podman run --rm --user 123456:0 -p 8000:8000 -e DELPHI_PAM_READ_ONLY=1 gitlab-registry.cern.ch/liko/delphi-pam-mcp:<tag>
 claude mcp add --transport http delphi-pam http://localhost:8000/mcp
 ```
 
-Outside the container, `delphi-pam-mcp --transport streamable-http [--host H] [--port N]`
-(or `DELPHI_PAM_TRANSPORT/HOST/PORT`) does the same; the default stays stdio. The server has no
-authentication: keep it on a trusted network or behind a proxy. Mount a volume on `/data` to keep
-agent notes (`annotate`) across restarts.
+The image runs as uid 1001 (group 0) and works under an arbitrary uid as OpenShift assigns it:
+everything it writes is under `/tmp`. Notes from `annotate` are lost on restart unless
+`DELPHI_PAM_STATE` points to a volume. Logs go to stdout/stderr. The server has no authentication;
+keep it on the cluster network. Outside a container the default stays stdio
+(`delphi-pam-mcp --transport streamable-http [--host H] [--port N]` serves HTTP).
+
+| Variable | Meaning | Container default |
+|---|---|---|
+| `DELPHI_PAM_TRANSPORT` | `stdio` or `streamable-http` | `streamable-http` (code default `stdio`) |
+| `DELPHI_PAM_HOST` | HTTP bind address | `0.0.0.0` (code default `127.0.0.1`) |
+| `DELPHI_PAM_PORT` | HTTP port | `8000` |
+| `DELPHI_PAM` | DELPHI PAM source directory | `/opt/delphi/src/car` |
+| `DELPHI_PAM_DB` | index database; its directory is created if missing | `/tmp/delphi-pam/pam.db` |
+| `DELPHI_PAM_READ_ONLY` | `1`/`true`/`yes`: no `annotate` tool (also `--read-only`) | off |
+
+Endpoints (HTTP transport): `/mcp` (MCP Streamable HTTP), `/health` (liveness: 200 `{"status":"ok"}`),
+`/ready` (200 `{"status":"ready"}` once the index is open; 503 `{"status":"indexing"}` while building;
+503 `{"status":"error","error":"..."}` if it failed). Use them as liveness and readiness probes.
+
+Host header: the MCP SDK enables its DNS-rebinding (Host/Origin allowlist) protection only when
+bound to `127.0.0.1`, `localhost` or `::1`. Bound to `0.0.0.0`, as in the container, any Host is
+accepted, so `Host: delphi-pam-mcp:8000` through a Service works and no setting is needed.
+
+If the index directory cannot be created or written, the startup error (also in `/ready`) names the
+path; set `DELPHI_PAM_DB` or `XDG_CACHE_HOME` to a writable location.
 
 ## Index and state
 

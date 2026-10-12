@@ -13,10 +13,10 @@
 #
 # On every push, once the checks passed, also (image:cleanup is manual):
 #   image:src     copy the DELPHI sources ($DELPHI_PAM, CVMFS) into the build context
-#   image:build   build the container (Dockerfile: this package + those sources + a
-#                 prebuilt index, serving MCP over streamable HTTP on :8000/mcp) with
-#                 buildah; only on a version tag it is pushed to the
-#                 project's container registry (:X.Y.Z and :latest)
+#   image:build   build the container (Dockerfile: this package + those sources,
+#                 serving MCP over streamable HTTP on :8000/mcp) with
+#                 buildah and pushed to the project's container registry as :<short sha>;
+#                 on a version tag also as :X.Y.Z and :latest
 #
 # key4hep (Python, pytest, ruff) and the DELPHI sources ($DELPHI_PAM, from the
 # DELPHI setup) come from CVMFS, so those jobs run on CERN's CVMFS-enabled shared
@@ -120,11 +120,11 @@ image:build:
       buildah --log-level "${BUILDAH_LOG_LEVEL}" build --build-arg "DELPHI_LABEL=$(cat delphi-label.txt)" \
         -f Dockerfile -t "${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}" .
     - buildah images
-    # Only a version tag leaves anything in the registry; other pushes just check
-    # that the image builds.
+    # Every pipeline pushes :<short sha> (the deployment pins it); a version tag adds :X.Y.Z and :latest.
+    - echo "${CI_REGISTRY_PASSWORD}" | buildah login --username "${CI_REGISTRY_USER}" --password-stdin "${CI_REGISTRY}"
+    - buildah push "${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}"
     - |
       if [ -n "${CI_COMMIT_TAG}" ]; then
-        echo "${CI_REGISTRY_PASSWORD}" | buildah login --username "${CI_REGISTRY_USER}" --password-stdin "${CI_REGISTRY}"
         buildah tag "${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}" "${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG#v}" "${CI_REGISTRY_IMAGE}:latest"
         buildah push "${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG#v}"
         buildah push "${CI_REGISTRY_IMAGE}:latest"

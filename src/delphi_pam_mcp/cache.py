@@ -57,6 +57,19 @@ def cache_db(src: Path | None = None) -> Path:
     return indexes[0] if indexes else cache_dir() / "no-index.sqlite"
 
 
+def ensure_parent(db: Path) -> None:
+    """Create the directory of the index database and check that it is writable."""
+    parent = db.parent
+    try:
+        parent.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        raise OSError(f"cannot create index directory {parent}: {e.strerror or e}; "
+                      "set DELPHI_PAM_DB or XDG_CACHE_HOME to a writable location") from e
+    if not os.access(parent, os.W_OK | os.X_OK):
+        raise PermissionError(f"index directory {parent} is not writable; "
+                              "set DELPHI_PAM_DB or XDG_CACHE_HOME to a writable location")
+
+
 def source_key(src: Path) -> str:
     """Hash of the source files' names and contents (16 hex digits)."""
     files = indexer._source_files(src)
@@ -184,7 +197,7 @@ def ensure_db(src: Path, db: Path | None = None, store: Store | None = None,
     explicit = db is not None or bool(os.environ.get("DELPHI_PAM_DB"))
     db = db or cache_db(src)
     store = store or Store()
-    db.parent.mkdir(parents=True, exist_ok=True)
+    ensure_parent(db)
     fp = fingerprint(source_key(src))
     path, label = str(src.resolve()), label or source_label(src)
     stats = None
