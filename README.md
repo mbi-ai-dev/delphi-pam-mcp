@@ -227,3 +227,9 @@ formats share most bank and module names, a reference is decoded in each format 
 * Indexed: `*.car`, `*.cra` (full text and corrections only), `*.f`. `kal.car_new` (a variant
   of `kal.car`) is skipped, otherwise every KAL routine would be duplicated.
 * Tests: `python -m pytest tests` (in the venv).
+
+## Licence
+
+Apache License 2.0 (`LICENSE`, `NOTICE`), copyright Austrian Academy of Sciences. The DELPHI
+sources bundled into the container image are not part of this package and keep their own
+licence (GPL-3.0-or-later).
