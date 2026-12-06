@@ -7,7 +7,7 @@
     "charliermarsh.ruff",
     "tamasfe.even-better-toml",
     "timonwong.shellcheck",
-    "gitlab.gitlab-workflow",
+    "github.vscode-github-actions",
     "fortran-lang.linter-gfortran"
   ],
   "unwantedRecommendations": [

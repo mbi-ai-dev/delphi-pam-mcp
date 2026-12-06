@@ -6,7 +6,7 @@
 # Usage: scripts/test_install.sh WHEEL [JUNIT_XML]
 #
 #   WHEEL      the wheel to install (dist/delphi_pam_mcp-*.whl)
-#   JUNIT_XML  optional pytest JUnit report path (for GitLab's test report)
+#   JUNIT_XML  optional pytest JUnit report path (for a CI test report)
 #
 # Runs, from the checkout this script lives in:
 #   1. install: pip install of the wheel (mcp from PyPI), commands and package
