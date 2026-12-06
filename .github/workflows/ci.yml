@@ -1,0 +1,207 @@
+# On every push and pull request:
+#   lint          ruff over the Python code, bash -n over the scripts
+#   test          the test suite from the checkout, on each supported Python
+#   build         wheel and sdist; on a tag, the tag must match pyproject.toml
+#   test-install  the wheel as a user gets it: installed into a fresh venv on the
+#                 key4hep Python, the test suite against the install, then the real
+#                 DELPHI sources -- index built and reused, the installed server
+#                 driven over MCP stdio (scripts/test_install.sh)
+# On a push to main or a version tag, once all of the above passed:
+#   image         copy the DELPHI sources ($DELPHI_PAM, CVMFS) into the build
+#                 context, build the container (Dockerfile), check that it gets
+#                 ready, push to ghcr.io as :sha-<short sha> (pin this one in
+#                 deployments); on a version tag also :X.Y.Z and :latest
+# On a version tag (vX.Y.Z, see scripts/release.sh), also:
+#   release       a GitHub release with the wheel and sdist, its notes the tag
+#                 message that scripts/release.sh wrote
+#
+# key4hep (Python) and the DELPHI sources come from CVMFS, mounted on the runner
+# by github-action-cvmfs; the key4hep jobs run in key4hep's AlmaLinux 9 image.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+env:
+  K4H_RELEASE: "2026-04-08"
+  KEY4HEP_IMAGE: ghcr.io/key4hep/key4hep-images/alma9:latest
+  CVMFS_REPOSITORIES: sw.hsf.org,delphi.cern.ch
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Ruff
+        run: uvx ruff check --output-format=github .
+      - name: Shell syntax
+        run: for f in scripts/*.sh bin/* setup.sh; do bash -n "$f"; done
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: uv venv && uv pip install -e ".[test]"
+      - name: Tests
+        run: uv run --no-sync pytest
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Check tag matches package version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version="$(sed -n 's/^version *= *"\(.*\)"/\1/p' pyproject.toml)"
+          test "v${version}" = "${GITHUB_REF_NAME}" \
+            || { echo "tag ${GITHUB_REF_NAME} doesn't match pyproject.toml's version ${version}"; exit 1; }
+      - name: Build sdist and wheel
+        run: uv build --out-dir dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  test-install:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - uses: cvmfs-contrib/github-action-cvmfs@v5
+        with:
+          cvmfs_repositories: ${{ env.CVMFS_REPOSITORIES }}
+      - name: Install tests on the key4hep Python with the DELPHI sources
+        run: |
+          docker run --rm -v /cvmfs:/cvmfs:shared -v "$PWD:/work" -w /work \
+            -e K4H_RELEASE "${KEY4HEP_IMAGE}" bash -c '
+              set -e
+              source /cvmfs/sw.hsf.org/key4hep/setup.sh -r "${K4H_RELEASE}"
+              # for $DELPHI_PAM: the DELPHI sources the end-to-end tests index
+              source /cvmfs/delphi.cern.ch/setup.sh
+              scripts/test_install.sh dist/delphi_pam_mcp-*.whl'
+
+  image:
+    needs: [lint, test, test-install]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cvmfs-contrib/github-action-cvmfs@v5
+        with:
+          cvmfs_repositories: ${{ env.CVMFS_REPOSITORIES }}
+      - name: Copy the DELPHI sources into the build context
+        run: |
+          docker run --rm -v /cvmfs:/cvmfs:shared -v "$PWD:/work" -w /work \
+            --user "$(id -u):$(id -g)" "${KEY4HEP_IMAGE}" bash -c '
+              set -e
+              source /cvmfs/delphi.cern.ch/setup.sh
+              mkdir delphi-src
+              cp -rL "${DELPHI_PAM}"/. delphi-src/
+              PYTHONPATH=src python3 -c "import os; from pathlib import Path; from delphi_pam_mcp.labels import source_label; print(source_label(Path(os.environ[\"DELPHI_PAM\"])))" > delphi-label.txt'
+          du -sh delphi-src
+          echo "DELPHI label: $(cat delphi-label.txt)"
+      - name: Tags
+        id: tags
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          tags="-t ${image}:sha-${GITHUB_SHA::7}"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            tags="${tags} -t ${image}:${GITHUB_REF_NAME#v} -t ${image}:latest"
+          fi
+          echo "tags=${tags}" >> "$GITHUB_OUTPUT"
+      - name: Build
+        run: |
+          docker build --build-arg "DELPHI_LABEL=$(cat delphi-label.txt)" \
+            --build-arg "REVISION=${GITHUB_SHA}" \
+            -t delphi-pam-mcp:ci ${{ steps.tags.outputs.tags }} .
+      - name: Smoke test (index built at startup, /ready answers)
+        run: |
+          docker run -d --name pam --user 123456:0 -p 8000:8000 -e DELPHI_PAM_READ_ONLY=1 delphi-pam-mcp:ci
+          for _ in $(seq 60); do
+            curl -sf http://127.0.0.1:8000/ready && { echo; docker rm -f pam; exit 0; }
+            sleep 2
+          done
+          docker logs pam; docker rm -f pam; exit 1
+      - name: Push to ghcr.io
+        run: |
+          echo "${{ github.token }}" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
+          for t in ${{ steps.tags.outputs.tags }}; do
+            [ "$t" = "-t" ] || docker push "$t"
+          done
+
+  release:
+    needs: [lint, test, build, test-install]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - name: Release notes
+        # The tag's own message: the git-cliff notes scripts/release.sh puts there.
+        # checkout may leave a lightweight copy of the tag, so fetch the real one.
+        run: |
+          git fetch --force origin "refs/tags/${GITHUB_REF_NAME}:refs/tags/${GITHUB_REF_NAME}"
+          wheel="$(basename dist/delphi_pam_mcp-*.whl)"
+          url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${wheel}"
+          {
+            git tag -l --format='%(contents)' "${GITHUB_REF_NAME}"
+            cat <<EOF
+
+          ### Installation
+
+          Into a venv on the key4hep Python (tested with key4hep ${K4H_RELEASE}):
+
+              source /cvmfs/sw.hsf.org/key4hep/setup.sh -r ${K4H_RELEASE}
+              python3 -m venv --system-site-packages ~/venvs/delphi-pam
+              ~/venvs/delphi-pam/bin/pip install ${url}
+              claude mcp add delphi-pam -- ~/venvs/delphi-pam/bin/delphi-pam-mcp
+
+          The server indexes the DELPHI sources in DELPHI_PAM (set by the DELPHI
+          setup), so that must be set where Claude Code runs. See the
+          [README](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/README.md).
+          EOF
+          } > notes.md
+          cat notes.md
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "delphi-pam-mcp ${GITHUB_REF_NAME}" --notes-file notes.md

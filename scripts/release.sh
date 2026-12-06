@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Cut a delphi-pam-mcp release: bump the version, regenerate CHANGELOG.md
 # with git-cliff, commit, and create an annotated tag vX.Y.Z whose message is
-# this release's notes. Pushing that tag makes the GitLab CI tag pipeline
-# build the wheel and sdist, test the installed wheel, upload both and create
-# the GitLab release, using the tag message as the release description
-# (see .gitlab-ci.yml).
+# this release's notes. Pushing that tag makes the GitHub Actions tag run
+# build the wheel and sdist, test the installed wheel, push the image and create
+# the GitHub release with both files, using the tag message as the release
+# description (see .github/workflows/ci.yml).
 #
 # Usage: scripts/release.sh [--dry-run] [--push] [VERSION]
 #

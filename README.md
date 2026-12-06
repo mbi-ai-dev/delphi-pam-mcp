@@ -54,12 +54,12 @@ of every file, so all tools, including `get_deck`, `grep` and `read_file`, work 
 
 ## Running as a container / on OpenShift
 
-CI builds an image with the package and the DELPHI sources and pushes it to this project's
-container registry as `:<short sha>` (pin this one in deployments), plus `:X.Y.Z` and `:latest`
+CI builds an image with the package and the DELPHI sources and pushes it to
+`ghcr.io/mbi-ai-dev/delphi-pam-mcp` as `:sha-<short sha>` (pin this one in deployments), plus `:X.Y.Z` and `:latest`
 on version tags. The index is rebuilt at startup (a few seconds); until then `/ready` answers 503.
 
 ```bash
-podman run --rm --user 123456:0 -p 8000:8000 -e DELPHI_PAM_READ_ONLY=1 gitlab-registry.cern.ch/liko/delphi-pam-mcp:<tag>
+podman run --rm --user 123456:0 -p 8000:8000 -e DELPHI_PAM_READ_ONLY=1 ghcr.io/mbi-ai-dev/delphi-pam-mcp:<tag>
 claude mcp add --transport http delphi-pam http://localhost:8000/mcp
 ```
 

@@ -1,13 +1,18 @@
 # Streamable-HTTP MCP server with the DELPHI sources baked in.
 #
 # The sources are not in this repository: CI copies $DELPHI_PAM (from CVMFS) into
-# ./delphi-src/ before building (see .gitlab-ci.yml). To build by hand:
+# ./delphi-src/ before building (see .github/workflows/ci.yml). To build by hand:
 #   mkdir delphi-src && cp -rL "$DELPHI_PAM"/. delphi-src/
 #   docker build --build-arg DELPHI_LABEL="$(basename "$(dirname "$(dirname "$DELPHI_PAM")")")" -t delphi-pam-mcp .
 #   docker run --rm --user 123456:0 -p 8000:8000 delphi-pam-mcp   # MCP endpoint: http://localhost:8000/mcp
-FROM registry.cern.ch/docker.io/library/python:3.12-slim
+FROM docker.io/library/python:3.12-slim
 
 ARG DELPHI_LABEL=""
+ARG REVISION=""
+
+LABEL org.opencontainers.image.source="https://github.com/mbi-ai-dev/delphi-pam-mcp" \
+      org.opencontainers.image.licenses="Apache-2.0" \
+      org.opencontainers.image.revision="${REVISION}"
 
 COPY pyproject.toml README.md /app/
 COPY src /app/src
