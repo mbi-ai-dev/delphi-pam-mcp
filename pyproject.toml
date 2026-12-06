@@ -3,6 +3,8 @@ name = "delphi-pam-mcp"
 version = "0.1.1"
 description = "MCP server and SQLite index for navigating DELPHI Patchy/Fortran sources"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
 dependencies = ["mcp>=2.2", "pyyaml>=5.1"]
 
@@ -15,7 +17,7 @@ delphi-pam-summarize = "delphi_pam_mcp.summarize:main"
 delphi-pam-mcp = "delphi_pam_mcp.server:main"
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]

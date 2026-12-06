@@ -1,0 +1,7 @@
+delphi-pam-mcp
+Copyright 2026 Austrian Academy of Sciences
+
+Licensed under the Apache License, Version 2.0; see LICENSE.
+
+The DELPHI sources that the container image bundles are not part of this
+package; they keep their own licence (GPL-3.0-or-later, see their SPDX headers).
